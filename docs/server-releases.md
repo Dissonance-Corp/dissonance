@@ -18,6 +18,39 @@ tag.
 Each section says first what an operator has to do (or "Nothing to do"),
 then what changed.
 
+## 0.9.0
+
+Nothing to do. Update soon: it fixes known security problems in the server's
+libraries. The database gets one small change on start (the update runs the
+migrations by itself). Two things to know:
+
+- **Uploads copied to S3:** the copy never worked, and now it does. If your
+  `.env` has `S3_ACCESS_KEY` and `S3_SECRET_KEY`, new uploads start going to
+  your bucket. The ones from before are not sent.
+- **Paid plans (`BILLING`):** the free plan now takes 10 members, not 20. A
+  free server that has more keeps everyone but takes nobody new. If you set
+  your own number, it stays.
+
+What changed:
+
+- Ten libraries of the server with known vulnerabilities were updated. The
+  most serious ones let anyone use up the server's memory without signing in.
+- The server starts on newer Intel processors, where it could stop with
+  `Failed to set alternate signal stack`.
+- Invite links ask again before letting in someone who is already signed in:
+  they were stuck on "Loading…". Someone signed out goes on to the invite
+  after signing in, and inviting a friend sends them the link.
+- An invite for a single use lets in exactly one person, even when several
+  open it at the same moment.
+- New setting, off by default: with `SERVER_INVITE_SIGNUP=on`, a chat
+  server's invite link also lets someone without an account create one. Read
+  [security.md](security.md) before turning it on.
+- The Warcraft theme is called Fortress, and the World of Warcraft pictures
+  and the talent trees are gone. The talents tab lists each character's
+  talents.
+- The home page has the desktop app's downloads for macOS, once a version for
+  it is published.
+
 ## 0.8.0
 
 Nothing to do.
