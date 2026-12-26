@@ -3,9 +3,8 @@
 A private, invite-only, self-hosted chat for small groups of friends, in the
 style of Discord: servers, text and voice channels, DMs, calls with screen
 sharing. The backend is Elixir/Phoenix; the clients are a React web app, a
-fully native Rust desktop app, an Electron desktop app, and Android/iPhone
-apps. Anyone can run their own instance with one command
-(`./dissonance setup`).
+fully native Rust desktop app, and Android/iPhone apps. Anyone can run
+their own instance with one command (`./dissonance setup`).
 
 > **Status (end of December 2026):** in production at
 > [www.dissonance.com.br](https://www.dissonance.com.br). End-to-end
@@ -156,9 +155,13 @@ apps. Anyone can run their own instance with one command
 |---|---|---|
 | Web | [`frontend/`](frontend/README.md) | React app served at `/app`. The reference design for the other clients. |
 | Native desktop | [`desktop-native/`](desktop-native/README.md) | Rust + egui, no webview. Windows installer, Linux `.deb`/`.tar.gz`, macOS `.dmg` (not notarized). Updates from the Dissonance server. Current focus. |
-| Electron desktop | [`desktop/`](desktop/README.md) | The older desktop app: a hardened shell around the hosted web app, so it gets web changes with each deploy. Last released as `desktop-v0.4.2` (30 November 2026). |
 | Android / iPhone | [`mobile/`](mobile/README.md) | Capacitor WebView around the hosted web app; push notifications (FCM) on Android. |
 | Chromecast receiver | [`cast-receiver/`](cast-receiver/README.md) | Static page the TV loads to play a call's shared screen. |
+
+The older Electron desktop app is retired: 0.4.2 (30 November 2026) was its
+last version, and its source is no longer in this repository. Installed
+copies keep working (they load the web app from the server) but get no
+updates. The native app replaces it.
 
 ## Technology Stack
 
@@ -172,7 +175,6 @@ apps. Anyone can run their own instance with one command
 | Web | React 19 · TypeScript · Vite · Tailwind CSS 4 · Radix UI · Zustand · TanStack Query · react-i18next · livekit-client · ECharts (admin charts) |
 | Native desktop | Rust · eframe/egui · tokio · LiveKit Rust SDK · cpal · ffmpeg helper for video |
 | End-to-end encryption | One Rust crate (`dissonance-e2ee`), used natively by the desktop app and as WebAssembly by the web |
-| Electron desktop | Electron · electron-builder · electron-updater |
 | Mobile | Capacitor (Android, iOS) |
 | Development | Podman · Podman Compose |
 | Production | One VPS: `compose.yaml` + `compose.prod.yaml` (backend release, static web build behind Caddy, LiveKit); self-hosted instances add `compose.selfhost.yaml` |
@@ -190,7 +192,6 @@ stable.
 ├── backend/             # Elixir + Phoenix API, websockets, LiveKit tokens
 ├── frontend/            # React + TypeScript + Vite web client (the reference design)
 ├── desktop-native/      # Native Rust desktop client (eframe/egui)
-├── desktop/             # Electron desktop client
 ├── mobile/              # Android and iPhone apps (Capacitor)
 ├── cast-receiver/       # Chromecast receiver page
 ├── design/              # Shared by every client: themes, emoji, sounds, logo, markdown,
@@ -402,16 +403,6 @@ commit `frontend/src/e2ee/pkg` with the change.
 UI changes are checked with the native app's screenshot mode; see
 [`docs/testing.md`](docs/testing.md), "For maintainers".
 
-### Electron desktop
-
-```bash
-cd desktop
-npm ci && npm test
-```
-
-What unit tests can't cover (tray, links, updates, screen share…) is the
-manual checklist in [`docs/testing.md`](docs/testing.md).
-
 ---
 
 ## Releases and CI
@@ -441,8 +432,6 @@ manual checklist in [`docs/testing.md`](docs/testing.md).
   ([`docs/desktop-code-signing.md`](docs/desktop-code-signing.md)). What people
   will notice goes in "What's new" ([`docs/whats-new.md`](docs/whats-new.md))
   in the PR that makes the change.
-- **Electron desktop:** the tag `desktop-vX.Y.Z` runs
-  `desktop-electron-release.yml` (see [`desktop/README.md`](desktop/README.md)).
 - Several merged PRs go into one release, for both the server and the apps.
 - Where the builds and CI run, and what protects a release's secrets:
   [`docs/self-hosted-runner.md`](docs/self-hosted-runner.md).

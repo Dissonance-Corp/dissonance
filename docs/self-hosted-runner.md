@@ -14,8 +14,8 @@ jobs run on the owner's PC:
 
 | Runner | Labels | Runs |
 | --- | --- | --- |
-| `dissonance-win` (Windows) | self-hosted, Windows, X64 | the Windows builds of `desktop-release.yml` (native) and `desktop-electron-release.yml` (Electron) |
-| `dissonance-wsl` (Ubuntu in WSL, on the same PC) | self-hosted, Linux, X64, wsl | CI (backend, web, cast receiver, workflows), the setup wizard's test, `e2e.yml`, the Linux builds of both release workflows, their release pages and the ffmpeg helper |
+| `dissonance-win` (Windows) | self-hosted, Windows, X64 | the Windows build of `desktop-release.yml` (the native app) |
+| `dissonance-wsl` (Ubuntu in WSL, on the same PC) | self-hosted, Linux, X64, wsl | CI (backend, web, cast receiver, workflows), the setup wizard's test, `e2e.yml`, the Linux build of `desktop-release.yml`, its release page and the ffmpeg helper |
 
 A Linux machine of its own works too ([Linux runner](#linux-runner)), with
 the same labels: a Linux job goes to whichever is online.
@@ -26,8 +26,8 @@ variables send them to GitHub's machines instead, where minutes count:
 | Variable = `true` | Sends to GitHub's machines |
 | --- | --- |
 | `HOSTED_CI` | CI (backend, web, cast receiver, workflows), the setup wizard's test and `e2e.yml` |
-| `HOSTED_LINUX` | the Linux builds (native and Electron), the release pages and the ffmpeg helper |
-| `HOSTED_WINDOWS` | the Windows builds (native and Electron); minutes count ×2 |
+| `HOSTED_LINUX` | the native app's Linux build, the release page and the ffmpeg helper |
+| `HOSTED_WINDOWS` | the native app's Windows build; minutes count ×2 |
 
 Set one with `gh variable set HOSTED_CI --body true`; `gh variable delete
 HOSTED_CI` brings the jobs back.
@@ -35,8 +35,7 @@ HOSTED_CI` brings the jobs back.
 macOS always builds on GitHub's machines (minutes ×10). In a private
 repository the native app's macOS builds (both chips) join a release tag
 only with a fourth variable, `RELEASE_MACOS` = `true`; in a public one they
-always do. By hand: "Run workflow" with **targets** set to include macOS, or
-with **macos** for the Electron app.
+always do. By hand: "Run workflow" with **targets** set to include macOS.
 
 ## Pull requests from forks
 
@@ -98,7 +97,7 @@ so there the jobs use the repository's own secrets.)
    "Prevent self-review" on, whoever started the release can't be the one
    who approves it.
 3. **Deployment branches and tags** → Selected branches and tags → add the
-   **tag** rules `native-v*` and `desktop-v*`.
+   **tag** rule `native-v*`.
 4. **Environment secrets**: `DESKTOP_RELEASE_URL`, `DESKTOP_RELEASE_TOKEN`
    and `DISSONANCE_UPDATE_SIGNING_KEY`, and the code-signing ones when they
    exist ([desktop-code-signing.md](desktop-code-signing.md)). Put them
@@ -124,7 +123,6 @@ The runner uses the account it runs as, so install these for that user:
 | Visual Studio 2022 Build Tools, C++ workload | native build (MSVC, linker) | `winget install Microsoft.VisualStudio.2022.BuildTools` then add "Desktop development with C++" |
 | Git for Windows | checkout, `bash` steps | `winget install Git.Git` |
 | NSIS | native installer | `winget install NSIS.NSIS` |
-| Node.js 22 | Electron build | `winget install OpenJS.NodeJS.LTS` (the workflow also sets up its own) |
 
 The workflow installs the Rust target it needs; nothing else is required.
 The video helper (the small ffmpeg that ships with the native app) is not

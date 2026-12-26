@@ -147,8 +147,8 @@ S3_REGION="us-east-1"
 # O token só deixa guardar builds aqui: o app nativo só instala um quando o job de
 # release o assinou (docs/desktop-code-signing.md, "A assinatura da atualização").
 DESKTOP_RELEASE_TOKEN="um-segredo-longo"
-# Teto de uma requisição inteira (o instalador do Electron tem ~120 MB, por
-# isso o padrão é 300 MiB); anexos do chat continuam limitados por
+# Teto de uma requisição inteira (o instalador do app Electron, aposentado,
+# tinha ~120 MB, por isso o padrão é 300 MiB); anexos do chat continuam limitados por
 # MAX_UPLOAD_BYTES. Se houver proxy reverso na frente (nginx etc.), o limite de
 # corpo dele também precisa comportar isso (nginx: client_max_body_size 300m).
 MAX_REQUEST_BYTES=314572800

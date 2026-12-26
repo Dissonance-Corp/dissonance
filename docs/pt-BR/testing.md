@@ -2,13 +2,9 @@
 
 [English](../testing.md) · **Português (Brasil)**
 
-Obrigado por testar! Esta página cobre os dois clientes desktop:
-
-- **Cliente nativo em Rust (`desktop-native/`) — o app desktop que as
-  pessoas baixam.** Seções 1 a 4.
-- **App Electron (`desktop/`) — o cliente antigo.** Seção 5. O último
-  release dele é o `desktop-v0.4.2` (30 de novembro de 2026); o trabalho
-  novo no desktop acontece no cliente nativo.
+Obrigado por testar! Esta página cobre o app desktop: o cliente nativo em
+Rust (`desktop-native/`), o que as pessoas baixam. O app Electron antigo foi
+aposentado (seção 5).
 
 ## 1. Instalar (cliente nativo em Rust)
 
@@ -262,97 +258,12 @@ mais ajuda.
 - [ ] Painel de administração → **Ataques**: o que o servidor recusou na
       última hora; bloquear um endereço e desbloquear
 
-## 5. App Electron (cliente antigo)
+## 5. App Electron (aposentado)
 
-Os builds vêm de GitHub → Releases, com a tag `desktop-vX.Y.Z` (releases
-normais, não pre-releases). Os apps instalados se atualizam pelo servidor do
-Dissonance (o workflow envia cada build para lá), não pelo GitHub. Versões até
-a 0.2.8 ainda apontam para o GitHub: instale um build mais novo à mão uma vez.
-
-| Sistema | Arquivo | Observações |
-|---|---|---|
-| Windows 10/11 | `Dissonance-X.Y.Z-win-x64.exe` | SmartScreen: **Mais informações → Executar assim mesmo** enquanto os builds não são assinados |
-| macOS | `Dissonance-X.Y.Z-mac-<arch>.dmg` (arraste para Aplicativos) | Sem assinatura: **clique com o botão direito → Abrir → Abrir**. A atualização automática não funciona sem assinatura |
-| Linux | `.AppImage` (se atualiza sozinho) ou `.deb` (não) | |
-
-Os nomes dos arquivos seguem `Dissonance-${version}-${os}-${arch}.${ext}`
-(`artifactName` em `desktop/package.json`); confira os nomes exatos na página
-do release.
-
-Entre com a sua conta na página inicial; "Entrar com Google" abre o seu
-navegador normal e volta para o app sozinho.
-
-Para mantenedores: como gerar o build e publicar um release está em
-[`desktop/README.md`](../../desktop/README.md). `cd desktop && npm test` roda
-os testes automatizados; o checklist abaixo é o que nenhum teste unitário
-cobre. Rode-o num build **empacotado** (`npm run dist:win`, instale), porque
-bandeja, iniciar com o sistema, links e atualizações não existem no
-`npm start`.
-
-### Checklist (Electron)
-
-Marque um item quando ele funcionar; se falhar, escreva ao lado o que
-aconteceu. Os itens marcados com ★ nunca foram rodados em hardware real.
-
-**Instalação e início**
-- [ ] Instala por usuário, cria atalhos no menu Iniciar e na área de trabalho, abre o app
-- [ ] Offline (Wi-Fi desligado, depois abrir): a página offline aparece; **Tentar de novo** funciona quando a rede volta
-- [ ] Fechar e reabrir: o tamanho e a posição da janela são lembrados
-- [ ] Abrir uma segunda cópia traz a primeira para a frente (sem segunda janela)
-
-**Login**
-- [ ] Conta com senha entra; a sessão sobrevive a fechar e reabrir o app
-- [ ] ★ **Entrar com Google**: o navegador do sistema abre e volta para o app já conectado
-- [ ] Fechar a aba do Google sem entrar: o app não fica num estado quebrado (depois de 5 min, uma mensagem de tempo esgotado)
-
-**Voz, câmera, tela**
-- [ ] Entrar num canal de voz, falar, silenciar/ensurdecer; outro computador ouve você
-- [ ] Câmera ligada: os outros veem você
-- [ ] Compartilhar a tela: o seletor lista telas e janelas com miniaturas; compartilhar a escolhida funciona
-- [ ] ★ A própria janela do Dissonance não aparece no seletor
-- [ ] ★ As miniaturas não ficam em branco (o Windows pode registrar erros `wgc_capture_session`)
-- [ ] Compartilhar uma tela com áudio ligado e com áudio desligado
-- [ ] Cancelar o seletor: nada é compartilhado e a chamada continua funcionando
-- [ ] ★ Windows, duas pessoas: quem assiste desenha (pincel e laser) no seu compartilhamento; você vê o desenho por cima da sua tela/janela, quem assiste não o vê duas vezes, e **Limpar** o apaga
-- [ ] ★ O mesmo com uma janela compartilhada: o desenho acompanha quando você a move ou redimensiona, some quando ela é minimizada e desaparece quando você para de compartilhar
-
-**Barra de título (Windows)**
-- [ ] A barra tem a cor do Dissonance, com botões vermelho/amarelo/verde à esquerda; a página começa logo abaixo dela, sem nada escondido atrás
-- [ ] O amarelo minimiza, o verde maximiza e depois restaura, o vermelho fecha (ou esconde na bandeja quando essa opção está ligada); duplo clique na barra maximiza
-- [ ] Arrastar a barra move a janela; modais e toasts ficam abaixo da barra
-- [ ] Tela cheia (vídeo) esconde a barra e a traz de volta ao sair
-- [ ] A página offline mostra a mesma barra e os botões dela funcionam
-- [ ] macOS/Linux: a barra de título nativa não muda
-
-**Notificações e indicador**
-- [ ] Uma mensagem com o app em segundo plano mostra uma notificação do sistema
-- [ ] Bandeja → **Silenciar notificações** faz elas pararem
-- [ ] O ícone na barra de tarefas mostra o ponto de não lidas; ele some depois da leitura
-- [ ] Num canal de voz o ícone da barra de tarefas mostra a chamada no lugar: microfone riscado vermelho (mutado), fone riscado vermelho (áudio desligado), microfone verde enquanto você fala, disco escuro com microfone verde conectado em silêncio, amarelo conectando ou reconectando. Ao sair da chamada volta o ponto de não lidas. Passar o mouse no ícone da bandeja diz o mesmo em palavras
-
-**Bandeja e sistema**
-- [ ] ★ O ícone da bandeja fica certo (barra de tarefas clara e escura, escala de 100% e 150%)
-- [ ] Fechar a janela esconde na bandeja; bandeja → **Abrir Dissonance** traz de volta; **Sair** fecha de verdade
-- [ ] Bandeja → **Fechar para a bandeja** desligado: fechar a janela encerra o app
-- [ ] ★ Instalador: a última página tem **Iniciar o Dissonance com o Windows**. Com a opção marcada, saia do Windows e entre de novo: o app abre com a janela na tela, e o item da bandeja **Iniciar com o sistema** está marcado
-- [ ] **Iniciar com o sistema** ligado pela bandeja, sair e entrar de novo: a janela abre na tela
-- [ ] Desligado de novo: ele não inicia mais com o Windows
-
-**Links**
-- [ ] `dissonance://invite/CODE` pelo navegador (ou Win+R) abre o app na página do convite, também com o app fechado
-- [ ] ★ Qual página exatamente abre para um convite quando a pessoa já está conectada
-- [ ] Um link para outro site clicado dentro do app abre no navegador do sistema, não na janela
-
-**Atualizações** (precisa de duas versões publicadas, ex.: `desktop-v0.2.0` e depois `0.2.1`)
-- [ ] ★ Com a 0.2.0 instalada e a 0.2.1 publicada: em ~15 s a bandeja mostra o download e depois **Reiniciar para atualizar (0.2.1)**
-- [ ] Reiniciar pela bandeja instala a atualização; a bandeja mostra a versão nova
-- [ ] Sair normalmente (sem clicar em reiniciar) também instala
-- [ ] ★ Com a 0.2.0 instalada e a 0.2.1 publicada, abra o app: uma janela pequena com o logo mostra "Procurando atualizações…", depois a barra de download e "Instalando a versão 0.2.1…"; a versão nova abre sozinha
-- [ ] Sem atualização (ou sem rede): a janela pequena aparece por cerca de um segundo e o app abre
-
-**Outras plataformas** (quando alguém tiver o hardware)
-- [ ] ★ macOS: o DMG instala; pedidos de permissão de gravação de tela/câmera/microfone; o seletor funciona
-- [ ] ★ Linux: o AppImage roda, a bandeja aparece (ou fechar para a bandeja fica desligado), compartilhamento de tela no Wayland e no X11
+O cliente Electron antigo foi aposentado: a 0.4.2 (`desktop-v0.4.2`, 30 de
+novembro de 2026) foi a última versão. As cópias instaladas continuam
+funcionando, porque carregam o app web do servidor, mas não recebem mais
+atualizações. O app nativo (seções 1 a 4) o substitui.
 
 ## Para mantenedores
 
@@ -373,10 +284,9 @@ aconteceu. Os itens marcados com ★ nunca foram rodados em hardware real.
   como "pre-release" no GitHub, de propósito: o atualizador do app Electron
   segue o "latest" do GitHub (veja o cabeçalho do workflow). "Run workflow"
   gera o build sem publicar (só artifacts).
-- Assinatura no Windows: os secrets do Azure Trusted Signing do workflow do
-  Electron (docs/desktop-code-signing.md) também assinam o exe e o
-  instalador nativos quando definidos; sem eles o SmartScreen avisa na
-  primeira execução.
+- Assinatura no Windows: os secrets do Azure Trusted Signing
+  (docs/desktop-code-signing.md) assinam o exe e o instalador nativos
+  quando definidos; sem eles o SmartScreen avisa na primeira execução.
 - Pacotes locais: `cd desktop-native && cargo build --release -p dissonance
   && packaging/package.sh linux` (precisa de `cargo install cargo-deb`).
 - Servidor para testadores: defina `REGISTRATION=invite` (padrão), crie a

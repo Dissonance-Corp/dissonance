@@ -103,8 +103,7 @@ save('desktop-native/assets/icon.ico', ico([16, 24, 32, 48, 64, 128, 256].map((s
 // macOS .icns (packaging/package.sh): Apple's grid leaves a margin around the tile (824 of 1024).
 save('desktop-native/assets/icon.png', await png(TILE, 1024, { art: 824 }))
 
-// Electron app and the Cast receiver on the TV.
-save('desktop/build/icon.png', await png(TILE, 1024))
+// The Cast receiver on the TV.
 save('cast-receiver/receiver/logo.png', await png(TILE, 512))
 
 // Android and iOS: sources for @capacitor/assets, the launcher icons themselves, and the splash

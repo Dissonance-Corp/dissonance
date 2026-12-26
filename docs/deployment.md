@@ -145,8 +145,8 @@ S3_REGION="us-east-1"
 # The token only lets builds be stored here: the native app installs one only when
 # the release job signed it (docs/desktop-code-signing.md, "The update signature").
 DESKTOP_RELEASE_TOKEN="a-long-secret"
-# Ceiling for a whole request (the Electron installer is ~120 MB, which is
-# why the default is 300 MiB); chat attachments are still limited by
+# Ceiling for a whole request (the retired Electron app's installer was
+# ~120 MB, which is why the default is 300 MiB); chat attachments are still limited by
 # MAX_UPLOAD_BYTES. If there is a reverse proxy in front (nginx etc.), its body
 # limit also has to allow this (nginx: client_max_body_size 300m).
 MAX_REQUEST_BYTES=314572800

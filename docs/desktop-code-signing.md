@@ -1,31 +1,25 @@
-# Code signing for the desktop app (Electron)
+# Code signing for the desktop app
 
 **English** · [Português (Brasil)](pt-BR/desktop-code-signing.md)
 
-> The same Azure Trusted Signing secrets also sign the native
-> client (`.github/workflows/desktop-release.yml`: the exe and the NSIS
-> installer). Without them, the native Windows build comes out unsigned.
+> This page used to cover the Electron client too. It is retired: 0.4.2 was
+> its last version, installed copies keep working but get no updates, and
+> the native app replaces it. What follows is about the native app only.
 
-This guide explains how the `desktop/` installer starts coming out **signed**. Today it comes out unsigned, on purpose: nobody has a certificate yet.
+This guide explains how the native app's Windows build starts coming out **signed**. Today it comes out unsigned, on purpose: nobody has a certificate yet.
 
 **Effect of not signing**
-- **Windows:** SmartScreen shows "Windows protected your PC" on the first install. Auto-update keeps working.
-- **macOS:** Gatekeeper blocks the app (you have to right-click → Open), and **auto-update doesn't work**.
+- **Windows:** SmartScreen shows "Windows protected your PC" on the first install. Updates keep working: they are checked with the update signature below, not with this one.
+- **macOS:** the app is signed ad hoc and not notarized (`desktop-native/packaging/package.sh`): the first time, allow it in System Settings → Privacy & Security → Open Anyway. The release workflow has no Developer ID or notarization step.
 - **Linux:** no signing needed.
 
-Nothing in the code needs to change when the credentials arrive. The [`desktop-electron-release.yml`](../.github/workflows/desktop-electron-release.yml) workflow signs on its own as soon as the *secrets* exist. Without them, it warns in the log and builds the installer unsigned.
+Nothing in the code needs to change when the credentials arrive. The [`desktop-release.yml`](../.github/workflows/desktop-release.yml) workflow signs the exe and the NSIS installer on its own as soon as the *secrets* exist. Without them, it warns in the log and builds them unsigned.
 
-> About this guide: the names of the secrets and options below were checked against the `electron-builder` 26.18.0 the project uses. The steps in the Microsoft and Apple portals **were not checked** (they depend on paid accounts and the screens change). Follow their official documentation if anything differs.
+> About this guide: the steps in the Microsoft portal **were not checked** (they depend on a paid account and the screens change). Follow the official documentation if anything differs.
 
 ## How the workflow decides
 
-| Platform | Signs when | If something is missing |
-|---|---|---|
-| Windows | **all** 7 Azure secrets exist | warning in the log, unsigned installer |
-| macOS | `CSC_LINK` exists | warning in the log, unsigned app |
-| macOS (notarize) | `CSC_LINK` **and** `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID` | signed, but not notarized (warning in the log) |
-
-When the credentials exist, signing becomes **mandatory** (`forceCodeSigning`): if it fails, the build fails instead of publishing an unsigned installer by mistake. The secrets live in the repository's *Settings → Secrets and variables → Actions*; in a public repository, in the `release` environment instead ([self-hosted-runner.md](self-hosted-runner.md), "The release secrets").
+It signs when the `AZURE_SIGNING_ENDPOINT` secret is set, and then uses the other five below: set all six together. A signing step that fails stops the build, so an unsigned installer is not published by mistake. The secrets live in the repository's *Settings → Secrets and variables → Actions*; in a public repository, in the `release` environment instead ([self-hosted-runner.md](self-hosted-runner.md), "The release secrets").
 
 ## Windows: Azure Trusted Signing
 
@@ -46,37 +40,6 @@ Chosen because it doesn't need a USB token (new EV certificates require hardware
 | `AZURE_SIGNING_ENDPOINT` | address of the account's region, e.g. `https://weu.codesigning.azure.net` (it must be the one for the region where the account was created) |
 | `AZURE_SIGNING_ACCOUNT` | name of the signing account |
 | `AZURE_SIGNING_PROFILE` | name of the certificate profile |
-| `AZURE_SIGNING_PUBLISHER` | publisher name **exactly as it appears in the certificate**, e.g. `CN=Minha Empresa Ltda, O=Minha Empresa Ltda, L=Sao Paulo, C=BR` |
-
-`AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET` are read directly by Microsoft's signing module. The four `AZURE_SIGNING_*` are passed to `electron-builder` by the workflow, because it rejects the `azureSignOptions` block if any of the fields `endpoint`, `codeSigningAccountName`, `certificateProfileName` and `publisherName` is missing.
-
-### Careful with `publisherName`
-The installed app checks the signature of each update against this name. If it doesn't match the certificate **exactly**, **the update is refused** on every computer. After the first signed version, don't change the publisher name without planning the migration. Installing a signed version over an unsigned one is allowed: the old app doesn't verify anything, because it didn't record any publisher.
-
-## macOS: Developer ID and notarization
-
-Requires a paid **Apple Developer** account.
-
-### What to get
-1. In Apple's developer portal, create a **Developer ID Application** certificate.
-2. Export it as a `.p12` (Keychain Access → export), with a password.
-3. Convert it to base64: on macOS, `base64 -i certificate.p12 | pbcopy`.
-4. Generate an **app-specific password** at appleid.apple.com (*Sign-In and Security → App-Specific Passwords*).
-5. Write down the **Team ID** (10 characters, in the developer account).
-
-### GitHub secrets
-
-| Secret | Value |
-|---|---|
-| `CSC_LINK` | the `.p12` in base64 |
-| `CSC_KEY_PASSWORD` | password of the `.p12` |
-| `APPLE_ID` | e-mail of the Apple account |
-| `APPLE_APP_SPECIFIC_PASSWORD` | the app-specific password (not the account password) |
-| `APPLE_TEAM_ID` | Team ID |
-
-Without `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` the app comes out signed but **not notarized**, and Gatekeeper still blocks it. `electron-builder` also accepts the App Store Connect API key (`APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`) instead of e-mail and password, and its documentation recommends that option; the current workflow does **not** pass these three variables through (they would have to be added to the "macOS signing" step).
-
-The app is already ready for the *hardened runtime*: [`build/entitlements.mac.plist`](../desktop/build/entitlements.mac.plist) allows the JIT that Electron needs, the microphone and the camera.
 
 ## The update signature (native app)
 
@@ -149,19 +112,13 @@ signature goes with them. Whoever builds the app from changed source has to use 
 key (their file, their secret): the project's key signs only what the project's release
 job built.
 
-The Electron app (`desktop/`) is not covered by this: it updates through
-`electron-updater`, which checks the operating system's signature above when there is one.
-
 ## How to test after setting it up
 
-1. From GitHub: *Actions → Desktop (Electron) release → Run workflow* (a manual run doesn't publish anything, it only produces the installers as artifacts).
-2. Check in the log of the "Build installers" step that the "SEM assinatura" warning does **not** appear.
-3. Windows: download the `.exe`, right-click → *Properties → Digital Signatures*. It should list the publisher.
-4. macOS: `codesign --verify --deep --strict --verbose=2 Dissonance.app` and `spctl --assess --type execute --verbose Dissonance.app` (it should say *accepted* and *Notarized Developer ID*).
-5. Only then publish a `desktop-v…` tag and test the update from one version to the next.
+1. From GitHub: *Actions → Desktop release → Run workflow* (a manual run doesn't publish anything, it only produces the builds as artifacts).
+2. Check in the log that the two "Sign …" steps ran and that the "Unsigned Windows build" warning does **not** appear.
+3. Download the installer, right-click → *Properties → Digital Signatures*. It should list the publisher.
 
 ## What has not been validated yet
 
-- No real signing has been done (there are no credentials). What was verified: the configuration format passes `electron-builder`'s validation; the workflow step builds the right arguments in the six scenarios (no secrets, complete Azure, incomplete Azure, macOS with and without `CSC_LINK`, Linux); `forceCodeSigning` makes the build fail when there is no certificate.
-- The PowerShell `TrustedSigning` module is installed by `electron-builder` itself on the GitHub runner; it has not been run.
+- No real signing has been done (there are no credentials): the two signing steps have never run.
 - The final validation needs a run of the workflow with the real secrets.

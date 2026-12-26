@@ -573,11 +573,14 @@ login com Google registra o e-mail de quem entrou.
   um arquivo enviado como SVG virava um `blob:` da origem do app que rodava o
   script dele ao ser aberto numa aba nova.
 
-**Electron (`desktop/`)**
+**Electron (aposentado)**
+- A 0.4.2 foi a última versão. As cópias instaladas continuam funcionando,
+  mas não recebem atualizações: uma falha encontrada nelas fica lá. O app
+  nativo o substitui.
 - `contextIsolation`, `sandbox` e `webSecurity` ligados; `nodeIntegration`
   desligado.
-- Só navega dentro do endereço do app (`desktop/config.js`). O resto abre no
-  navegador do sistema, e só `http`/`https`.
+- Só navega dentro do endereço do app. O resto abre no navegador do sistema,
+  e só `http`/`https`.
 
 **Nativo (`desktop-native/`)** e **mobile (Capacitor)**
 - O nativo usa o token Bearer, guardado no cofre de senhas do sistema
@@ -660,8 +663,8 @@ login com Google registra o e-mail de quem entrou.
   aparecendo. Veja "O que isto não impede" naquela seção.
 
 **Como os apps são construídos (os workflows de versão)**
-- Os jobs que constroem e publicam os apps de desktop (`desktop-release.yml`,
-  `desktop-electron-release.yml`, `ffmpeg-helper.yml`) rodam com o token que
+- Os jobs que constroem e publicam o app de desktop (`desktop-release.yml`,
+  `ffmpeg-helper.yml`) rodam com o token que
   publica uma versão para todo app instalado (`DESKTOP_RELEASE_TOKEN`), com
   escrita nas releases do GitHub e, quando configurados, com os segredos de
   assinatura de código.

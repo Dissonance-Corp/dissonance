@@ -30,7 +30,6 @@ Navegador (Sender)                 Backend                    TV (Receiver)     
   | Chrome e parecidos | `webCastSender.ts` (Cast Web Sender SDK) | o do Chrome |
   | App Android | `capacitorCastSender.ts` → plugin `CastPlugin.java` (Cast SDK do Android) | o do Android (`MediaRouteChooserDialog`) |
   | App nativo (desktop) | `dissonance-core/src/cast/`, em Rust, fora do `castSender()` (ver "App nativo") | a lista do próprio app |
-  | App Electron | ainda não: o botão não aparece | — |
 
   O WebView do Android não tem `chrome.cast`, por isso o app usa o SDK nativo. O plugin só
   aceita mandar o launch token, no namespace do Dissonance; o site não manda mais nada à TV.

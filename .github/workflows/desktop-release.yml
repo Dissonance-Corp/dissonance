@@ -1,5 +1,5 @@
 # Native desktop client (desktop-native/) releases. Tags are `native-v*`
-# — `desktop-v*` belongs to the Electron app's releases.
+# — `desktop-v*` was the retired Electron app's (0.4.2 was its last version).
 #
 # - Tag `native-vX.Y.Z` → a *stable* build: Linux (.deb, .tar.gz), Windows
 #   (installer + .zip) and macOS (arm64 + x86_64 .dmg), published as a
@@ -35,9 +35,9 @@
 # (docs/desktop-code-signing.md, "The update signature"). Without the secret
 # a tag publishes nothing to the server.
 #
-# Windows signing is optional: with the Azure Trusted Signing secrets the
-# Electron workflow uses (docs/desktop-code-signing.md), the exe and the
-# installer are signed; without them they ship unsigned (SmartScreen warns).
+# Windows signing is optional: with the Azure Trusted Signing secrets
+# (docs/desktop-code-signing.md), the exe and the installer are signed;
+# without them they ship unsigned (SmartScreen warns).
 name: Desktop release
 
 on:
