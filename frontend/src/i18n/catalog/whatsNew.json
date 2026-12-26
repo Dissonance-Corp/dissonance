@@ -1,4 +1,26 @@
 {
+  "whatsNew.21.macApp.title": {
+    "pt-BR": "O Dissonance chegou ao macOS",
+    "en": "Dissonance is on macOS",
+    "es": "Dissonance llega a macOS",
+    "de": "Dissonance gibt es jetzt für macOS",
+    "zh-CN": "Dissonance 登陆 macOS",
+    "ru": "Dissonance теперь есть на macOS",
+    "ja": "macOS 版 Dissonance が登場",
+    "ko": "이제 macOS에서도 Dissonance를",
+    "hi": "Dissonance अब macOS पर भी"
+  },
+  "whatsNew.21.macApp.body": {
+    "pt-BR": "A primeira versão de teste do app para Mac está na página inicial, para Apple Silicon e Intel. Algumas coisas ainda podem falhar: se algo der errado, conte para a gente.",
+    "en": "The first test version of the Mac app is on the homepage, for Apple Silicon and Intel. Some things may still fail: if something goes wrong, tell us.",
+    "es": "La primera versión de prueba de la app para Mac está en la página de inicio, para Apple Silicon e Intel. Algunas cosas todavía pueden fallar: si algo sale mal, cuéntanoslo.",
+    "de": "Die erste Testversion der Mac-App ist auf der Startseite, für Apple Silicon und Intel. Manches kann noch haken: Wenn etwas schiefgeht, sag uns Bescheid.",
+    "zh-CN": "Mac 应用的首个测试版已在首页提供，支持 Apple Silicon 和 Intel。部分功能可能还会出错：遇到问题请告诉我们。",
+    "ru": "Первая тестовая версия приложения для Mac уже на главной странице, для Apple Silicon и Intel. Что-то ещё может не работать: если возникнут проблемы, расскажите нам.",
+    "ja": "Mac 版アプリの最初のテスト版をホームページで公開しました（Apple Silicon と Intel に対応）。まだうまく動かないところがあるかもしれません。問題があればお知らせください。",
+    "ko": "Mac 앱의 첫 테스트 버전을 홈페이지에서 받을 수 있어요. Apple Silicon과 Intel을 모두 지원해요. 아직 잘 안 되는 부분이 있을 수 있으니, 문제가 생기면 알려 주세요.",
+    "hi": "Mac ऐप का पहला परीक्षण संस्करण होमपेज पर है, Apple Silicon और Intel दोनों के लिए। कुछ चीज़ें अभी काम न करें, ऐसा हो सकता है: कोई दिक्कत आए तो हमें बताएँ।"
+  },
   "whatsNew.20.fortress.title": {
     "pt-BR": "O tema Warcraft agora é Fortaleza",
     "en": "The Warcraft theme is now Fortress",
@@ -20,28 +42,6 @@
     "ja": "見た目はそのままに、旗の紋章がオリジナルになりました。World of Warcraft のキャラクターのアイコンも新しくなり、「タレント」タブには各キャラクターのタレントとその効果が並びます。",
     "ko": "모습은 그대로이고, 깃발에는 저희가 만든 문장이 들어갔어요. World of Warcraft 캐릭터의 아이콘도 새로워졌고, 특성 탭에서 각 캐릭터의 특성과 효과를 볼 수 있어요.",
     "hi": "दिखावट वही है, बस झंडों पर हमारे अपने चिह्न हैं। World of Warcraft के पात्रों के आइकन भी नए हैं, और प्रतिभा टैब में हर पात्र की प्रतिभाएँ और उनका असर दिखता है।"
-  },
-  "whatsNew.19.macApp.title": {
-    "pt-BR": "Dissonance para macOS: em breve",
-    "en": "Dissonance for macOS: coming soon",
-    "es": "Dissonance para macOS: muy pronto",
-    "de": "Dissonance für macOS: demnächst",
-    "zh-CN": "Dissonance macOS 版即将推出",
-    "ru": "Dissonance для macOS: скоро",
-    "ja": "macOS 版 Dissonance、まもなく登場",
-    "ko": "macOS용 Dissonance, 곧 출시",
-    "hi": "macOS के लिए Dissonance: जल्द आ रहा है"
-  },
-  "whatsNew.19.macApp.body": {
-    "pt-BR": "O app para Mac está quase pronto, para Apple Silicon e Intel. O download chega à página inicial em janeiro.",
-    "en": "The Mac app is almost ready, for Apple Silicon and Intel. The download arrives on the homepage in January.",
-    "es": "La app para Mac está casi lista, para Apple Silicon e Intel. La descarga llega a la página de inicio en enero.",
-    "de": "Die Mac-App ist fast fertig, für Apple Silicon und Intel. Der Download kommt im Januar auf die Startseite.",
-    "zh-CN": "Mac 应用即将完成，支持 Apple Silicon 和 Intel。一月起可在首页下载。",
-    "ru": "Приложение для Mac почти готово, для Apple Silicon и Intel. Скачать его можно будет на главной странице в январе.",
-    "ja": "Mac 版アプリはもうすぐ完成します（Apple Silicon と Intel に対応）。1 月にホームページからダウンロードできるようになります。",
-    "ko": "Mac 앱이 거의 완성됐어요. Apple Silicon과 Intel을 모두 지원해요. 1월에 홈페이지에서 내려받을 수 있어요.",
-    "hi": "Mac ऐप लगभग तैयार है, Apple Silicon और Intel दोनों के लिए। डाउनलोड जनवरी में होमपेज पर आएगा।"
   },
   "whatsNew.17.railMenu.title": {
     "pt-BR": "Um menu no topo da barra de servidores",
