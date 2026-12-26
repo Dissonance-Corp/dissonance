@@ -120,6 +120,17 @@
     "ko": "지금 시도",
     "hi": "अभी कोशिश करें"
   },
+  "oldApp.retired": {
+    "pt-BR": "Este aplicativo foi descontinuado e não recebe mais atualizações. Instale o novo app do Dissonance.",
+    "en": "This app has been retired and no longer gets updates. Install the new Dissonance app.",
+    "es": "Esta aplicación se ha retirado y ya no recibe actualizaciones. Instala la nueva app de Dissonance.",
+    "de": "Diese App wurde eingestellt und erhält keine Updates mehr. Installiere die neue Dissonance-App.",
+    "zh-CN": "此应用已停止维护，不再更新。请安装新版 Dissonance 应用。",
+    "ru": "Это приложение больше не поддерживается и не получает обновлений. Установите новое приложение Dissonance.",
+    "ja": "このアプリは提供を終了し、今後は更新されません。新しい Dissonance アプリをインストールしてください。",
+    "ko": "이 앱은 지원이 종료되어 더 이상 업데이트되지 않아요. 새 Dissonance 앱을 설치하세요.",
+    "hi": "यह ऐप बंद कर दिया गया है और अब इसे अपडेट नहीं मिलेंगे। नया Dissonance ऐप इंस्टॉल करें।"
+  },
   "dm.group.members": {
     "pt-BR": "{n} membros",
     "en": "{n} members",

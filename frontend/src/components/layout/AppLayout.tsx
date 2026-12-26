@@ -12,6 +12,7 @@ import MemberPanel from './MemberPanel'
 import { SidebarResizeHandle } from './SidebarResizeHandle'
 import { VoiceControlsBar } from '@/components/voice/VoiceControlsBar'
 import { ConnectionBanner } from '@/components/ui/ConnectionBanner'
+import { OldDesktopAppNotice } from '@/components/ui/OldDesktopAppNotice'
 import { useUserNotifications } from '@/hooks/useUserNotifications'
 import { usePushNotifications } from '@/hooks/usePushNotifications'
 import { useUIStore } from '@/stores/uiStore'
@@ -184,6 +185,7 @@ export default function AppLayout() {
       >
         {guest && <GuestBar />}
         <ConnectionBanner />
+        <OldDesktopAppNotice />
         <Outlet />
         {/* The backup of encrypted messages asks by itself, once (docs/e2ee.md §15). */}
         {!guest && <BackupPrompts />}
