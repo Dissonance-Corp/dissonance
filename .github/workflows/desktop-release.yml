@@ -414,11 +414,23 @@ jobs:
     # On the same machine as the Linux build.
     runs-on: ${{ (vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
     steps:
+      # The same test as "Release channel" above. Not `contains(ref_name, '-')`:
+      # every tag has the hyphen of `native-`.
+      - name: Release title
+        id: title
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^native-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "name=Dissonance $GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=Dissonance native $GITHUB_REF_NAME (testing)" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           # Always flagged pre-release: see the note at the top of this file.
           prerelease: true
-          name: ${{ contains(github.ref_name, '-') && format('Dissonance native {0} (testing)', github.ref_name) || format('Dissonance {0}', github.ref_name) }}
+          name: ${{ steps.title.outputs.name }}
           generate_release_notes: true
           body: |
             **Windows:** run `dissonance-*-windows-x86_64-setup.exe` (per-user install, no admin; the app updates itself from here on).
