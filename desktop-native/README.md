@@ -5,8 +5,8 @@ no Electron). It talks to the Elixir/Phoenix server directly, over the
 same REST + Phoenix Channels protocol as the web client, and draws with
 egui on the GPU.
 
-It is the desktop client the project works on now (version 0.25.0, end of
-November 2026) and has every feature of the web client, plus the
+It is the desktop client the project works on now (version 0.32.0, end of
+December 2026) and has every feature of the web client, plus the
 desktop-only ones listed below. The Electron app in [`../desktop/`](../desktop/README.md)
 is the older desktop client.
 
@@ -358,10 +358,11 @@ videos open in the system player.
 
 A PR bumps `version` in `Cargo.toml` (and `Cargo.lock`), titled
 `chore(desktop): version X.Y.Z`. After it merges, tag `native-vX.Y.Z` on
-`main`: `desktop-release.yml` builds Windows and Linux on the
-self-hosted runners, signs each file (the `DISSONANCE_UPDATE_SIGNING_KEY`
-secret; without it nothing is published) and publishes to the Dissonance
-server. Several merged
+`main`: `desktop-release.yml` builds Windows and Linux (and macOS, on every
+tag of a public repository; where the jobs run is in
+`docs/self-hosted-runner.md`), signs each file (the
+`DISSONANCE_UPDATE_SIGNING_KEY` secret; without it nothing is published)
+and publishes to the Dissonance server. Several merged
 PRs go into one release. What people will notice goes in "What's new"
 (`frontend/src/lib/whatsNew.json`, see `docs/whats-new.md`), which the app
 bakes in when it is built.
