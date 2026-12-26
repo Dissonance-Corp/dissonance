@@ -37,6 +37,8 @@ jobs:
     # A pull request from a fork never runs on the self-hosted runners
     # (docs/self-hosted-runner.md, "Pull requests from forks").
     runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    # A stuck job would otherwise hold a machine for GitHub's default of six hours.
+    timeout-minutes: 30
     # The Elixir and Erlang of backend/Dockerfile, on Debian (glibc), not Alpine (musl):
     # Erlang up to 27.3.4.19 sized its alternate signal stack with SIGSTKSZ, a fixed constant on musl,
     # and on GitHub's newer CPUs (larger register state) the kernel refuses it, so the
