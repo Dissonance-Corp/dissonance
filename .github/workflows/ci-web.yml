@@ -32,6 +32,8 @@ jobs:
     # A pull request from a fork never runs on the self-hosted runners
     # (docs/self-hosted-runner.md, "Pull requests from forks").
     runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    # A stuck job would otherwise hold a machine for GitHub's default of six hours.
+    timeout-minutes: 30
     # Same image as frontend/Dockerfile.
     container: node:22.14.0-slim
     defaults:
