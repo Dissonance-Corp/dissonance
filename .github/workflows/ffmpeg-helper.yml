@@ -61,8 +61,8 @@ jobs:
           FFMPEG_WORK="$RUNNER_TEMP/ffmpeg-helper" FFMPEG_OUT="$PWD/helper-out" \
             desktop-native/packaging/ffmpeg/build.sh all
 
-      # Flagged pre-release like the native releases: the Electron app's
-      # updater follows GitHub's "latest" release.
+      # Flagged pre-release so it never becomes the repository's "latest"
+      # release: that is the native app's.
       - name: Publish as a GitHub release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
