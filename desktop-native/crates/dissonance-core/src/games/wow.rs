@@ -1,6 +1,6 @@
 //! World of Warcraft: Forever: keeps the Dissonance addon installed in the
-//! game and reads the character it saves (a port of the Electron app's
-//! `wow-addon.js`, `wow-addon-watch.js` and `wow-character.js`).
+//! game and reads the character it saves (a port of the retired Electron
+//! app's code).
 //!
 //! The addon only reads what the game shows every player (name, race, class,
 //! level, zone) into `SavedVariables/Dissonance.lua`, which the game writes
@@ -21,10 +21,10 @@ const MAX_TEXT: usize = 60;
 /// Other characters sent along with the one played last (the server keeps 20).
 const MAX_OTHER_CHARACTERS: usize = 19;
 
-/// The addon as the app ships it (the same files as the Electron app's).
+/// The addon as the app ships it.
 const ADDON_FILES: &[(&str, &[u8])] = &[
-    ("Dissonance.toc", include_bytes!("../../../../../desktop/addons/Dissonance/Dissonance.toc")),
-    ("Dissonance.lua", include_bytes!("../../../../../desktop/addons/Dissonance/Dissonance.lua")),
+    ("Dissonance.toc", include_bytes!("../../addons/Dissonance/Dissonance.toc")),
+    ("Dissonance.lua", include_bytes!("../../addons/Dissonance/Dissonance.lua")),
 ];
 
 /// The game's class tokens (the same in every language).

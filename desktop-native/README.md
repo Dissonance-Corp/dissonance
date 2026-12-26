@@ -7,8 +7,9 @@ egui on the GPU.
 
 It is the desktop client the project works on now (version 0.32.0, end of
 December 2026) and has every feature of the web client, plus the
-desktop-only ones listed below. The Electron app in [`../desktop/`](../desktop/README.md)
-is the older desktop client.
+desktop-only ones listed below. It replaces the older Electron app, which
+is retired: 0.4.2 was its last version, and installed copies keep working
+but get no updates.
 
 The web client (`frontend/`) is the reference design. The native app uses
 the same color tokens (`design/themes/`), the same Lucide icons, the same

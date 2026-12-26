@@ -1,6 +1,6 @@
 //! Shared, platform-independent game matching logic.
 //!
-//! Ported from `desktop/games.js` (Electron wrapper) — same table, same
+//! Ported from the retired Electron app's `games.js`: same table, same
 //! normalization rules, so desktop clients report identical names.
 
 /// Known games: normalized executable name → display name.

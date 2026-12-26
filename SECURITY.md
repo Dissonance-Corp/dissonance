@@ -19,8 +19,9 @@ anyone else's instance: they are real people's servers and conversations.
 ## What gets fixes
 
 The newest release of each: the server (`server-vX.Y.Z`) and the desktop
-apps (`native-vX.Y.Z`, `desktop-vX.Y.Z`). Fixes go into the next release,
-not into older ones.
+app (`native-vX.Y.Z`). Fixes go into the next release, not into older ones.
+The older Electron desktop app is retired (0.4.2 was its last version) and
+gets no fixes: installed copies keep working, but move to the native app.
 
 ## What is protected, and what isn't
 

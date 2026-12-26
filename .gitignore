@@ -56,10 +56,6 @@ Thumbs.db
 *.swo
 *~
 
-# Desktop app (desktop/)
-desktop/node_modules/
-desktop/dist/
-
 # Mobile app (mobile/)
 mobile/node_modules/
 mobile/android/local.properties

@@ -31,7 +31,6 @@ body:
       options:
         - Web
         - Desktop app (native)
-        - Desktop app (Electron, the older one)
         - Android or iPhone app
         - Server, or ./dissonance (self-hosting)
     validations:

@@ -1,4 +1,4 @@
-//! "Stream": the Electron app's picker (`desktop/screen-picker.html`)
+//! "Stream": the retired Electron app's screen picker
 //! — Screens / Windows tabs with counts, thumbnails in a grid (accent ring
 //! and ✓ on the chosen one, double-click streams it), and a bottom bar with
 //! the sound switch, Cancel and Stream. Native adds quality and frame rate

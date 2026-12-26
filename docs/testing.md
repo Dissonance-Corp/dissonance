@@ -2,13 +2,9 @@
 
 **English** · [Português (Brasil)](pt-BR/testing.md)
 
-Thanks for testing! This page covers both desktop clients:
-
-- **Native Rust client (`desktop-native/`) — the desktop app people
-  download.** Sections 1 to 4.
-- **Electron app (`desktop/`) — the older client.** Section 5. Its last
-  release is `desktop-v0.4.2` (30 November 2026); new desktop work happens in
-  the native client.
+Thanks for testing! This page covers the desktop app: the native Rust
+client (`desktop-native/`), the one people download. The older Electron app
+is retired (section 5).
 
 ## 1. Install (native Rust client)
 
@@ -247,95 +243,12 @@ Tick what you tried; note anything odd in a report. Things marked ★ have
 - [ ] Admin panel → **Attacks**: what the server refused in the last hour;
       block an address and unblock it
 
-## 5. Electron app (older client)
+## 5. Electron app (retired)
 
-Builds come from GitHub → Releases, tagged `desktop-vX.Y.Z` (normal releases,
-not pre-releases). Installed apps update themselves from the Dissonance server
-(the workflow uploads each build there), not from GitHub. Versions up to 0.2.8
-still point to GitHub: install a newer build by hand once.
-
-| System | File | Notes |
-|---|---|---|
-| Windows 10/11 | `Dissonance-X.Y.Z-win-x64.exe` | SmartScreen: **More info → Run anyway** while builds are unsigned |
-| macOS | `Dissonance-X.Y.Z-mac-<arch>.dmg` (drag to Applications) | Unsigned: **right-click → Open → Open**. Auto-update does not work unsigned |
-| Linux | `.AppImage` (updates itself) or `.deb` (does not) | |
-
-File names follow `Dissonance-${version}-${os}-${arch}.${ext}` (`artifactName`
-in `desktop/package.json`); check the release page for the exact names.
-
-Sign in with your account on the start page; "Entrar com Google" opens your
-normal browser and returns to the app by itself.
-
-For maintainers: how to build and release is in
-[`desktop/README.md`](../desktop/README.md). `cd desktop && npm test` runs
-the automated tests; the checklist below is what no unit test can cover. Run
-it on a **packaged** build (`npm run dist:win`, install it), because tray,
-start with the system, links and updates do not exist in `npm start`.
-
-### Checklist (Electron)
-
-Tick an item when it works; for a failure, write what happened next to it.
-Items marked ★ have never been run on real hardware.
-
-**Install & start**
-- [ ] Installs per-user, creates Start menu + desktop shortcuts, opens the app
-- [ ] Offline (Wi-Fi off, then start): offline page shows; **Tentar de novo** works once back online
-- [ ] Close, reopen: window size and position are remembered
-- [ ] Opening a second copy focuses the first (no second window)
-
-**Login**
-- [ ] Password account signs in; session survives closing and reopening the app
-- [ ] ★ **Entrar com Google**: system browser opens, returns to the app signed in
-- [ ] Close the Google tab without signing in: the app shows no broken state (after 5 min a timeout message)
-
-**Voice, camera, screen**
-- [ ] Join a voice channel, talk, mute/deafen; another computer hears you
-- [ ] Camera on: others see you
-- [ ] Share screen: the picker lists screens and windows with thumbnails; sharing the chosen one works
-- [ ] ★ Dissonance's own window does not show up in the picker
-- [ ] ★ Thumbnails are not blank (Windows can log `wgc_capture_session` errors)
-- [ ] Share a screen with audio on, and with audio off
-- [ ] Cancel the picker: nothing is shared and the call keeps working
-- [ ] ★ Windows, two people: a viewer draws (pincel and laser) on your share; you see it over your screen/window, the viewer does not see it twice, and **Limpar** erases it
-- [ ] ★ Same with a shared window: the drawing follows when you move or resize it, hides when minimised, and disappears when you stop sharing
-
-**Title bar (Windows)**
-- [ ] The bar is the Dissonance colour with red/yellow/green buttons at the left; the page starts right below it, with nothing hidden behind it
-- [ ] Yellow minimises, green maximises and then restores, red closes (or hides to the tray when that option is on); double-click on the bar maximises
-- [ ] Dragging the bar moves the window; modals and toasts stay below the bar
-- [ ] Fullscreen (video) hides the bar and brings it back on exit
-- [ ] Offline page shows the same bar and its buttons work
-- [ ] macOS/Linux: the native title bar is unchanged
-
-**Notifications & badge**
-- [ ] A message in the background shows a system notification
-- [ ] Tray → **Silenciar notificações** stops them
-- [ ] Taskbar icon shows the unread dot; it clears after reading
-- [ ] In a voice channel the taskbar icon shows the call instead: red crossed-out microphone (muted), red crossed-out headphones (sound off), green microphone while you talk, dark disc with a green microphone while connected and silent, yellow while (re)connecting. Leaving the call brings the unread dot back. Hovering the tray icon says the same in words
-
-**Tray & system**
-- [ ] ★ Tray icon looks right (light and dark taskbar, 100% and 150% scaling)
-- [ ] Closing the window hides to tray; tray → **Abrir Dissonance** brings it back; **Sair** really quits
-- [ ] Tray → **Fechar para a bandeja** off: closing the window quits
-- [ ] ★ Installer: the last page has **Iniciar o Dissonance com o Windows**. Checked, sign out/in to Windows: the app opens with its window on screen, and the tray item **Iniciar com o sistema** is ticked
-- [ ] **Iniciar com o sistema** on from the tray, sign out/in: the window opens on screen
-- [ ] Off again: it no longer starts with Windows
-
-**Links**
-- [ ] `dissonance://invite/CODE` from the browser (or Win+R) opens the app on the invite page, also when the app is closed
-- [ ] ★ Which page exactly opens for an invite when already signed in
-- [ ] A link to another site clicked inside the app opens in the system browser, not in the window
-
-**Updates** (needs two published versions, e.g. `desktop-v0.2.0` then `0.2.1`)
-- [ ] ★ With 0.2.0 installed and 0.2.1 released: within ~15 s the tray shows downloading, then **Reiniciar para atualizar (0.2.1)**
-- [ ] Restarting from the tray installs it; the tray shows the new version
-- [ ] Quitting normally (without clicking restart) also installs it
-- [ ] ★ With 0.2.0 installed and 0.2.1 released, open the app: a small window with the logo shows "Procurando atualizações…", then the download bar and "Instalando a versão 0.2.1…"; the new version opens by itself
-- [ ] No update (or no network): the small window shows for about a second and the app opens
-
-**Other platforms** (when someone has the hardware)
-- [ ] ★ macOS: DMG installs; screen-recording/camera/mic prompts; picker works
-- [ ] ★ Linux: AppImage runs, tray shows (or close-to-tray is off), screen share on Wayland and X11
+The older Electron client is retired: 0.4.2 (`desktop-v0.4.2`, 30 November
+2026) was its last version. Installed copies keep working, because they load
+the web app from the server, but get no updates. The native app (sections 1
+to 4) replaces it.
 
 ## For maintainers
 
@@ -354,9 +267,9 @@ Items marked ★ have never been run on real hardware.
   testing builds of the app are offered it, and its release is flagged
   "pre-release" on GitHub. A stable tag is a regular release (GitHub's
   "latest"). "Run workflow" builds without publishing (artifacts only).
-- Windows signing: the Azure Trusted Signing secrets of the Electron
-  workflow (docs/desktop-code-signing.md) also sign the native exe and
-  installer when set; without them SmartScreen warns on first run.
+- Windows signing: the Azure Trusted Signing secrets
+  (docs/desktop-code-signing.md) sign the native exe and installer when
+  set; without them SmartScreen warns on first run.
 - Local packages: `cd desktop-native && cargo build --release -p dissonance
   && packaging/package.sh linux` (needs `cargo install cargo-deb`).
 - Server for testers: set `REGISTRATION=invite` (default), create the first

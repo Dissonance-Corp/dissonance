@@ -1,7 +1,8 @@
 # Dissonance web client
 
-The React app people use in the browser at `/app`, and the one the Electron
-desktop app and the Android/iPhone apps load. The same build also holds the
+The React app people use in the browser at `/app`, and the one the
+Android/iPhone apps load (and installed copies of the retired Electron
+desktop app, through `window.dissonanceDesktop`). The same build also holds the
 site's front page at the domain root (`home.html`, `src/home/`), with the
 desktop downloads. It is the **reference design**:
 the native desktop app ports its screens from the components here.

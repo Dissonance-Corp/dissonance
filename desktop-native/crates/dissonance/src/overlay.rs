@@ -1,5 +1,5 @@
 //! What viewers draw on your shared screen, shown on your real screen (the
-//! Electron app's `annotation-overlay.js`): a transparent window over the
+//! retired Electron app's annotation overlay): a transparent window over the
 //! shared screen or window that ignores the mouse, never takes focus, stays
 //! on top, and is excluded from screen capture — otherwise the drawings
 //! would be captured and sent back to the viewers. Windows only; on macOS

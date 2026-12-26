@@ -8,7 +8,6 @@ Dissonance is a self-hosted Discord-like chat. The repository is
 | `backend/` | Elixir/Phoenix API + websockets (Postgres, Redis, LiveKit for voice) |
 | `frontend/` | Web client (React + Vite). The **reference design** |
 | `desktop-native/` | Native desktop client (Rust, egui/eframe, LiveKit Rust SDK). Current focus |
-| `desktop/` | Older Electron desktop client |
 | `design/themes/` | Color tokens shared by web and native |
 | `docs/` | Deployment, testing, voice, signing, self-hosted runner |
 
