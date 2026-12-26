@@ -1,0 +1,148 @@
+{
+  "name": "dissonance-desktop",
+  "version": "0.4.2",
+  "description": "Dissonance desktop app",
+  "author": "Dissonance",
+  "homepage": "https://www.dissonance.com.br",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "pack": "electron-builder --win --x64 --dir",
+    "dist": "electron-builder --win --x64 --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --arm64 --x64 --publish never",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "br.net.arida.dissonance",
+    "productName": "Dissonance",
+    "files": [
+      "*.js",
+      "offline.html",
+      "screen-picker.html",
+      "overlay.html",
+      "splash.html",
+      "build/icon.png",
+      "build/entitlements.mac.plist",
+      "addons/**",
+      "!*.test.js",
+      "!*.tmp.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/src/i18n/catalog/dialogs.json",
+        "to": "i18n/dialogs.json"
+      }
+    ],
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableCookieEncryption": true,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "protocols": [
+      {
+        "name": "Dissonance",
+        "schemes": [
+          "dissonance"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://www.dissonance.com.br/api/desktop/feed/electron"
+      }
+    ],
+    "artifactName": "Dissonance-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "category": "public.app-category.social-networking",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "O Dissonance usa o microfone nos canais de voz.",
+        "NSCameraUsageDescription": "O Dissonance usa a câmera nas chamadas de vídeo.",
+        "NSScreenCaptureUsageDescription": "O Dissonance grava a tela para compartilhá-la nos canais de voz."
+      }
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Network;Chat;InstantMessaging",
+      "maintainer": "Dissonance <noreply@dissonance.com.br>",
+      "synopsis": "Chat de voz e texto"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "installerLanguages": [
+        "en_US",
+        "pt_BR"
+      ],
+      "include": "build/installer.nsh",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}

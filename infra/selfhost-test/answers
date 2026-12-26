@@ -1,0 +1,18 @@
+# Answers for the end-to-end test (run.sh). A person never needs these: ./dissonance setup asks.
+PLACE=vps
+DOMAIN=wizard.localhost
+ACME_EMAIL=ops@example.com
+SERVER_NAME=Wizard test
+REGISTRATION=invite
+FEDERATION=off
+# The outside checks, asked of a stand-in (checker.Caddyfile) that "sees" a documentation
+# address (RFC 5737): the instance is never reached from outside here.
+OUTSIDE_CHECKS=yes
+CHECK_URL=http://127.0.0.1:8099
+# Backups into a folder of the test's container.
+BACKUP=folder
+BACKUP_FOLDER=/backups
+# Test only: wizard.localhost resolves to this machine without DNS, and its certificate is
+# Caddy's own.
+SKIP_DNS_CHECK=yes
+INSECURE_TLS=yes

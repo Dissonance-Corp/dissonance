@@ -1,0 +1,81 @@
+# End-to-end tests (Playwright, frontend/src/test/e2e), only when started by hand
+# (Actions → "E2E" → Run workflow). They need the whole stack (Postgres, Redis, LiveKit, backend, web) and take a few minutes. See docs/testing.md,
+# "End-to-end".
+#
+# It brings up a fresh stack with Docker Compose (sign-up open, a new secret), runs
+# Playwright in its official image on the host network, and removes everything at the end.
+# On GitHub's machines in a public repository, on a self-hosted Linux runner in a private
+# one (docs/self-hosted-runner.md): there, ports 4000, 5173 and LiveKit's must be free.
+name: E2E
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    name: E2E (Linux, fresh stack)
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    timeout-minutes: 40
+    env:
+      COMPOSE_PROJECT_NAME: dissonance-e2e
+      # compose.e2e.yaml: no fixed container names, Postgres/LocalStack not on the
+      # host, so the runner's other stacks don't clash (see the file).
+      COMPOSE_FILE: compose.yaml:compose.e2e.yaml
+      REGISTRATION: open
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The runner's folder is shared with desktop-release.yml, which keeps
+          # desktop-native/target there between runs: the default clean deleted that cache.
+          clean: false
+
+      - name: Start the stack
+        run: |
+          export SECRET_KEY_BASE="$(openssl rand -base64 48)"
+          docker compose up -d --build
+          # The backend compiles on its first start: give it time.
+          for i in $(seq 1 120); do
+            curl -sf http://localhost:4000/health >/dev/null && curl -sf http://localhost:5173/app/ >/dev/null && exit 0
+            sleep 5
+          done
+          docker compose logs --tail 80 backend frontend
+          exit 1
+
+      - name: Run Playwright
+        id: playwright
+        # The official image has Chromium and its libraries; host network reaches the stack.
+        run: |
+          # An empty database: the first account needs the code the backend logs at startup.
+          code=$(docker compose logs backend | grep -Eo 'invite code field: [A-Z0-9-]+' | tail -n 1 | sed 's/.*: //')
+          [ -n "$code" ] || { echo "No setup code in the backend's log."; exit 1; }
+          docker run --rm --network host --ipc host \
+            -v "$PWD/frontend:/work" -w /work \
+            -e PLAYWRIGHT_BASE_URL=http://localhost:5173 -e CI=true -e E2E_SETUP_CODE="$code" \
+            mcr.microsoft.com/playwright:v1.64.1-noble \
+            sh -c "npm ci --no-audit --no-fund && npx playwright test"
+
+      - name: Upload the report
+        # Only when the tests themselves failed (an earlier failure leaves no report; with
+        # `clean: false` an old one may still be there). A full storage quota doesn't add
+        # another red error on top of the real one.
+        if: failure() && steps.playwright.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-linux
+          path: frontend/playwright-report
+          retention-days: 7
+
+      - name: Stop the stack
+        if: always()
+        run: |
+          docker compose down -v --remove-orphans
+          # Files the container wrote as root.
+          docker run --rm -v "$PWD/frontend:/work" alpine rm -rf /work/node_modules /work/.playwright /work/test-results /work/playwright-report

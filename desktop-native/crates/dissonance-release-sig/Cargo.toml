@@ -1,0 +1,13 @@
+[package]
+name = "dissonance-release-sig"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Who made a build of the desktop app: the signature the release job makes and the updater checks"
+
+[dependencies]
+ed25519-dalek = "2"
+base64 = "0.22"
+sha2 = "0.10"
+# A new key's 32 bytes (`sign-update keygen`).
+getrandom = "0.2"

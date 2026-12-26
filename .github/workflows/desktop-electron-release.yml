@@ -1,0 +1,291 @@
+# Electron desktop app (desktop/): installers for Windows, macOS and Linux, plus the
+# files electron-updater reads (latest*.yml) so installed apps update themselves.
+# Installed apps update from the Dissonance server (secrets DESKTOP_RELEASE_URL and
+# DESKTOP_RELEASE_TOKEN, see docs/deployment.md), NOT from GitHub. The GitHub release
+# below is only where people download the installers.
+#
+# How to ship a version:
+#   1. cd desktop && npm version 1.2.3 --no-git-tag-version   (edits package.json)
+#   2. commit and push (the server updates itself from main)
+#   3. git tag desktop-v1.2.3 && git push origin desktop-v1.2.3
+#   The tag MUST be "desktop-v" + the package.json version: the job fails otherwise.
+#
+# - Tag `desktop-v*`   -> test, build Windows and Linux, publish ONE GitHub release.
+#   A short job creates the release page first; each build then publishes its own
+#   files (server + release page) with no workflow artifacts in between: those count
+#   against the free plan's Actions storage quota (0.5 GB a month) and a full quota
+#   makes upload-artifact fail the whole release.
+# - "Run workflow"     -> test and build only; installers come as workflow artifacts.
+#
+# Where it builds: as the native app's release (the top of desktop-release.yml), except
+# that macOS builds only when "Run workflow" asks for it. Linux builds in an Ubuntu 22.04
+# container.
+#
+# Tags are separate from the Rust client's (`native-v*`, desktop-release.yml).
+#
+# Signing is optional: without the secrets below the installers are built unsigned
+# (with a warning). With them, signing becomes mandatory: if it fails, the build fails.
+# Step-by-step guide to get each value: docs/desktop-code-signing.md
+#   macOS:   CSC_LINK (base64 .p12), CSC_KEY_PASSWORD, APPLE_ID,
+#            APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+#   Windows: AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET (service principal) and
+#            AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT, AZURE_SIGNING_PROFILE,
+#            AZURE_SIGNING_PUBLISHER (Azure Trusted Signing)
+name: Desktop (Electron) release
+
+on:
+  push:
+    tags: ["desktop-v*"]
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: "Also build macOS (minutes count ×10 in a private repository)"
+        type: boolean
+        default: false
+      hosted_windows:
+        description: "Build Windows on GitHub's machines instead of the self-hosted runner (a private repository; counts ×2)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-electron-${{ github.ref }}
+  cancel-in-progress: false # never cancel a half-published release
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    # A tag first creates the release page; "Run workflow" skips that job.
+    needs: release-page
+    if: ${{ !cancelled() && needs.release-page.result != 'failure' }}
+    # In a public repository, a tag waits here for a maintainer's approval, and only then gets
+    # the publishing and signing secrets (docs/self-hosted-runner.md, "The release secrets").
+    # Empty: no environment ("Run workflow" on a branch publishes nothing; the free plan has
+    # no protected environments in a private repository).
+    environment: ${{ startsWith(github.ref, 'refs/tags/') && !github.event.repository.private && 'release' || '' }}
+    # GitHub's machines in a public repository; in a private one, the self-hosted runners for
+    # Windows and Linux unless asked otherwise (see the top).
+    runs-on: >-
+      ${{ matrix.kind == 'windows' && ((inputs.hosted_windows || vars.HOSTED_WINDOWS == 'true' || !github.event.repository.private) && 'windows-latest' || fromJSON('["self-hosted","Windows","X64"]'))
+      || matrix.kind == 'linux' && ((vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-22.04' || fromJSON('["self-hosted","Linux","X64"]'))
+      || matrix.os }}
+    # Linux builds in an Ubuntu 22.04 container on either machine, so the self-hosted
+    # runner's own system doesn't leak into the AppImage and the .deb. Empty: no container.
+    container: ${{ matrix.kind == 'linux' && 'ubuntu:22.04' || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS only when "Run workflow" asks for it. One macOS runner builds arm64
+        # and x64, so latest-mac.yml lists both.
+        include: >-
+          ${{ fromJSON(inputs.macos && '[
+          {"name":"windows","os":"windows-latest","script":"dist:win","kind":"windows"},
+          {"name":"macos","os":"macos-latest","script":"dist:mac","kind":"macos"},
+          {"name":"linux","os":"ubuntu-22.04","script":"dist:linux","kind":"linux"}
+          ]' || '[
+          {"name":"windows","os":"windows-latest","script":"dist:win","kind":"windows"},
+          {"name":"linux","os":"ubuntu-22.04","script":"dist:linux","kind":"linux"}
+          ]') }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - name: Linux container base
+        if: matrix.kind == 'linux'
+        working-directory: .
+        run: |
+          # Brazilian mirror: archive.ubuntu.com is often unreachable over IPv4
+          # from the self-hosted runner (and the container has no IPv6).
+          sed -i 's|http://archive.ubuntu.com|http://br.archive.ubuntu.com|g' /etc/apt/sources.list
+          apt-get update
+          # binutils: fpm (electron-builder's .deb) needs `ar`.
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git curl ca-certificates xz-utils file binutils
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # No npm cache on the self-hosted runners: npm ci runs on that machine anyway,
+          # and saving the ~300 MB cache in the post step can hang the job (and the
+          # release waits for it). GitHub's machines keep the cache.
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        run: node scripts/check-release-tag.js "${{ github.ref_name }}"
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: macOS signing and notarization (optional)
+        if: matrix.kind == 'macos'
+        env:
+          S_CSC_LINK: ${{ secrets.CSC_LINK }}
+          S_CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          S_APPLE_ID: ${{ secrets.APPLE_ID }}
+          S_APPLE_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          S_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          # Variables are exported only when the secret exists: electron-builder reads
+          # an empty CSC_LINK as "sign with this (empty) certificate" and fails.
+          if [ -z "$S_CSC_LINK" ]; then
+            echo "::warning::CSC_LINK não configurado: o app do macOS sai SEM assinatura (sem auto-update)."
+            exit 0
+          fi
+          {
+            echo "CSC_LINK=$S_CSC_LINK"
+            [ -z "$S_CSC_KEY_PASSWORD" ] || echo "CSC_KEY_PASSWORD=$S_CSC_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+          if [ -n "$S_APPLE_ID" ] && [ -n "$S_APPLE_PASSWORD" ] && [ -n "$S_APPLE_TEAM_ID" ]; then
+            {
+              echo "APPLE_ID=$S_APPLE_ID"
+              echo "APPLE_APP_SPECIFIC_PASSWORD=$S_APPLE_PASSWORD"
+              echo "APPLE_TEAM_ID=$S_APPLE_TEAM_ID"
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::Credenciais da Apple incompletas: o app sai assinado mas NÃO notarizado."
+          fi
+
+      - name: Build installers
+        env:
+          KIND: ${{ matrix.kind }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ secrets.AZURE_SIGNING_PROFILE }}
+          AZURE_SIGNING_PUBLISHER: ${{ secrets.AZURE_SIGNING_PUBLISHER }}
+        run: |
+          args=()
+          if [ "$KIND" = windows ]; then
+            if [ -n "$AZURE_TENANT_ID" ] && [ -n "$AZURE_CLIENT_ID" ] && [ -n "$AZURE_CLIENT_SECRET" ] \
+              && [ -n "$AZURE_SIGNING_ENDPOINT" ] && [ -n "$AZURE_SIGNING_ACCOUNT" ] \
+              && [ -n "$AZURE_SIGNING_PROFILE" ] && [ -n "$AZURE_SIGNING_PUBLISHER" ]; then
+              # The four azureSignOptions fields are required together (the schema rejects a
+              # partial set), so they are passed here instead of living in package.json.
+              args+=(
+                "-c.win.forceCodeSigning=true"
+                "-c.win.azureSignOptions.endpoint=$AZURE_SIGNING_ENDPOINT"
+                "-c.win.azureSignOptions.codeSigningAccountName=$AZURE_SIGNING_ACCOUNT"
+                "-c.win.azureSignOptions.certificateProfileName=$AZURE_SIGNING_PROFILE"
+                "-c.win.azureSignOptions.publisherName=$AZURE_SIGNING_PUBLISHER"
+              )
+            else
+              echo "::warning::Secrets do Azure Trusted Signing incompletos: o instalador do Windows sai SEM assinatura (SmartScreen vai avisar)."
+            fi
+          elif [ "$KIND" = macos ] && [ -n "${CSC_LINK:-}" ]; then
+            args+=("-c.mac.forceCodeSigning=true")
+          fi
+          npm run ${{ matrix.script }} -- "${args[@]}"
+
+      # A tag publishes straight from here: to the Dissonance server (what installed
+      # apps read) and to the GitHub release page. Release files don't count against
+      # the Actions storage quota; workflow artifacts do. A platform that fails doesn't
+      # hold the others back.
+      #
+      # Installed apps read their updates from the Dissonance server, not from GitHub.
+      # Build files go first and latest*.yml last, so the
+      # manifest never points to a file the server doesn't have yet.
+      - name: Publish to the Dissonance server
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        env:
+          DESKTOP_RELEASE_URL: ${{ secrets.DESKTOP_RELEASE_URL }}
+          DESKTOP_RELEASE_TOKEN: ${{ secrets.DESKTOP_RELEASE_TOKEN }}
+        run: |
+          ls -l dist
+          if [ -z "$DESKTOP_RELEASE_URL" ] || [ -z "$DESKTOP_RELEASE_TOKEN" ]; then
+            echo "::warning::DESKTOP_RELEASE_URL / DESKTOP_RELEASE_TOKEN not set: installed apps won't see this version."
+            exit 0
+          fi
+          version="${GITHUB_REF_NAME#desktop-v}"
+          publish() {
+            f="$1"; platform="$2"; kind="$3"
+            sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            curl -fsS --retry 2 -o /dev/null -H "X-Release-Token: $DESKTOP_RELEASE_TOKEN" \
+              -F client=electron -F "version=$version" -F "platform=$platform" -F "kind=$kind" \
+              -F "sha256=$sha" -F "file=@$f" "${DESKTOP_RELEASE_URL%/}/api/desktop/releases"
+            echo "published $(basename "$f") ($platform, $kind)"
+          }
+          for pass in builds manifests; do
+            for f in dist/*; do
+              name="$(basename "$f")"
+              case "$pass:$name" in
+                builds:*-win-x64.exe)       publish "$f" windows-x86_64 installer ;;
+                builds:*-mac-arm64.dmg)     publish "$f" macos-aarch64  installer ;;
+                builds:*-mac-arm64.zip)     publish "$f" macos-aarch64  archive ;;
+                builds:*-mac-x64.dmg)       publish "$f" macos-x86_64   installer ;;
+                builds:*-mac-x64.zip)       publish "$f" macos-x86_64   archive ;;
+                builds:*.AppImage)          publish "$f" linux-x86_64   installer ;;
+                builds:*.deb)               publish "$f" linux-x86_64   package ;;
+                manifests:latest.yml)       publish "$f" windows-x86_64 manifest ;;
+                manifests:latest-mac.yml)   publish "$f" macos-aarch64  manifest ;;
+                manifests:latest-linux.yml) publish "$f" linux-x86_64   manifest ;;
+              esac
+            done
+          done
+
+      # The page itself is created by the release-page job, before the builds (two
+      # builds creating it at once could make two releases). Only what users and
+      # electron-updater need (not win-unpacked/ or debug files); each platform has
+      # only some of these, hence no fail_on_unmatched_files.
+      - name: Add the files to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          prerelease: false
+          files: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/*.blockmap
+            desktop/dist/latest*.yml
+
+      # "Run workflow" without a tag: the files only exist as artifacts (which need
+      # room in the Actions storage quota).
+      - uses: actions/upload-artifact@v7
+        if: ${{ !startsWith(github.ref, 'refs/tags/desktop-v') }}
+        with:
+          name: desktop-${{ matrix.name }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+            desktop/dist/*.blockmap
+            desktop/dist/latest*.yml
+          if-no-files-found: error
+          retention-days: 1
+
+      # The container runs as root, so the checkout ends up owned by root, and the next
+      # workflow on this runner can't write to it. Hand the folder back to the runner's
+      # user, read from the work folder the runner itself created.
+      - name: Give the runner folder back to its user
+        if: always() && matrix.kind == 'linux' && runner.environment == 'self-hosted'
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"
+
+  release-page:
+    name: Release page
+    if: startsWith(github.ref, 'refs/tags/desktop-v')
+    # On the same machine as the Linux build.
+    runs-on: ${{ (vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    steps:
+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          # A regular (non-pre) release: electron-updater only follows "latest".
+          # The Rust client's releases (native-v*) are pre-releases, so they never count.
+          prerelease: false
+          name: Dissonance Desktop ${{ github.ref_name }}
+          generate_release_notes: true

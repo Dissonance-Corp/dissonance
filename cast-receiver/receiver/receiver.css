@@ -1,0 +1,92 @@
+/* Tela da TV. Cores da marca (frontend/src/theme/themes.css): #7667F5 sobre #1B1C20.
+   A TV pode cortar as bordas (overscan): margem de 5%. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #1b1c20;
+  color: #f2f3f5;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.2vh;
+  background: #1b1c20;
+}
+
+#overlay[hidden] {
+  display: none;
+}
+
+.logo {
+  width: 14vh;
+  height: 14vh;
+  object-fit: contain;
+}
+
+.brand {
+  font-size: 4vh;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #7667f5;
+}
+
+.title {
+  font-size: 5vh;
+  font-weight: 600;
+  max-width: 80%;
+  margin-top: 2vh;
+}
+
+.title:empty {
+  display: none;
+}
+
+.message {
+  font-size: 3vh;
+  color: #b5bac1;
+  max-width: 70%;
+}
+
+#overlay[data-mode='error'] .message {
+  color: #f2f3f5;
+}
+
+.spinner {
+  width: 6vh;
+  height: 6vh;
+  margin-top: 2vh;
+  border: 0.6vh solid rgba(118, 103, 245, 0.25);
+  border-top-color: #7667f5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner[hidden] {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

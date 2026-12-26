@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dissonance</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #1b1c20; color: #f2f3f5; font-family: system-ui, sans-serif; text-align: center; }
+    main { padding: 24px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { color: #b5bac1; margin: 0 0 20px; }
+    button { background: #7667f5; color: #fff; border: 0; border-radius: 12px; padding: 12px 24px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sem conexão</h1>
+    <p>Não foi possível abrir o Dissonance. Verifique sua internet.</p>
+    <button onclick="history.length > 1 ? history.back() : location.reload()">Tentar de novo</button>
+  </main>
+</body>
+</html>

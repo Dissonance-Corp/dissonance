@@ -1,0 +1,120 @@
+{
+  "about": "A file of an end-to-end encrypted message (docs/e2ee.md §7), as it is uploaded. Read by desktop-native/crates/dissonance-e2ee (tests/vectors.rs), which is also the web's implementation through WebAssembly. Layout: byte 0 is the version (1); bytes 1 to 7 are random; then the file in pieces of up to 65536 bytes, each encrypted with AES-256-GCM and followed by its 16-byte tag. Every piece is full but the last; an empty file is one empty piece. The nonce of piece i (from 0) is the 7 random bytes, then i as 4 bytes big endian, then one byte: 1 for the last piece, 0 for the others. The associated data of every piece is the 8-byte header. The message carries the key and the SHA-256 of the uploaded bytes. opens: sealing `file` with `key` and `random` gives exactly `sealed`, and opening `sealed` with `key` and its SHA-256 gives `file`. Large cases give lengths and hashes instead of bytes: byte i of the file is i mod 251. refused: opening `sealed` with `key` and `sha256` must fail (in most of them the hash given is the hash of the changed bytes, so the encryption alone has to refuse it). Bytes are base64.",
+  "opens": [
+    {
+      "file": "",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "an empty file",
+      "random": "obLD1OX2Bw==",
+      "sealed": "AaGyw9Tl9gf+EAyUQW5RMYZP1aP3M6kf"
+    },
+    {
+      "file": "YQ==",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "one byte",
+      "random": "obLD1OX2Bw==",
+      "sealed": "AaGyw9Tl9geoaxzSQES28KvzejB/c6vm2g=="
+    },
+    {
+      "file": "YXTDqSBhcyA5IOKYlQ==",
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a short text",
+      "random": "obLD1OX2Bw==",
+      "sealed": "AaGyw9Tl9geoo93kPLrFD6Jo9DoJXV+uubP/koDMGCoq/OSgjA=="
+    },
+    {
+      "fileLength": 65535,
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "one byte short of a piece",
+      "random": "obLD1OX2Bw==",
+      "sealedLength": 65559,
+      "sealedSha256": "T2JmcBIm90GyxhraRkfdqOc8/RZJdSjUWQsrfSOYwS4="
+    },
+    {
+      "fileLength": 65536,
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "exactly one piece",
+      "random": "obLD1OX2Bw==",
+      "sealedLength": 65560,
+      "sealedSha256": "H0uBofcJgdPm7flICvPITehOPpNHHyWUFF4zUWxbQvg="
+    },
+    {
+      "fileLength": 65537,
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "one piece and one byte",
+      "random": "obLD1OX2Bw==",
+      "sealedLength": 65577,
+      "sealedSha256": "eEq9+QRj2TiPBBYyT3nJ/1RxMxr8iaSb+Q23V1obhNo="
+    },
+    {
+      "fileLength": 196685,
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "three pieces and a bit",
+      "random": "obLD1OX2Bw==",
+      "sealedLength": 196757,
+      "sealedSha256": "pALUzjIxYfq90rTHFsPZaFNoVhNzvos66BcbxreOcNA="
+    }
+  ],
+  "refused": [
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "the hash in the message is of another file",
+      "sealed": "AaGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnY",
+      "sha256": "EA72pxuskl9wn+nBFMYEYL9uRyz9udRL2K3xaYE1Jg8="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh4=",
+      "name": "another key",
+      "sealed": "AaGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnY",
+      "sha256": "/pPie9n4bTAKrNvxwmfxPPY1w8o9wNBO8AB1QQT6LNQ="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a bit of the encrypted file changed",
+      "sealed": "AaGyw9Tl9ge6s3ttZbTDD/o8NptYs4QCFuParXR37q07LsnY",
+      "sha256": "z1qxAXbZz3/BhMxAe8oVOXY9gfZkbvJizbrqKeivHTY="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a bit of the tag changed",
+      "sealed": "AaGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnZ",
+      "sha256": "O8Rfawh5qA186OsRKQwOCDPL1YuGMg8zowi9xvnLDZc="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a bit of the random bytes changed",
+      "sealed": "AaGywtTl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnY",
+      "sha256": "n/eHbdGufECHYToK8meo9dEDqh+MUSGfjibaVDsT1Zk="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a version this layout does not know",
+      "sealed": "AqGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnY",
+      "sha256": "JpqrDohwB+vA8WpNVLHFrjfNCQosD7Ze7t3ZA6U8URw="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "cut short",
+      "sealed": "AaGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07Lsk=",
+      "sha256": "DjWTXUL3gnztO2Voyu5pem50zNhmkC+HhKpNPqwD168="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "a byte added at the end",
+      "sealed": "AaGyw9Tl9ge6snttZbTDD/o8NptYs4QCFuParXR37q07LsnYAA==",
+      "sha256": "VrVGgipCnRGt9wyUu79uQr4B9QIGFcEIF9gR2er+Yoo="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "only the header",
+      "sealed": "AaGyw9Tl9gc=",
+      "sha256": "3/jH4PX0sHfhCvc8IIqAVl76kfaIwXC1ls7S3G777PY="
+    },
+    {
+      "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "name": "nothing",
+      "sealed": "",
+      "sha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    }
+  ]
+}

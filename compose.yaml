@@ -1,0 +1,290 @@
+# =============================================================================
+# Dissonance — Compose (development)
+#
+# Services: postgres, redis, localstack (S3), backend, frontend
+#
+# Usage:
+#   cp .env.example .env   # fill in real values first
+#   docker compose up      # or: podman compose up
+#
+# Ports exposed to the host:
+#   5432 → 5433  PostgreSQL  (use 5433 from host to avoid conflicts)
+#   6379         Redis       (not exposed to host — internal only)
+#   4566         LocalStack  (S3-compatible API)
+#   5433 e 4566 ficam só em 127.0.0.1 (não abertas para a rede)
+#   4000         Phoenix backend
+#   5173         Vite frontend dev server
+# =============================================================================
+
+name: dissonance
+
+# ---------------------------------------------------------------------------
+# Services
+# ---------------------------------------------------------------------------
+services:
+
+  # --------------------------------------------------------------------------
+  # PostgreSQL 16
+  # --------------------------------------------------------------------------
+  postgres:
+    container_name: dissonance-postgres
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dissonance}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dissonance}
+      POSTGRES_DB: ${POSTGRES_DB:-dissonance_dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Só no próprio host: sem isso o banco fica aberto para a internet num
+    # servidor sem firewall.
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dissonance} -d ${POSTGRES_DB:-dissonance_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # --------------------------------------------------------------------------
+  # Redis 7
+  # --------------------------------------------------------------------------
+  redis:
+    container_name: dissonance-redis
+    image: redis:7-alpine
+    restart: unless-stopped
+    # No saving to disk, so Redis never forks for a background save: the arm64 kernel bug
+    # it refuses to start over (copy-on-write during that save) can't touch it. Without the
+    # flag it exits at start on arm64 when its check for the bug fails, as under QEMU.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--ignore-warnings", "ARM64-COW-BUG"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # --------------------------------------------------------------------------
+  # LocalStack — S3-compatible local object storage
+  # Replaces MinIO (minio/minio requires Docker Hub login).
+  # The S3 API is available at http://localstack:4566 inside the network
+  # and http://localhost:4566 from the host.
+  # --------------------------------------------------------------------------
+  localstack:
+    container_name: dissonance-localstack
+    # Using localstack:3 — the last free community release (no license required).
+    # localstack:latest requires a paid Pro license from v4 onwards.
+    image: localstack/localstack:3
+    restart: unless-stopped
+    environment:
+      SERVICES: s3
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-dissonance_local}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-dissonance_local_secret}
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - ./infra/localstack/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro
+    ports:
+      - "127.0.0.1:4566:4566"
+    healthcheck:
+      # LocalStack 3 community image has python3 but not curl
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:4566/_localstack/health')\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  # --------------------------------------------------------------------------
+  # LiveKit WebRTC Server (Voice & Video)
+  # --------------------------------------------------------------------------
+  livekit:
+    container_name: dissonance-livekit
+    # Versão fixa: o servidor de produção atualiza só quando este arquivo muda.
+    image: livekit/livekit-server:v1.13.11
+    restart: unless-stopped
+    command: ["--config", "/etc/livekit.yaml", "--node-ip", "${LIVEKIT_NODE_IP:-192.168.0.11}"]
+    environment:
+      - NODE_IP=${LIVEKIT_NODE_IP:-192.168.0.11}
+      - LIVEKIT_RTC_ENABLE_LOOPBACK_CANDIDATE=true
+      - LIVEKIT_RTC_NODE_IP_IPV4=${LIVEKIT_NODE_IP:-192.168.0.11}
+      # "chave: segredo", o mesmo par que o backend usa (LIVEKIT_API_*).
+      - "LIVEKIT_KEYS=${LIVEKIT_API_KEY:-devkey}: ${LIVEKIT_API_SECRET:-secret}"
+      # A chave que assina os webhooks (infra/livekit/livekit*.yaml): a mesma de
+      # LIVEKIT_KEYS, então sempre existe.
+      - LIVEKIT_WEBHOOK_API_KEY=${LIVEKIT_API_KEY:-devkey}
+    volumes:
+      - ./infra/livekit/livekit.yaml:/etc/livekit.yaml:ro
+    # Rede do host, como a documentação do LiveKit recomenda: atrás do NAT
+    # do Docker (ports: 7882/udp) a mídia chegava ao container mas o LiveKit
+    # não respondia, e nenhuma chamada conectava. Sem `ports:`, ele escuta
+    # direto no host: 7880 (sinalização/API), 7881/tcp e 7882/udp (mídia).
+    # Quem controla o acesso é o firewall do host (UFW).
+    network_mode: host
+
+  # --------------------------------------------------------------------------
+  # Phoenix backend (Elixir 1.18.6 / OTP 27.3)
+  # --------------------------------------------------------------------------
+  backend:
+    container_name: dissonance-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dev
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-ecto://dissonance:dissonance@postgres:5432/dissonance_dev}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      # S3 / LocalStack configuration
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://localstack:4566}
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:4566}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-dissonance_local}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-dissonance_local_secret}
+      S3_BUCKET: ${S3_BUCKET:-dissonance}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:-}
+      DATA_ENCRYPTION_OLD_KEYS: ${DATA_ENCRYPTION_OLD_KEYS:-}
+      APP_URL: ${APP_URL:-http://localhost:4000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-Dissonance <noreply@dissonance.com.br>}
+      RESEND_WEBHOOK_SECRET: ${RESEND_WEBHOOK_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_TLS: ${SMTP_TLS:-starttls}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      FIRST_ADMIN_EMAIL: ${FIRST_ADMIN_EMAIL}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost:4000/auth/google/callback}
+      GOOGLE_LOGIN_ENABLED: ${GOOGLE_LOGIN_ENABLED:-false}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-26214400}
+      MAX_IMAGE_UPLOAD_BYTES: ${MAX_IMAGE_UPLOAD_BYTES:-10485760}
+      # Uploaded files nothing refers to any more: report (log only), delete or off.
+      UPLOAD_SWEEP: ${UPLOAD_SWEEP:-report}
+      # Per account, the backup of encrypted conversations (docs/e2ee.md §15).
+      E2EE_BACKUP_MAX_BYTES: ${E2EE_BACKUP_MAX_BYTES:-104857600}
+      # Message attachments only with signed links that expire (/uploads/a/). Off by default.
+      SIGNED_ATTACHMENTS: ${SIGNED_ATTACHMENTS:-false}
+      MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-314572800}
+      # Lets the desktop release workflow publish builds (POST /api/desktop/releases).
+      DESKTOP_RELEASE_TOKEN: ${DESKTOP_RELEASE_TOKEN:-}
+      # Cast da tela compartilhada para a TV. Os dois vazios = o botão de Cast não aparece.
+      CAST_APPLICATION_ID: ${CAST_APPLICATION_ID:-}
+      CAST_RECEIVER_URL: ${CAST_RECEIVER_URL:-}
+      # Push no app Android (FCM): JSON da service account do Firebase. Vazio = sem push.
+      FIREBASE_SERVICE_ACCOUNT_JSON: ${FIREBASE_SERVICE_ACCOUNT_JSON:-}
+      # Assisted moderation reads suspect messages with Claude (docs/deployment.md).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AUTOMOD_MODEL: ${AUTOMOD_MODEL:-claude-opus-5-5}
+      # O endereço que os apps recebem para a voz.
+      LIVEKIT_URL: ${LIVEKIT_URL:-ws://localhost:7880}
+      # O endereço do LiveKit que a TV (Receiver do Cast) recebe: tem que ser wss:// e alcançável de
+      # fora da máquina. Vazio = usa LIVEKIT_URL.
+      LIVEKIT_CAST_URL: ${LIVEKIT_CAST_URL:-}
+      # Por onde o backend chama a API do LiveKit (moderação): o LiveKit está
+      # na rede do host, fora da rede do compose.
+      LIVEKIT_API_URL: ${LIVEKIT_API_URL:-http://host.docker.internal:7880}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
+      # GIF search for the picker (Tenor's API is gone): KLIPY or GIPHY,
+      # whichever has a key (GIF_PROVIDER picks when both do). Empty: no
+      # search; favorites and the server's own GIFs still work.
+      GIF_PROVIDER: ${GIF_PROVIDER:-}
+      KLIPY_API_KEY: ${KLIPY_API_KEY:-}
+      GIPHY_API_KEY: ${GIPHY_API_KEY:-}
+      # Server identity & sign-up (see .env.example)
+      SERVER_NAME: ${SERVER_NAME:-}
+      REGISTRATION: ${REGISTRATION:-invite}
+      SERVER_INVITE_SIGNUP: ${SERVER_INVITE_SIGNUP:-off}
+      # Hosting plans and their limits (docs/hosting-plans.md).
+      BILLING: ${BILLING:-off}
+      ABACATEPAY_API_KEY: ${ABACATEPAY_API_KEY:-}
+      ABACATEPAY_WEBHOOK_SECRET: ${ABACATEPAY_WEBHOOK_SECRET:-}
+      BILLING_TERMS_URL: ${BILLING_TERMS_URL:-}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      # Federation with other instances (docs/deployment.md, section 5).
+      FEDERATION: ${FEDERATION:-off}
+      FEDERATION_DOMAIN: ${FEDERATION_DOMAIN:-}
+      SOURCE_URL: ${SOURCE_URL:-}
+      # Where apps of other instances reach this LiveKit for calls hosted here.
+      LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-}
+      # Outside checks for people setting up an instance with ./dissonance (docs/security.md, section 4).
+      SELFHOST_CHECKS: ${SELFHOST_CHECKS:-on}
+      MIX_ENV: dev
+      PHX_HOST: localhost
+      PORT: 4000
+    volumes:
+      - ./backend:/app
+      # Persist compiled artifacts across restarts for faster rebuilds
+      - backend_build:/app/_build
+      - backend_deps:/app/deps
+    ports:
+      # PUBLISH_IP=127.0.0.1 em produção: o proxy HTTPS (Caddy) fala com o
+      # backend, o frontend e o LiveKit (7880) pelo próprio host e eles não
+      # ficam abertos para a internet. Vazio: todas as interfaces (rede local).
+      - "${PUBLISH_IP:-0.0.0.0}:4000:4000"
+    # host.docker.internal = o host (onde o LiveKit escuta).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # --------------------------------------------------------------------------
+  # Vite frontend dev server (Node 22.14.0 LTS). Em produção, compose.prod.yaml
+  # troca por build estático + Caddy (alvo `prod` do frontend/Dockerfile).
+  # --------------------------------------------------------------------------
+  frontend:
+    container_name: dissonance-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: dev
+    restart: unless-stopped
+    environment:
+      # https:// here (production) turns the Vite live-reload socket off: see vite.config.ts.
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      # Inside the container network, the backend is reachable via service name.
+      # The Vite proxy uses this to forward /api and /socket requests.
+      VITE_API_URL: http://backend:4000
+      VITE_LIVEKIT_URL: ws://localhost:7880
+      # O proxy /rtc do Vite (o LiveKit está na rede do host).
+      VITE_LIVEKIT_BACKEND: http://host.docker.internal:7880
+    volumes:
+      - ./frontend:/app
+      # Avoid overwriting the container's node_modules with the host's
+      - frontend_modules:/app/node_modules
+    ports:
+      # PUBLISH_IP: veja o backend.
+      - "${PUBLISH_IP:-0.0.0.0}:5173:5173"
+    # host.docker.internal = o host (onde o LiveKit escuta).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - backend
+
+# ---------------------------------------------------------------------------
+# Volumes
+# ---------------------------------------------------------------------------
+volumes:
+  postgres_data:
+  redis_data:
+  localstack_data:
+  backend_build:
+  backend_deps:
+  frontend_modules:

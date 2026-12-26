@@ -1,0 +1,1002 @@
+#!/bin/sh
+# =============================================================================
+# Dissonance: set up a self-hosted instance (docs/setup-wizard.md).
+#
+#   ./dissonance setup                      asks, checks, writes .env, starts
+#   ./dissonance setup --answers FILE       the same without questions (KEY=VALUE lines)
+#   ./dissonance status                     how the instance is doing
+#   ./dissonance update [--yes]             moves to the newest server release
+#   ./dissonance logs [SERVICE...]          the last lines of the log (the backend's)
+#   ./dissonance backup                     a backup now (one runs every night anyway)
+#   ./dissonance restore [--answers FILE]   a backup onto this machine, in a fresh folder
+#   ./dissonance help
+#
+# Answers (each also asked when missing): PLACE (vps, home, board), DOMAIN, ACME_EMAIL,
+# SERVER_NAME, REGISTRATION (invite, open, closed), FEDERATION (off, allowlist, open),
+# PUBLIC_IP; RELEASE, the server release to install (default: the newest); BACKUP (folder,
+# s3, none) with BACKUP_FOLDER, or BACKUP_S3_URL, BACKUP_S3_BUCKET, BACKUP_S3_KEY_ID and
+# BACKUP_S3_SECRET; for restore, BACKUP_PASSWORD; OUTSIDE_CHECKS (yes, no): whether to ask
+# www.dissonance.com.br (or CHECK_URL) for this machine's address and to check it from
+# outside. For tests only: SKIP_DNS_CHECK=yes, INSECURE_TLS=yes, ACME_CA=<url>.
+#
+# Releases are the repository's `server-vX.Y.Z` tags, with notes for whoever runs an
+# instance in docs/server-releases.md.
+#
+# POSIX sh, so it runs wherever Docker runs and can be read before it is run.
+# It sends nothing anywhere. It never overwrites an existing .env.
+# =============================================================================
+set -eu
+
+cd "$(dirname "$0")"
+
+FILES="-f compose.yaml -f compose.prod.yaml -f compose.selfhost.yaml"
+# From docs/setup-wizard.md, step 1 (measured): building needs more than running.
+MIN_MEMORY_MB=1800
+MIN_DISK_MB=8000
+
+# --- Words -------------------------------------------------------------------
+# English, or Portuguese when the system speaks it.
+case "${LC_ALL:-}${LC_MESSAGES:-}${LANG:-}" in
+  pt*|*:pt*) PT=1 ;;
+  *) PT=0 ;;
+esac
+
+t() { if [ "$PT" = 1 ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
+say() { printf '%s\n' "$(t "$1" "$2")"; }
+ok() { printf '  ok    %s\n' "$(t "$1" "$2")"; }
+warn() { printf '  !!    %s\n' "$(t "$1" "$2")"; }
+die() {
+  printf '\n%s\n' "$(t "$1" "$2")" >&2
+  exit 1
+}
+
+# --- Answers -----------------------------------------------------------------
+ANSWERS=""
+
+# The value of KEY in the answers file, if it has one. The file is read, never sourced.
+answer() {
+  [ -n "$ANSWERS" ] || return 1
+  line=$(grep -E "^$1=" "$ANSWERS" | tail -n 1)
+  [ -n "$line" ] || return 1
+  printf '%s' "${line#*=}"
+}
+
+# ask KEY DEFAULT "question" "pergunta" -> the answer, from the file or the person.
+ask() {
+  if value=$(answer "$1"); then
+    printf '%s' "$value"
+    return
+  fi
+  if [ -n "$ANSWERS" ] || [ ! -r /dev/tty ]; then
+    printf '%s' "$2"
+    return
+  fi
+  if [ -n "$2" ]; then
+    printf '%s [%s]: ' "$(t "$3" "$4")" "$2" >/dev/tty
+  else
+    printf '%s: ' "$(t "$3" "$4")" >/dev/tty
+  fi
+  read -r value </dev/tty || value=""
+  printf '%s' "${value:-$2}"
+}
+
+# --- Helpers -----------------------------------------------------------------
+random_hex() { od -An -tx1 -N"$1" /dev/urandom | tr -d ' \n'; }
+
+lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+
+# A passphrase to read and type: 30 characters of Crockford's base32 (150 bits), in groups
+# of five. A byte modulo 32 is unbiased.
+passphrase() {
+  od -An -tu1 -N30 /dev/urandom | tr -s ' ' '\n' | grep -v '^$' |
+    awk 'BEGIN { a = "0123456789ABCDEFGHJKMNPQRSTVWXYZ" }
+         { printf "%s%s", (NR > 1 && (NR - 1) % 5 == 0) ? "-" : "", substr(a, $1 % 32 + 1, 1) }'
+}
+
+valid_domain() {
+  printf '%s' "$1" | grep -Eq '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$'
+}
+
+valid_email() { printf '%s' "$1" | grep -Eq '^[^@ ]+@[^@ ]+\.[^@ ]+$'; }
+
+# Whether VALUE is an IPv4 address and nothing else: four numbers from 0 to 255. The whole
+# value is looked at, with `case`: grep reads line by line, so a value of several lines
+# passed with one good line and carried the others into whatever used it.
+ipv4() {
+  case "$1" in
+    ""|*[!0-9.]*|.*|*.|*..*) return 1 ;;
+  esac
+  old_ifs=$IFS
+  IFS=.
+  # shellcheck disable=SC2086 # split at the dots, on purpose.
+  set -- $1
+  IFS=$old_ifs
+  [ $# -eq 4 ] || return 1
+  for part in "$@"; do
+    [ "${#part}" -le 3 ] && [ "$part" -le 255 ] || return 1
+  done
+}
+
+# Private, loopback, link-local and CGNAT addresses are not reachable from the internet.
+private_ipv4() {
+  case "$1" in
+    10.*|127.*|192.168.*|169.254.*) return 0 ;;
+    172.1[6-9].*|172.2[0-9].*|172.3[0-1].*) return 0 ;;
+  esac
+  cgnat_ipv4 "$1"
+}
+
+cgnat_ipv4() {
+  case "$1" in
+    100.*)
+      second=$(printf '%s' "$1" | cut -d. -f2)
+      [ "$second" -ge 64 ] && [ "$second" -le 127 ]
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+local_ipv4s() {
+  if command -v ip >/dev/null 2>&1; then
+    ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1
+  else
+    hostname -I 2>/dev/null | tr ' ' '\n' | grep -E '^[0-9.]+$' || true
+  fi
+}
+
+resolve_ipv4s() { getent ahostsv4 "$1" 2>/dev/null | awk '{print $1}' | sort -u; }
+
+port_taken() { # proto port
+  command -v ss >/dev/null 2>&1 || return 1
+  if [ "$1" = udp ]; then flags=-lnuH; else flags=-lntH; fi
+  ss "$flags" 2>/dev/null | awk '{print $4}' | grep -Eq "[:.]$2\$"
+}
+
+find_compose() {
+  if docker compose version >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    COMPOSE="docker compose"
+  elif podman compose version >/dev/null 2>&1; then
+    COMPOSE="podman compose"
+  else
+    return 1
+  fi
+}
+
+compose() {
+  # shellcheck disable=SC2086 # COMPOSE and FILES are word lists on purpose.
+  $COMPOSE $FILES "$@"
+}
+
+# The value of KEY in the .env (read, never sourced), without quotes.
+env_value() {
+  [ -r .env ] || return 1
+  line=$(grep -E "^$1=" .env | tail -n 1)
+  [ -n "$line" ] || return 1
+  printf '%s' "${line#*=}" | sed 's/^"//; s/"$//'
+}
+
+# Sets KEY=VALUE in .env: its line is replaced where it is, or added at the end. The value
+# is only ever data (awk reads it from the environment): it is never part of a sed or shell
+# program, where a `/` or a newline in it would be read as a command.
+set_env() {
+  new=.env.new.$$
+  (
+    umask 077
+    SET_KEY=$1 SET_VALUE=$2 awk '
+      BEGIN { key = ENVIRON["SET_KEY"]; value = ENVIRON["SET_VALUE"] }
+      index($0, key "=") == 1 { if (!done) print key "=" value; done = 1; next }
+      { print }
+      END { if (!done) print key "=" value }
+    ' .env >"$new"
+  )
+  mv "$new" .env
+}
+
+# curl's flags for this instance's own address (a test certificate isn't trusted).
+curl_flags() {
+  if [ "$(env_value WIZARD_INSECURE_TLS || true)" = yes ]; then echo "--insecure"; fi
+}
+
+# What /api/health says over HTTPS: the instance's version, or nothing.
+running_version() {
+  # shellcheck disable=SC2046 # curl_flags is empty or one flag.
+  curl -fsS $(curl_flags) --max-time 10 "https://$1/api/health" 2>/dev/null |
+    sed -n 's/.*"version":"\([^"]*\)".*/\1/p'
+}
+
+# Waits until https://DOMAIN answers (10 minutes at most).
+wait_for() {
+  tries=0
+  until [ -n "$(running_version "$1")" ]; do
+    tries=$((tries + 1))
+    if [ "$tries" -ge 60 ]; then
+      die "https://$1 didn't answer after 10 minutes. ./dissonance logs shows why." \
+          "https://$1 não respondeu em 10 minutos. O ./dissonance logs mostra por quê."
+    fi
+    sleep 10
+  done
+}
+
+# --- Releases ----------------------------------------------------------------
+in_git() { command -v git >/dev/null 2>&1 && git rev-parse --git-dir >/dev/null 2>&1; }
+
+# The server releases this clone knows, newest first.
+releases() { git tag -l 'server-v*' --sort=-v:refname; }
+
+# The release checked out here, if HEAD is exactly one.
+current_release() { git describe --tags --exact-match --match 'server-v*' HEAD 2>/dev/null || true; }
+
+# Learns the releases published since (quietly; nothing to learn without a remote).
+fetch_releases() {
+  git remote get-url origin >/dev/null 2>&1 || return 0
+  git fetch --quiet --tags origin 2>/dev/null ||
+    warn "Couldn't reach the repository to look for new releases." \
+         "Não consegui falar com o repositório para procurar versões novas."
+}
+
+# Changes to tracked files would be lost, or kept by accident, when switching releases.
+require_clean() {
+  if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    git status --short --untracked-files=no
+    die "These files were changed here. Undo the changes (git checkout -- FILE) before switching releases." \
+        "Estes arquivos foram mudados aqui. Desfaça as mudanças (git checkout -- ARQUIVO) antes de trocar de versão."
+  fi
+}
+
+# The notes of the releases after FROM up to TO, from TO's docs/server-releases.md.
+release_notes() {
+  from=$1 to=$2
+  file=docs/server-releases.md
+  [ "$PT" = 1 ] && file=docs/pt-BR/server-releases.md
+  wanted=$(releases | awk -v from="$from" -v to="$to" '
+    $0 == to { on = 1 } $0 == from { exit } on { sub(/^server-v/, ""); print }')
+  git show "$to:$file" 2>/dev/null | awk -v wanted=" $(echo "$wanted" | tr '\n' ' ') " '
+    /^## / { v = $2; show = index(wanted, " " v " ") > 0 }
+    show { print }'
+}
+
+# A clone starts on the main branch, which moves with every merge: an instance runs a
+# release instead (RELEASE, or the newest). The release's own copy of this program then
+# runs COMMAND again.
+use_release() {
+  [ -z "${DISSONANCE_RELEASE_PICKED:-}" ] && in_git || return 0
+  fetch_releases
+  target=$(answer RELEASE || releases | head -n 1)
+  if [ -z "$target" ]; then
+    warn "No server release yet: installing the code as it is." \
+         "Ainda não há versão do servidor: instalando o código como está."
+  elif [ "$target" != "$(current_release)" ]; then
+    git rev-parse --verify --quiet "refs/tags/$target" >/dev/null ||
+      die "There is no release $target." "Não existe a versão $target."
+    require_clean
+    say "Installing $target." "Instalando $target."
+    git -c advice.detachedHead=false checkout --quiet "$target"
+    DISSONANCE_RELEASE_PICKED=1 exec ./dissonance "$1" ${ANSWERS:+--answers "$ANSWERS"}
+  fi
+}
+
+# --- setup -------------------------------------------------------------------
+setup() {
+  if [ -e .env ]; then
+    die "This folder is already set up (.env exists); it is never overwritten." \
+        "Esta pasta já está configurada (o .env existe); ele nunca é sobrescrito."
+  fi
+
+  use_release setup
+
+  say "Dissonance: setting up an instance on this machine." \
+      "Dissonance: instalando uma instância nesta máquina."
+  say "Each question has a default in [brackets]: Enter takes it." \
+      "Cada pergunta tem um padrão entre [colchetes]: Enter aceita."
+  echo
+
+  place=$(lower "$(ask PLACE vps "Where does it run: vps, home or board" "Onde roda: vps, home (em casa) ou board (placa)")")
+  case "$place" in
+    vps|home|board) ;;
+    *) die "Answer vps, home or board." "Responda vps, home ou board." ;;
+  esac
+
+  domain=$(lower "$(ask DOMAIN "" "Domain of the instance (chat.example.com)" "Domínio da instância (chat.exemplo.com)")")
+  valid_domain "$domain" ||
+    die "\"$domain\" is not a domain name (like chat.example.com)." \
+        "\"$domain\" não é um nome de domínio (como chat.exemplo.com)."
+
+  email=$(ask ACME_EMAIL "" "E-mail for the certificate (Let's Encrypt writes only if it is about to expire)" \
+                         "E-mail para o certificado (o Let's Encrypt só escreve se ele estiver para vencer)")
+  valid_email "$email" || die "\"$email\" is not an e-mail address." "\"$email\" não é um endereço de e-mail."
+
+  name=$(ask SERVER_NAME "Dissonance" "Name of the instance" "Nome da instância")
+
+  registration=$(lower "$(ask REGISTRATION invite "Who may sign up: invite, open or closed" \
+                                                   "Quem pode se cadastrar: invite (convite), open (qualquer um) ou closed (ninguém)")")
+  case "$registration" in
+    invite|open|closed) ;;
+    *) die "Answer invite, open or closed." "Responda invite, open ou closed." ;;
+  esac
+
+  federation=$(lower "$(ask FEDERATION off "Federation with other instances: off, allowlist or open (experimental)" \
+                                           "Federação com outras instâncias: off, allowlist ou open (experimental)")")
+  case "$federation" in
+    off|allowlist|open) ;;
+    *) die "Answer off, allowlist or open." "Responda off, allowlist ou open." ;;
+  esac
+
+  backup_destination
+  ask_outside
+
+  echo
+  say "Checking this machine:" "Conferindo esta máquina:"
+  checks "$place" "$domain"
+
+  BACKUP_PASSWORD=""
+  if [ -n "$BACKUP_REPOSITORY" ]; then
+    BACKUP_PASSWORD=$(passphrase)
+    show_passphrase "$BACKUP_PASSWORD"
+  fi
+
+  write_env "$domain" "$email" "$name" "$registration" "$federation"
+  start "$domain"
+  reach_check "$domain"
+
+  if [ -n "$BACKUP_REPOSITORY" ]; then
+    if run_backup; then
+      ok "First backup made. The next ones run every night at $(env_value BACKUP_TIME) UTC." \
+         "Primeiro backup feito. Os próximos rodam toda noite às $(env_value BACKUP_TIME) UTC."
+    else
+      warn "The first backup failed: check the destination, then run ./dissonance backup." \
+           "O primeiro backup falhou: confira o destino e rode ./dissonance backup."
+    fi
+  fi
+}
+
+checks() {
+  place=$1 domain=$2
+  failed=0
+
+  if find_compose; then
+    ok "$COMPOSE works" "$COMPOSE funciona"
+  else
+    warn "No Docker with Compose v2 (or Podman 5 with podman compose), or no permission to use it." \
+         "Sem Docker com Compose v2 (ou Podman 5 com podman compose), ou sem permissão para usá-lo."
+    say "      Install Docker: https://docs.docker.com/engine/install/ , then add yourself to the docker group." \
+        "      Instale o Docker: https://docs.docker.com/engine/install/ , e entre no grupo docker."
+    failed=1
+  fi
+
+  memory=$(awk '/^MemTotal:/ {print int($2 / 1024)}' /proc/meminfo 2>/dev/null || echo 0)
+  if [ "$memory" -ge "$MIN_MEMORY_MB" ]; then
+    ok "Memory: $memory MB" "Memória: $memory MB"
+  else
+    warn "Memory: $memory MB; building the instance needs about $MIN_MEMORY_MB MB." \
+         "Memória: $memory MB; compilar a instância precisa de uns $MIN_MEMORY_MB MB."
+    failed=1
+  fi
+
+  disk=$(df -Pm . | awk 'NR == 2 {print $4}')
+  if [ "$disk" -ge "$MIN_DISK_MB" ]; then
+    ok "Free disk: $disk MB" "Disco livre: $disk MB"
+  else
+    warn "Free disk: $disk MB; it needs at least $MIN_DISK_MB MB." \
+         "Disco livre: $disk MB; precisa de pelo menos $MIN_DISK_MB MB."
+    failed=1
+  fi
+
+  ports_free=1
+  for p in tcp:80 tcp:443 tcp:7880 tcp:7881 udp:7882; do
+    if port_taken "${p%%:*}" "${p#*:}"; then
+      warn "Port ${p#*:}/${p%%:*} is already in use on this machine." \
+           "A porta ${p#*:}/${p%%:*} já está em uso nesta máquina."
+      ports_free=0
+      failed=1
+    fi
+  done
+  [ "$ports_free" = 0 ] || ok "Ports 80, 443, 7880, 7881 and 7882/udp are free" \
+                              "Portas 80, 443, 7880, 7881 e 7882/udp livres"
+
+  find_public_ip
+  dns_points_here "$domain" || failed=1
+
+  if [ "$place" = home ]; then
+    say "      At home: forward ports 80, 443, 7881/tcp and 7882/udp on the router to this machine." \
+        "      Em casa: redirecione as portas 80, 443, 7881/tcp e 7882/udp no roteador para esta máquina."
+    say "      Everyone who uses the instance sees your home's address ($PUBLIC_IP)." \
+        "      Todo mundo que usa a instância vê o endereço da sua casa ($PUBLIC_IP)."
+  fi
+
+  [ "$failed" = 0 ] || die "Fix what is marked !! above and run ./dissonance setup again." \
+                           "Corrija o que está marcado com !! acima e rode ./dissonance setup de novo."
+}
+
+# This machine's address on the internet, in PUBLIC_IP: given, or the public one on its
+# interfaces (a VPS), or asked (at home, behind the router). Stops behind CGNAT.
+find_public_ip() {
+  for ip in $(local_ipv4s); do
+    if cgnat_ipv4 "$ip"; then
+      warn "This machine is behind CGNAT ($ip): nothing on the internet can reach it." \
+           "Esta máquina está atrás de CGNAT ($ip): nada na internet consegue alcançá-la."
+      say "      That needs a tunnel through a small VPS, which comes in a later version (docs/setup-wizard.md, section 6)." \
+          "      Isso precisa de um túnel por uma VPS pequena, que vem numa versão posterior (docs/setup-wizard.md, seção 6)."
+      exit 1
+    fi
+  done
+
+  public_ip=$(answer PUBLIC_IP || true)
+  seen_by=""
+  if [ -z "$public_ip" ] && [ "$OUTSIDE" = yes ]; then
+    public_ip=$(curl -fsS --max-time 15 "$CHECK_URL/api/selfhost/ip" 2>/dev/null | json_field ip || true)
+    if [ -n "$public_ip" ]; then
+      seen_by=$(t " (as $CHECK_HOST sees it)" " (como $CHECK_HOST vê)")
+    else
+      warn "Couldn't ask $CHECK_HOST for this machine's address." \
+           "Não consegui perguntar a $CHECK_HOST o endereço desta máquina."
+    fi
+  fi
+  if [ -z "$public_ip" ]; then
+    for ip in $(local_ipv4s); do
+      if ! private_ipv4 "$ip"; then
+        public_ip=$ip
+        break
+      fi
+    done
+  fi
+  if [ -z "$public_ip" ]; then
+    say "      This machine has no public address of its own (it is behind a router)." \
+        "      Esta máquina não tem endereço público próprio (está atrás de um roteador)."
+    public_ip=$(ask PUBLIC_IP "" "Your connection's public address (open https://ifconfig.me on this network)" \
+                                 "O endereço público da sua conexão (abra https://ifconfig.me nesta rede)")
+  fi
+  if ! ipv4 "$public_ip" || private_ipv4 "$public_ip"; then
+    # Not shown as it came: it may hold anything, line breaks and terminal codes included.
+    shown=$(printf '%s' "$public_ip" | tr -cd 'A-Za-z0-9.:_-' | cut -c1-60)
+    die "\"$shown\" is not a public IPv4 address." "\"$shown\" não é um endereço IPv4 público."
+  fi
+  ok "Public address: $public_ip$seen_by" "Endereço público: $public_ip$seen_by"
+  PUBLIC_IP=$public_ip
+}
+
+# --- Outside checks ------------------------------------------------------------
+# Another instance (the project's, unless CHECK_URL says otherwise) tells this machine its
+# public address and tries to reach it, when the person agrees: it learns the address.
+OUTSIDE=no
+CHECK_URL=https://www.dissonance.com.br
+CHECK_HOST=www.dissonance.com.br
+
+check_host() {
+  CHECK_HOST=${CHECK_URL#*://}
+  CHECK_HOST=${CHECK_HOST%%/*}
+}
+
+ask_outside() {
+  CHECK_URL=$(answer CHECK_URL || echo "$CHECK_URL")
+  check_host
+  # Yes when someone sees the question; an answers file that doesn't say asks nobody.
+  default=no
+  if [ -z "$ANSWERS" ] && [ -r /dev/tty ]; then default=yes; fi
+  OUTSIDE=$(lower "$(ask OUTSIDE_CHECKS "$default" \
+    "Ask $CHECK_HOST for this machine's public address, and to check from outside that the instance answers? It learns this machine's address (yes/no)" \
+    "Perguntar a $CHECK_HOST o endereço público desta máquina, e conferir de fora que a instância responde? Ele fica sabendo o endereço desta máquina (yes/no)")")
+  case "$OUTSIDE" in
+    yes|y|sim|s) OUTSIDE=yes ;;
+    *) OUTSIDE=no ;;
+  esac
+}
+
+# The value of FIELD in a flat JSON answer on stdin: the first one, and only letters, digits,
+# dots, dashes and underscores of it. The answer comes from another machine (the outside
+# check, CHECK_URL) and what it says ends up in .env and on the screen, so it is never taken
+# as it came: one value (not one per line of the answer), with nothing a shell, sed or a
+# terminal would read as more than text. An address and the status words are all it holds.
+json_field() {
+  sed -n "s/.*\"$1\":\"\([^\"]*\)\".*/\1/p" | head -n 1 | tr -cd 'A-Za-z0-9._-'
+}
+
+# Whether DOMAIN answers from outside: HTTPS on 443, and LiveKit on 7881/tcp.
+reach_check() {
+  [ "$OUTSIDE" = yes ] || return 0
+  reply=$(curl -sS --max-time 45 -H 'content-type: application/json' -d "{\"domain\":\"$1\"}" \
+    "$CHECK_URL/api/selfhost/reach" 2>/dev/null) || reply=""
+  error=$(printf '%s' "$reply" | json_field error)
+  https=$(printf '%s' "$reply" | json_field https)
+  livekit=$(printf '%s' "$reply" | json_field livekit)
+
+  if [ -z "$reply" ] || { [ -z "$error" ] && [ -z "$https" ]; }; then
+    warn "Couldn't ask $CHECK_HOST to check from outside." "Não consegui pedir a $CHECK_HOST para conferir de fora."
+    return 0
+  fi
+  case "$error" in
+    "") ;;
+    not_yours)
+      warn "$CHECK_HOST sees this machine at an address $1 doesn't point to: point the domain here." \
+           "$CHECK_HOST vê esta máquina num endereço para onde $1 não aponta: aponte o domínio para cá."
+      return 0 ;;
+    rate_limited)
+      warn "$CHECK_HOST asks to wait before checking again." "$CHECK_HOST pede para esperar antes de conferir de novo."
+      return 0 ;;
+    *)
+      warn "$CHECK_HOST couldn't check ($error)." "$CHECK_HOST não conseguiu conferir ($error)."
+      return 0 ;;
+  esac
+
+  case "$https" in
+    ok) ok "https://$1 answers from outside" "https://$1 responde de fora" ;;
+    certificate)
+      warn "From outside, https://$1 has no valid certificate yet: Caddy may still be getting it (./dissonance logs edge)." \
+           "De fora, https://$1 ainda não tem certificado válido: o Caddy pode estar obtendo (./dissonance logs edge)." ;;
+    refused|timeout|unreachable)
+      warn "From outside, https://$1 doesn't answer ($https): open port 443 (and 80) in the firewall, or forward them on the router." \
+           "De fora, https://$1 não responde ($https): abra as portas 443 (e 80) no firewall, ou redirecione-as no roteador." ;;
+    *)
+      warn "From outside, https://$1 answers with a problem ($https)." "De fora, https://$1 responde com um problema ($https)." ;;
+  esac
+  if [ "$livekit" = ok ]; then
+    ok "Voice: port 7881 answers from outside (7882/udp can't be checked this way)" \
+       "Voz: a porta 7881 responde de fora (a 7882/udp não dá para conferir assim)"
+  else
+    warn "Voice: port 7881/tcp doesn't answer from outside ($livekit): calls from other networks fail. Open (or forward) 7881/tcp and 7882/udp." \
+         "Voz: a porta 7881/tcp não responde de fora ($livekit): chamadas de outras redes falham. Abra (ou redirecione) 7881/tcp e 7882/udp."
+  fi
+}
+
+# Whether DOMAIN points at PUBLIC_IP (and what to do when it doesn't).
+dns_points_here() {
+  if [ "$(answer SKIP_DNS_CHECK || true)" = yes ]; then
+    warn "Not checking where $1 points (SKIP_DNS_CHECK)." "Sem conferir para onde $1 aponta (SKIP_DNS_CHECK)."
+  elif resolve_ipv4s "$1" | grep -qxF "$PUBLIC_IP"; then
+    ok "$1 points here" "$1 aponta para cá"
+  else
+    found=$(resolve_ipv4s "$1" | paste -sd ' ' -)
+    warn "$1 points to ${found:-nothing}, not to $PUBLIC_IP." \
+         "$1 aponta para ${found:-nada}, não para $PUBLIC_IP."
+    say "      Make an A record for $1 with $PUBLIC_IP where you manage the domain, and wait a few minutes." \
+        "      Crie um registro A para $1 com $PUBLIC_IP onde você gerencia o domínio, e espere uns minutos."
+    return 1
+  fi
+}
+
+# --- Backups -----------------------------------------------------------------
+# Where backups go, asked: sets BACKUP_REPOSITORY (restic's), BACKUP_FOLDER, BACKUP_S3_KEY_ID
+# and BACKUP_S3_SECRET; BACKUP_REPOSITORY stays empty without backups.
+backup_destination() {
+  BACKUP_REPOSITORY="" BACKUP_FOLDER="" BACKUP_S3_KEY_ID="" BACKUP_S3_SECRET=""
+  kind=$(lower "$(ask BACKUP folder "Backups go to: folder (another disk, mounted), s3 (a bucket: Backblaze B2, Cloudflare R2...) or none" \
+                                    "Os backups vão para: folder (pasta, outro disco montado), s3 (um bucket: Backblaze B2, Cloudflare R2...) ou none (nenhum)")")
+  case "$kind" in
+    none)
+      warn "No backups: a broken disk loses everything." "Sem backups: um disco quebrado perde tudo."
+      ;;
+    folder)
+      BACKUP_FOLDER=$(ask BACKUP_FOLDER /var/backups/dissonance "Folder for the backups" "Pasta dos backups")
+      case "$BACKUP_FOLDER" in
+        /*) ;;
+        *) die "The folder must be a full path (starting with /)." "A pasta precisa ser um caminho completo (começando com /)." ;;
+      esac
+      if [ "$(df -P "$(dirname "$BACKUP_FOLDER")" 2>/dev/null | awk 'NR == 2 {print $1}')" = "$(df -P . | awk 'NR == 2 {print $1}')" ]; then
+        warn "That folder is on this machine's disk: it protects from mistakes, not from losing the disk." \
+             "Essa pasta está no disco desta máquina: protege de enganos, não da perda do disco."
+      fi
+      BACKUP_REPOSITORY=/repo
+      ;;
+    s3)
+      url=$(ask BACKUP_S3_URL "" "The bucket's S3 address (https://s3.us-west-004.backblazeb2.com)" \
+                                 "O endereço S3 do bucket (https://s3.us-west-004.backblazeb2.com)")
+      bucket=$(ask BACKUP_S3_BUCKET "" "Bucket name" "Nome do bucket")
+      BACKUP_S3_KEY_ID=$(ask BACKUP_S3_KEY_ID "" "Access key id" "Id da chave de acesso")
+      BACKUP_S3_SECRET=$(ask BACKUP_S3_SECRET "" "Secret access key" "Chave de acesso secreta")
+      case "$url" in
+        https://*) ;;
+        *) die "The address must start with https://." "O endereço precisa começar com https://." ;;
+      esac
+      if [ -z "$bucket" ] || [ -z "$BACKUP_S3_KEY_ID" ] || [ -z "$BACKUP_S3_SECRET" ]; then
+        die "The bucket, the key id and the secret are all needed." "O bucket, o id da chave e o segredo são todos necessários."
+      fi
+      BACKUP_REPOSITORY="s3:${url%/}/$bucket"
+      ;;
+    *) die "Answer folder, s3 or none." "Responda folder, s3 ou none." ;;
+  esac
+}
+
+# Shows the backups' passphrase once, and makes sure it was written down.
+show_passphrase() {
+  echo
+  say "The backups' passphrase. Without it, no backup can be read, by anyone:" \
+      "A frase dos backups. Sem ela, nenhum backup pode ser lido, por ninguém:"
+  echo
+  echo "    $1"
+  echo
+  say "Store it in your password manager now. It is also in .env, which a broken disk loses." \
+      "Guarde-a no seu gerenciador de senhas agora. Ela também fica no .env, que um disco quebrado perde."
+  if [ -z "$ANSWERS" ] && [ -r /dev/tty ]; then
+    last=$(printf '%s' "$1" | tail -c 4)
+    tries=0
+    while :; do
+      printf '%s ' "$(t "Type its last 4 characters:" "Digite os últimos 4 caracteres dela:")" >/dev/tty
+      read -r typed </dev/tty || typed=""
+      [ "$(printf '%s' "$typed" | tr '[:lower:]' '[:upper:]')" = "$last" ] && break
+      tries=$((tries + 1))
+      [ "$tries" -lt 3 ] || die "That isn't it. Run ./dissonance setup again when you have it written down." \
+                                "Não é isso. Rode ./dissonance setup de novo quando a tiver anotada."
+    done
+  fi
+}
+
+backups_on() { [ -n "$(env_value BACKUP_REPOSITORY || true)" ]; }
+
+# A backup now, by the backup container (running, or started for it).
+run_backup() {
+  say "Backing up..." "Fazendo backup..."
+  if [ -n "$(compose ps --quiet backup 2>/dev/null)" ]; then
+    compose exec -T backup backup run
+  else
+    compose run --rm backup run
+  fi
+}
+
+write_env() {
+  domain=$1 email=$2 name=$3 registration=$4 federation=$5
+  pg_password=$(random_hex 24)
+  ca=$(answer ACME_CA || true)
+
+  umask 077
+  {
+    echo "# Written by ./dissonance setup on $(date -u +%Y-%m-%d). Keep a copy somewhere safe:"
+    echo "# DATA_ENCRYPTION_KEY encrypts data that is lost without it."
+    echo "DOMAIN=$domain"
+    echo "ACME_EMAIL=$email"
+    [ -z "$ca" ] || echo "ACME_CA=$ca"
+    if [ -n "$ca" ] || [ "$(answer INSECURE_TLS || true)" = yes ]; then
+      echo "# A test certificate: ./dissonance doesn't check it."
+      echo "WIZARD_INSECURE_TLS=yes"
+    fi
+    echo "SERVER_NAME=\"$(printf '%s' "$name" | tr -d '"\\$`')\""
+    echo "REGISTRATION=$registration"
+    echo "FRONTEND_URL=https://$domain"
+    echo "PUBLIC_URL=https://$domain"
+    echo "APP_URL=https://$domain"
+    echo "SECRET_KEY_BASE=$(random_hex 64)"
+    echo "DATA_ENCRYPTION_KEY=$(random_hex 32)"
+    echo "POSTGRES_USER=dissonance"
+    echo "POSTGRES_DB=dissonance"
+    echo "POSTGRES_PASSWORD=$pg_password"
+    echo "DATABASE_URL=ecto://dissonance:$pg_password@postgres:5432/dissonance"
+    echo "LIVEKIT_API_KEY=API$(random_hex 6)"
+    echo "LIVEKIT_API_SECRET=$(random_hex 32)"
+    echo "LIVEKIT_URL=wss://$domain"
+    echo "LIVEKIT_NODE_IP=$PUBLIC_IP"
+    echo "TRUST_PROXY=true"
+    echo "# Whether ./dissonance may ask $CHECK_HOST for this machine's address and to check it from outside."
+    echo "WIZARD_OUTSIDE_CHECKS=$OUTSIDE"
+    echo "WIZARD_CHECK_URL=$CHECK_URL"
+    echo "PUBLISH_IP=127.0.0.1"
+    echo "FEDERATION=$federation"
+    echo "FIRST_ADMIN_EMAIL="
+    echo "GOOGLE_CLIENT_ID="
+    echo "GOOGLE_CLIENT_SECRET="
+    echo "# Backups (docs/setup-wizard.md, section 5): restic's repository and passphrase."
+    echo "BACKUP_REPOSITORY=$BACKUP_REPOSITORY"
+    echo "BACKUP_PASSWORD=$BACKUP_PASSWORD"
+    [ -z "$BACKUP_FOLDER" ] || echo "BACKUP_FOLDER=$BACKUP_FOLDER"
+    if [ -n "$BACKUP_S3_KEY_ID" ]; then
+      echo "BACKUP_S3_KEY_ID=$BACKUP_S3_KEY_ID"
+      echo "BACKUP_S3_SECRET=$BACKUP_S3_SECRET"
+    fi
+    # Some time between 01:00 and 05:59 UTC, so instances sharing a destination spread out.
+    echo "BACKUP_TIME=0$(( $(od -An -tu2 -N2 /dev/urandom) % 5 + 1 )):$(printf '%02d' $(( $(od -An -tu2 -N2 /dev/urandom) % 60 )))"
+  } >.env
+  umask 022
+  ok "Wrote .env (only you can read it)" "Escrevi o .env (só você consegue lê-lo)"
+}
+
+start() {
+  domain=$1
+  echo
+  say "Building and starting. The first build takes several minutes." \
+      "Compilando e subindo. A primeira compilação leva vários minutos."
+  compose up -d --build
+
+  say "Waiting for https://$domain (the certificate comes on the first visit)..." \
+      "Esperando https://$domain (o certificado chega na primeira visita)..."
+  wait_for "$domain"
+  ok "https://$domain answers" "https://$domain responde"
+
+  code=$(compose logs backend 2>/dev/null | grep -Eo 'invite code field: [A-Z0-9-]+' | tail -n 1 | sed 's/.*: //')
+
+  echo
+  if [ -n "$code" ]; then
+    say "Ready. Open https://$domain/app/ and create the first account: it becomes the owner." \
+        "Pronto. Abra https://$domain/app/ e crie a primeira conta: ela vira a dona."
+    say "In the invite code field, type the setup code: $code" \
+        "No campo do código de convite, digite o código de configuração: $code"
+  else
+    say "Ready. Open https://$domain/app/ and sign in as before." \
+        "Pronto. Abra https://$domain/app/ e entre como antes."
+  fi
+  if command -v ufw >/dev/null 2>&1; then
+    say "If ufw is on, open the ports: ufw allow 80,443/tcp && ufw allow 443/udp && ufw allow 7881/tcp && ufw allow 7882/udp" \
+        "Se o ufw estiver ligado, abra as portas: ufw allow 80,443/tcp && ufw allow 443/udp && ufw allow 7881/tcp && ufw allow 7882/udp"
+  fi
+  if backups_on; then
+    say "With the backups' passphrase and where they are, ./dissonance restore brings everything back on another machine." \
+        "Com a frase dos backups e onde eles estão, o ./dissonance restore traz tudo de volta em outra máquina."
+  else
+    say "Keep a copy of .env somewhere safe: DATA_ENCRYPTION_KEY can't be made again." \
+        "Guarde uma cópia do .env num lugar seguro: a DATA_ENCRYPTION_KEY não pode ser refeita."
+  fi
+}
+
+# --- status, update, logs -----------------------------------------------------
+require_setup() {
+  [ -r .env ] || die "This folder isn't set up yet: run ./dissonance setup." \
+                     "Esta pasta ainda não está configurada: rode ./dissonance setup."
+  find_compose || die "Docker (or Podman) with Compose isn't working here." \
+                      "O Docker (ou Podman) com Compose não está funcionando aqui."
+}
+
+status() {
+  require_setup
+  domain=$(env_value DOMAIN)
+
+  if in_git; then
+    fetch_releases
+    current=$(current_release)
+    newest=$(releases | head -n 1)
+    if [ -z "$current" ]; then
+      warn "Not on a server release: $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)." \
+           "Fora de uma versão do servidor: $(git rev-parse --abbrev-ref HEAD) em $(git rev-parse --short HEAD)."
+    elif [ "$current" = "$newest" ]; then
+      ok "Release $current, the newest" "Versão $current, a mais nova"
+    else
+      warn "Release $current; $newest is out: ./dissonance update" \
+           "Versão $current; saiu a $newest: ./dissonance update"
+    fi
+  fi
+
+  version=$(running_version "$domain")
+  if [ -n "$version" ]; then
+    ok "https://$domain answers (version $version)" "https://$domain responde (versão $version)"
+  else
+    warn "https://$domain doesn't answer. ./dissonance logs shows why." \
+         "https://$domain não responde. O ./dissonance logs mostra por quê."
+  fi
+
+  if command -v openssl >/dev/null 2>&1; then
+    until=$(echo | openssl s_client -connect "$domain:443" -servername "$domain" 2>/dev/null |
+      openssl x509 -noout -enddate 2>/dev/null | sed 's/notAfter=//')
+    if [ -n "$until" ]; then
+      ok "Certificate valid until $until (renewed by itself)" "Certificado válido até $until (renovado sozinho)"
+    fi
+  fi
+
+  disk=$(df -Pm . | awk 'NR == 2 {print $4}')
+  if [ "$disk" -ge 2000 ]; then
+    ok "Free disk: $disk MB" "Disco livre: $disk MB"
+  else
+    warn "Free disk: $disk MB. Below 2000 MB, uploads and the database run out of room." \
+         "Disco livre: $disk MB. Abaixo de 2000 MB, arquivos e banco ficam sem espaço."
+  fi
+
+  if [ "$(env_value WIZARD_OUTSIDE_CHECKS || true)" = yes ]; then
+    OUTSIDE=yes
+    CHECK_URL=$(env_value WIZARD_CHECK_URL || echo "$CHECK_URL")
+    check_host
+    reach_check "$domain"
+  fi
+
+  if ! backups_on; then
+    warn "No backups: a broken disk loses everything." "Sem backups: um disco quebrado perde tudo."
+  else
+    last=$(cat .backup/last 2>/dev/null || true)
+    failed=$(cat .backup/failed 2>/dev/null || true)
+    if [ -z "$last" ]; then
+      warn "No backup yet: ./dissonance backup" "Nenhum backup ainda: ./dissonance backup"
+    elif [ $(( $(date -u +%s) - $(cat .backup/last.seconds 2>/dev/null || echo 0) )) -gt 172800 ]; then
+      warn "Last backup: $last, more than two days ago." "Último backup: $last, há mais de dois dias."
+    else
+      ok "Last backup: $last" "Último backup: $last"
+    fi
+    if [ -n "$failed" ]; then
+      warn "The backup of $failed failed: ./dissonance logs backup shows why." \
+           "O backup de $failed falhou: o ./dissonance logs backup mostra por quê."
+    fi
+  fi
+
+  echo
+  compose ps
+}
+
+update() {
+  require_setup
+  in_git || die "This folder isn't a git clone, so it can't move between releases." \
+                "Esta pasta não é um clone do git, então não consegue trocar de versão."
+  fetch_releases
+  current=$(current_release)
+  newest=$(releases | head -n 1)
+  [ -n "$newest" ] || die "There is no server release yet." "Ainda não há versão do servidor."
+
+  if [ "$current" = "$newest" ]; then
+    ok "Already on the newest release, $newest." "Já na versão mais nova, $newest."
+    return
+  fi
+
+  say "From ${current:-$(git rev-parse --short HEAD)} to $newest. What changes, and what to do:" \
+      "De ${current:-$(git rev-parse --short HEAD)} para $newest. O que muda, e o que fazer:"
+  echo
+  release_notes "$current" "$newest" | sed 's/^/    /'
+  echo
+
+  if [ -z "$YES" ]; then
+    [ -r /dev/tty ] || die "Run it with --yes to update without a question." \
+                           "Rode com --yes para atualizar sem pergunta."
+    printf '%s ' "$(t "Update now? The instance is rebuilt and restarts (a few minutes). [y/N]" \
+                      "Atualizar agora? A instância é recompilada e reinicia (alguns minutos). [s/N]")" >/dev/tty
+    read -r reply </dev/tty || reply=""
+    case "$reply" in
+      y|Y|s|S|yes|sim) ;;
+      *) say "Nothing changed." "Nada mudou."; return ;;
+    esac
+  fi
+
+  require_clean
+  # Migrations only go forward: a backup from just before is the way back.
+  if backups_on; then
+    run_backup || die "The backup before updating failed, so nothing changed. ./dissonance logs backup shows why." \
+                      "O backup antes de atualizar falhou, então nada mudou. O ./dissonance logs backup mostra por quê."
+  fi
+  git -c advice.detachedHead=false checkout --quiet "$newest"
+  # The new release's own copy of this program finishes: it knows what that release needs.
+  exec ./dissonance finish-update "${current:-}" "$newest"
+}
+
+# After `update` checked out a release: rebuild, restart, and check that it answers.
+finish_update() {
+  from=$1 to=$2
+  require_setup
+  domain=$(env_value DOMAIN)
+  say "Building $to and restarting..." "Compilando $to e reiniciando..."
+  compose up -d --build --remove-orphans
+  wait_for "$domain"
+  version=$(running_version "$domain")
+  if [ "server-v$version" = "$to" ]; then
+    ok "https://$domain answers, on $to" "https://$domain responde, na $to"
+  else
+    warn "https://$domain answers, but says version $version (expected $to)." \
+         "https://$domain responde, mas diz versão $version (esperava $to)."
+  fi
+  if [ -n "$from" ]; then
+    say "The database may have changed with it: going back to $from means restoring a backup made before." \
+        "O banco pode ter mudado junto: voltar para $from significa restaurar um backup feito antes."
+  fi
+}
+
+logs() {
+  require_setup
+  if [ $# -eq 0 ]; then set -- backend; fi
+  compose logs --tail 200 "$@"
+}
+
+# --- backup, restore -----------------------------------------------------------
+backup() {
+  require_setup
+  backups_on || die "Backups are off (no BACKUP_REPOSITORY in .env)." \
+                    "Os backups estão desligados (sem BACKUP_REPOSITORY no .env)."
+  run_backup
+  ok "Backup made." "Backup feito."
+}
+
+# Reads the files of the newest backup back, with the arguments `restore` made. The secrets are
+# in this command's environment only, never in its arguments.
+read_backup() {
+  RESTIC_PASSWORD="$password" AWS_SECRET_ACCESS_KEY="${BACKUP_S3_SECRET:-}" \
+    "$engine" run --rm "$@" dissonance-backup restore-files
+}
+
+# A backup onto this machine, in a fresh clone: the .env, the uploads and the database come
+# back from it; only where it is and its passphrase are asked. The domain must then point
+# here, and LiveKit gets this machine's address.
+restore() {
+  [ ! -e .env ] || die "This folder is set up already (.env exists): restore into a fresh clone." \
+                       "Esta pasta já está configurada (o .env existe): restaure num clone novo."
+  find_compose || die "Docker (or Podman) with Compose isn't working here." \
+                      "O Docker (ou Podman) com Compose não está funcionando aqui."
+  use_release restore
+
+  say "Dissonance: restoring a backup onto this machine." \
+      "Dissonance: restaurando um backup nesta máquina."
+  echo
+  backup_destination
+  [ -n "$BACKUP_REPOSITORY" ] || die "Restoring needs where the backups are." \
+                                     "Restaurar precisa de onde os backups estão."
+  password=$(ask BACKUP_PASSWORD "" "The backups' passphrase" "A frase dos backups")
+  [ -n "$password" ] || die "Restoring needs the passphrase." "Restaurar precisa da frase."
+
+  # No .env yet, so no compose: the backup image on its own reads the files back.
+  engine=${COMPOSE%% *}
+  say "Reading the newest backup..." "Lendo o backup mais novo..."
+  "$engine" build --quiet --tag dissonance-backup infra/backup >/dev/null ||
+    die "Couldn't build the backup image (infra/backup)." "Não consegui compilar a imagem do backup (infra/backup)."
+  # The passphrase and the S3 secret go by name only (`-e NAME`): the engine takes their values
+  # from its own environment (read_backup). On the command line, anyone on this machine could
+  # read them in `ps` while the backup was read.
+  set -- -e RESTIC_REPOSITORY="$BACKUP_REPOSITORY" -e RESTIC_PASSWORD \
+    -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" -v "$PWD:/host"
+  [ -z "$BACKUP_FOLDER" ] || set -- "$@" -v "$BACKUP_FOLDER:/repo"
+  if [ -n "$BACKUP_S3_KEY_ID" ]; then
+    set -- "$@" -e AWS_ACCESS_KEY_ID="$BACKUP_S3_KEY_ID" -e AWS_SECRET_ACCESS_KEY
+  fi
+  if read_backup "$@"; then code=0; else code=$?; fi
+  # 125: Docker couldn't start the container at all. Its image store can lose a cached
+  # layer ("parent snapshot does not exist"); the image built afresh starts.
+  if [ "$code" = 125 ]; then
+    say "Building the backup image afresh..." "Compilando a imagem do backup do zero..."
+    "$engine" build --quiet --no-cache --tag dissonance-backup infra/backup >/dev/null &&
+      if read_backup "$@"; then code=0; else code=$?; fi
+  fi
+  case "$code" in
+    0) ;;
+    125) die "Docker couldn't start the backup image. Try 'docker system prune', then run restore again." \
+             "O Docker não conseguiu iniciar a imagem do backup. Tente 'docker system prune' e rode o restore de novo." ;;
+    *) die "Couldn't read the backup: check where it is, and the passphrase." \
+           "Não consegui ler o backup: confira onde ele está, e a frase." ;;
+  esac
+  ok "The .env, the uploads and the database came back" "O .env, os arquivos e o banco voltaram"
+
+  domain=$(env_value DOMAIN)
+  echo
+  ask_outside
+  say "Checking this machine:" "Conferindo esta máquina:"
+  find_public_ip
+  set_env LIVEKIT_NODE_IP "$PUBLIC_IP"
+  dns_points_here "$domain" ||
+    warn "It starts anyway, and answers on https://$domain once the domain points here." \
+         "Ela sobe mesmo assim, e responde em https://$domain quando o domínio apontar para cá."
+
+  # Into an empty database, before the backend first starts on it.
+  compose run --rm backup restore-db
+  ok "Database restored" "Banco restaurado"
+  start "$domain"
+  reach_check "$domain"
+}
+
+usage() {
+  say "Usage: ./dissonance setup [--answers FILE] | status | update [--yes] | logs [SERVICE...] | backup | restore [--answers FILE]" \
+      "Uso: ./dissonance setup [--answers ARQUIVO] | status | update [--yes] | logs [SERVIÇO...] | backup | restore [--answers ARQUIVO]"
+  say "See docs/setup-wizard.md." "Veja docs/setup-wizard.md."
+}
+
+# infra/selfhost-test/unit.sh reads this file for its functions, and runs nothing of it.
+if [ "${DISSONANCE_FUNCTIONS_ONLY:-}" = yes ]; then
+  # shellcheck disable=SC2317 # reached when the file is run, not read, with the variable set.
+  return 0 2>/dev/null || exit 0
+fi
+
+command=${1:-help}
+[ $# -eq 0 ] || shift
+YES=""
+
+case "$command" in
+  logs) logs "$@"; exit ;;
+  finish-update) finish_update "${1:-}" "${2:-}"; exit ;;
+esac
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --answers)
+      if [ $# -lt 2 ] || [ ! -r "$2" ]; then
+        die "--answers needs a readable file." "--answers precisa de um arquivo legível."
+      fi
+      ANSWERS=$2
+      shift 2
+      ;;
+    --yes|-y) YES=1; shift ;;
+    *) usage; exit 2 ;;
+  esac
+done
+
+case "$command" in
+  setup) setup ;;
+  status) status ;;
+  update) update ;;
+  backup) backup ;;
+  restore) restore ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 2 ;;
+esac

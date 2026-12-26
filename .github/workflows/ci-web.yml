@@ -1,0 +1,52 @@
+# Web client checks (lint + typecheck + Vitest) on pull requests that touch
+# the frontend. Not again on main: it only changes through those pull
+# requests. Backend tests are in ci-backend.yml.
+#
+# In the frontend's own Node image, on GitHub's machines in a public repository and on
+# the self-hosted Linux runners in a private one (docs/self-hosted-runner.md).
+name: CI (web)
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      # The encryption package is rebuilt whenever its Rust crate changes. A pull request
+      # that only does that needs nothing from here: the crate's own tests check that the
+      # package matches the code (dissonance-e2ee/tests/package.rs).
+      - "!frontend/src/e2ee/pkg/**"
+      # Shared with native: theme tokens and the formatting cases (design/markdown).
+      - "design/**"
+      - ".github/workflows/ci-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web lint, typecheck and tests
+    # A pull request from a fork never runs on the self-hosted runners
+    # (docs/self-hosted-runner.md, "Pull requests from forks").
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    # Same image as frontend/Dockerfile.
+    container: node:22.14.0-slim
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc -b
+      - run: npm test
+
+      # The container runs as root: hand the runner's folder back to its user,
+      # or the next job that checks out on the host (E2E) can't write to it.
+      - name: Give the runner folder back to its user
+        if: always() && runner.environment == 'self-hosted'
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"

@@ -1,0 +1,19 @@
+# =============================================================================
+# Dissonance — the HTTPS edge of a self-hosted instance (compose.selfhost.yaml).
+#
+# Gets and renews the certificate for {$DOMAIN} by itself, redirects HTTP to
+# HTTPS, and passes everything to the frontend's Caddy (frontend/Caddyfile),
+# which serves the web app and proxies /api, /auth, /socket, /uploads and /rtc.
+# That Caddy trusts this one's X-Forwarded-For (both are on Docker's private
+# network), so the backend sees each visitor's real address.
+# =============================================================================
+{
+	admin off
+	email {$ACME_EMAIL}
+	acme_ca {$ACME_CA}
+}
+
+{$DOMAIN} {
+	# Compression happens in the frontend's Caddy.
+	reverse_proxy frontend:5173
+}

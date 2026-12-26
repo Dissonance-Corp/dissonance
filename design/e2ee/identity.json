@@ -1,0 +1,30 @@
+{
+  "about": "Who a device says it is in a conversation's MLS group (docs/e2ee.md §6, docs/federation.md 9.3): the bytes of its basic credential, in UTF-8. 'user/device' is a person of the conversation's hub instance; 'user@domain/device' is a person whose home is another instance, named by its domain. user and device: 1 to 64 of A-Z a-z 0-9 - _ . ; domain: lowercase host labels (a-z 0-9 -, 1 to 63 each, not starting or ending with -) separated by dots, optionally ':' and a port of 1 to 5 digits, 253 characters at most. person is how the conversation names the device's owner: user, or user@domain; it is what goes in a safety number, in account keys by person, and in the server's sender ids for that conversation. Read by desktop-native/crates/dissonance-e2ee (tests/vectors.rs), which is also the web's implementation through WebAssembly.",
+  "valid": [
+    { "credential": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5/7b0e7c1a-2d47-4bfa-9d1c-2f1f3e9b5a10", "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5", "domain": null, "device": "7b0e7c1a-2d47-4bfa-9d1c-2f1f3e9b5a10", "person": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5" },
+    { "credential": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0@b.example/1c2d3e4f", "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0", "domain": "b.example", "device": "1c2d3e4f", "person": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0@b.example" },
+    { "credential": "ana@localhost:4001/pc", "user": "ana", "domain": "localhost:4001", "device": "pc", "person": "ana@localhost:4001" },
+    { "credential": "a_b.c-d@chat.xn--dissonnce-b8a.example/dev_1.a", "user": "a_b.c-d", "domain": "chat.xn--dissonnce-b8a.example", "device": "dev_1.a", "person": "a_b.c-d@chat.xn--dissonnce-b8a.example" }
+  ],
+  "invalid": [
+    "",
+    "ana",
+    "/pc",
+    "ana/",
+    "ana/pc/extra",
+    "ana pc/x",
+    "aná/pc",
+    "ana@/pc",
+    "@b.example/pc",
+    "ana@B.example/pc",
+    "ana@b..example/pc",
+    "ana@-b.example/pc",
+    "ana@b-.example/pc",
+    "ana@b.example:/pc",
+    "ana@b.example:123456/pc",
+    "ana@b.example:4a/pc",
+    "ana@b@c.example/pc",
+    "ana@b example/pc",
+    "ana@b.example/pc/x"
+  ]
+}

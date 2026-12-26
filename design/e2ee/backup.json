@@ -1,0 +1,79 @@
+{
+  "about": "The keys and records of a person's backup of their end-to-end encrypted conversations (docs/e2ee.md §15). Read by desktop-native/crates/dissonance-e2ee (tests/vectors.rs), which is also the web's implementation through WebAssembly. recoveryKeys: 32 bytes written as Crockford base32 (alphabet 0123456789ABCDEFGHJKMNPQRSTVWXYZ), most significant bits first, 52 characters (the last one carries 1 bit and 4 zero bits), in 13 groups of 4 separated by spaces; reading ignores case, spaces and dashes, and reads I and L as 1 and O as 0. wrapped: the root key sealed under HKDF-SHA256(salt 'dissonance-e2ee backup v1', ikm the recovery key, info 'wrap', 32 bytes) with XChaCha20-Poly1305, associated data 'dissonance-e2ee backup root' then a zero byte then the account id (UTF-8), laid out as version byte 1 || 24-byte nonce || ciphertext and tag. records: the content padded (4-byte big-endian length || content || zeros to a multiple of 256 bytes) and sealed the same way under HKDF-SHA256(same salt, ikm the root key, info 'records'), associated data 'dissonance-e2ee backup record' then a zero byte then the record id. refused: must not open. Bytes are base64.",
+  "nonce": "AA0aJzRBTltodYKPnKm2w9Dd6vcEER4r",
+  "records": [
+    {
+      "content": "YXTDqSBhcyA5IOKYlQ==",
+      "id": "m1",
+      "sealed": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msZh7Eu5yM9OivxU6xjpS42sFjPsultyBMdg79cilusXmL2ECowAKfjGVVDsVQWQvXTyC7iazMF+Wzk3OPOFO0Xe3+/DECYr1aIPKCtDcWTGti1flul7EqhFL+qc7JdZVc5DIU0XmDPRNi4JRRnFKyANOyxmdgtKvgukPbRfvtxh4w7pMoB3te5H8+VdU5QzqjC7Mpa2Wgpsfb3sQNUjb+NKsZ8Upvy5zmFMBM2uL6ro1ziZf95vtpxWGzgN7JtH26RS3pxTVoqKX+muCAVkDE0G4BxTNZFwqlpVR64YUgSFHv+gCVfefJGM47Owj6Wn1pXfRnk16fna9g/FaxP9JE9ZT/j6qvo10zuDc720o"
+    },
+    {
+      "content": "",
+      "id": "empty",
+      "sealed": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msZUaZi3bE7LRnywaJKLH42sFjPsultyBMdg79cilusXmL2ECowAKfjGVVDsVQWQvXTyC7iazMF+Wzk3OPOFO0Xe3+/DECYr1aIPKCtDcWTGti1flul7EqhFL+qc7JdZVc5DIU0XmDPRNi4JRRnFKyANOyxmdgtKvgukPbRfvtxh4w7pMoB3te5H8+VdU5QzqjC7Mpa2Wgpsfb3sQNUjb+NKsZ8Upvy5zmFMBM2uL6ro1ziZf95vtpxWGzgN7JtH26RS3pxTVoqKX+muCAVkDE0G4BxTNZFwqlpVR64YUgSFHv+gCVfefJGM47Owj6Wn1pXfRnk16fna9g/FaxP+Izt/IHKwIECPpdlX6Pliq"
+    },
+    {
+      "content": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4",
+      "id": "long",
+      "sealed": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msLliHlWja8qp51RiXNq/mxN99INW7qT5SaBDjbDdwr2eVxl623hyBkntLENtORxXJUT6ll7LSCfutjW2RJk2qQ/Pg4i8cfKNEPuycqikIUnV8y+dwia80mkzgt9DXa4tC+iwKz2edIw18/opPgkysHs2s2Hl+qrX+pF3FW+Xz2AAu8I02GWVA+mEgS8snXSS9Fa03dXu+uNnFwNoTTCjgKrUH71Rx1YL4Ct5SxPzksJNtl4nj+OV323+tnsDXqmOkWzP32yt2trvghP6eSF7aznAf2y1HCRS7u0pk/5s+Vk/x5B6LY/nXBtAlJRbkRGN3Q+p5jUCBg7F+4kivIeaKj88g1yjWos9+CanTinzW7+y3all+0+5NwLc3dZ7iYoenDN+xUE2pSLCwRC/mUylPkMZVhW+cn+cDolpvdGEPWQ3f/CKXw5U681ie0826H3bjsy9SblPxwqhkq9MlfEA+88rS5L7VJ88kweKTC5NYACU9zrnbGYNsCXld0kKrSjhtxfhxykzAwRm7UAcb0KLKdIuyIL40Vx2kREDEAQ5Sc42Pird8l7nBVZWcmLTznRbzUxdprKWcQJSDt3yuOCzvy1JKM1ESMFkqPs9/bBrlZTJEDLo6QwU9LtQRCmGdLszxa/Par7zm1VfDRHErZqBUpShp9pNI+20vsGQFOJBlFyvx9Sck/l8TmKRwPxySg=="
+    }
+  ],
+  "recoveryKeys": [
+    {
+      "bytes": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "text": "0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000"
+    },
+    {
+      "bytes": "//////////////////////////////////////////8=",
+      "text": "ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZZ ZZZG"
+    },
+    {
+      "bytes": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "text": "000G 40R4 0M30 E209 185G R38E 1W81 24GK 2GAH C5RR 34D1 P70X 3RFG"
+    },
+    {
+      "bytes": "CzBVep/E6Q4zWH2ix+wRNluApcrvFDleg6jN8hc8YYY=",
+      "text": "1CR5 AYMZ RKMG WCTR FPHC FV0H 6SDR 19EA XWA3 JQM3 N36Z 45SW C630"
+    }
+  ],
+  "refused": [
+    {
+      "data": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeKx0gmUjSupFR0YkwAmW8Be3dewv+0eMWpL/gjphj2UBSCvMsp6vHRep2CK5Il6hF5Q==",
+      "kind": "wrapped",
+      "name": "the wrapped key with another account id",
+      "user": "someone-else"
+    },
+    {
+      "data": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeKx0gmUjSu5FR0YkwAmW8Be3dewv+0eMWpL/gjphj2UBSCvMsp6vHRep2CK5Il6hF5Q==",
+      "kind": "wrapped",
+      "name": "the wrapped key with a bit changed",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    },
+    {
+      "data": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msZRiZi3bE7LRnywaJKLH42sFjPsultyBMdg79cilusXmL2ECowAKfjGVVDsVQWQvXTyC7iazMF+Wzk3OPOFO0Xe3+/DECYr1aIPKCtDcWTGti1flul7EqhFL+qc7JdZVc5DIU0XmDPRNi4JRRnFKyANOyxmdgtKvgukPbRfvtxh4w7pMoB3te5H8+VdU5QzqjC7Mpa2Wgpsfb3sQNUjb+NKsZ8Upvy5zmFMBM2uL6ro1ziZf95vtpxWGzgN7JtH26RS3pxTVoqKX+muCAVkDE0G4BxTNZFwqlpVR64YUgSFHv+gCVfefJGM47Owj6Wn1pXfRnk16fna9g/FaxP+8IYiki/Im5iPk50S4v6G+",
+      "id": "m2",
+      "kind": "record",
+      "name": "a record under another id"
+    },
+    {
+      "data": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msZRiZi3bE7LRnywaJKLH42sFjPsultyBMdg79cilusXmL2ECowAKfjGVVDsVQWQvXTyC7iazMF+Wzk3OPOFO0Xe3+/DECYr1aIPKCtDcWTGti1flul7EqhFL+qc7JdZVc5DIU0XmDPRNi4JRRnFKyANOyxmdgtKvgukPbRfvtxh4w7pMoB3te5H8+VdU5QzqjC7Mpa2Wgpsfb3sQNUjb+NKsZ8Upvy5zmFMBM2uL6ro1ziZf95vtpxWGzgN7JtH26RS3pxTVoqKX+muCAVkDE0G4BxTNZFwqlpVR64YUgSFHv+gCVfefJGM47Owj6Wn1pXfRnk16fna9g/FaxP+8IYiki/Im5iPk50S4v6G/",
+      "id": "m1",
+      "kind": "record",
+      "name": "a record with a bit changed"
+    },
+    {
+      "data": "AgANGic0QU5baHWCj5yptsPQ3er3BBEeK+5msZRiZi3bE7LRnywaJKLH42sFjPsultyBMdg79cilusXmL2ECowAKfjGVVDsVQWQvXTyC7iazMF+Wzk3OPOFO0Xe3+/DECYr1aIPKCtDcWTGti1flul7EqhFL+qc7JdZVc5DIU0XmDPRNi4JRRnFKyANOyxmdgtKvgukPbRfvtxh4w7pMoB3te5H8+VdU5QzqjC7Mpa2Wgpsfb3sQNUjb+NKsZ8Upvy5zmFMBM2uL6ro1ziZf95vtpxWGzgN7JtH26RS3pxTVoqKX+muCAVkDE0G4BxTNZFwqlpVR64YUgSFHv+gCVfefJGM47Owj6Wn1pXfRnk16fna9g/FaxP+8IYiki/Im5iPk50S4v6G+",
+      "id": "m1",
+      "kind": "record",
+      "name": "a record from a newer version"
+    }
+  ],
+  "root": "yMfGxcTDwsHAv769vLu6ubi3trW0s7KxsK+urayrqqk=",
+  "wrapped": {
+    "nonce": "AA0aJzRBTltodYKPnKm2w9Dd6vcEER4r",
+    "recoveryKey": "0C51 260Z 4RPK 8ET2 9585 EQK5 DHSQ N0C8 HYB9 V95B PAWW 1HYE TQE0",
+    "root": "yMfGxcTDwsHAv769vLu6ubi3trW0s7KxsK+urayrqqk=",
+    "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5",
+    "wrapped": "AQANGic0QU5baHWCj5yptsPQ3er3BBEeKx0gmUjSupFR0YkwAmW8Be3dewv+0eMWpL/gjphj2UBSCvMsp6vHRep2CK5Il6hF5Q=="
+  }
+}

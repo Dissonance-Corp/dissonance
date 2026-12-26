@@ -1,0 +1,18 @@
+# The keys an installed app takes updates from (docs/desktop-code-signing.md, "The update
+# signature"). One public key per line: base64 of its 32 bytes (Ed25519). Text after a #
+# is a comment.
+#
+# The app is built with this file inside it. It installs a newer version only when the
+# release was signed by one of these keys, so whoever holds a private half decides what
+# every installed app runs. The private half lives in the DISSONANCE_UPDATE_SIGNING_KEY
+# secret of the release workflow and nowhere else.
+#
+# With no key here the app takes no update at all, and the release workflow refuses to
+# publish. A new key:
+#
+#   cargo run -p dissonance-release-sig --bin sign-update -- keygen <a file outside the repository>
+#
+# To replace a key, add the new one here first, release once signing with the OLD one (so
+# the apps out there learn the new key), then sign with the new one and, a few releases
+# later, remove the old line.
+TnKCnQwdW1arfnl9o52zi1jyL2lpKLfETvOoaEFH8io=  # the project's release key, since 0.26.0 (made 2026-12-01)

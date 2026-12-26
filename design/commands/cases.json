@@ -1,0 +1,26 @@
+{
+  "about": "Slash commands both clients must agree on. Web: frontend/src/lib/commands.ts (test commands.test.ts). Native: desktop-native/crates/dissonance/src/views/commands.rs (test shared_cases). Input is the whole composer text; result is null (not a command: sent as typed), \"incomplete\" (a command still missing its text: nothing happens), {send: text}, {gif: search} (open the GIF picker) or {poll: question} (open the poll form).",
+  "commands": [
+    { "name": "shrug alone", "input": "/shrug", "result": { "send": "¯\\_(ツ)_/¯" } },
+    { "name": "shrug after text", "input": "/shrug   sei lá  ", "result": { "send": "sei lá ¯\\_(ツ)_/¯" } },
+    { "name": "tableflip", "input": "/tableflip", "result": { "send": "(╯°□°)╯︵ ┻━┻" } },
+    { "name": "unflip after text", "input": "/unflip calma", "result": { "send": "calma ┬─┬ノ( º _ ºノ)" } },
+    { "name": "spoiler", "input": "/spoiler ele morre", "result": { "send": "||ele morre||" } },
+    { "name": "spoiler needs text", "input": "/spoiler   ", "result": "incomplete" },
+    { "name": "me", "input": "/me acena", "result": { "send": "_acena_" } },
+    { "name": "me needs text", "input": "/me", "result": "incomplete" },
+    { "name": "giphy with a search", "input": "/giphy gato dançando", "result": { "gif": "gato dançando" } },
+    { "name": "giphy alone", "input": "/giphy", "result": { "gif": "" } },
+    { "name": "poll with a question", "input": "/poll Pizza ou sushi?", "result": { "poll": "Pizza ou sushi?" } },
+    { "name": "poll alone", "input": "/poll", "result": { "poll": "" } },
+    { "name": "any case", "input": "/Shrug", "result": { "send": "¯\\_(ツ)_/¯" } },
+    { "name": "spaces around", "input": "  /me acena  ", "result": { "send": "_acena_" } },
+    { "name": "text on the next line", "input": "/shrug\nok", "result": { "send": "ok ¯\\_(ツ)_/¯" } },
+    { "name": "unknown command", "input": "/ola", "result": null },
+    { "name": "a path", "input": "/usr/bin", "result": null },
+    { "name": "space after the slash", "input": "/ tudo bem", "result": null },
+    { "name": "a longer word", "input": "/shrugged", "result": null },
+    { "name": "not at the start", "input": "oi /shrug", "result": null },
+    { "name": "two slashes", "input": "//shrug", "result": null }
+  ]
+}

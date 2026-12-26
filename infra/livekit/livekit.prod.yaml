@@ -1,0 +1,41 @@
+# Configuração do LiveKit em PRODUÇÃO (compose.prod.yaml). Igual a
+# livekit.yaml, só que a mídia usa apenas o IP público do servidor.
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+rtc:
+  tcp_port: 7881
+  # Uma porta UDP para toda a mídia (multiplexada), em vez de uma faixa:
+  # é só uma regra no firewall e aguenta bem mais participantes que as 21
+  # portas de antes.
+  udp_port: 7882
+  use_external_ip: false
+  # Produção: nada de candidato de loopback nem das redes do Docker. Com
+  # --node-ip todo socket local (127.0.0.1, 172.17/172.18 e o IP público) é
+  # anunciado como o IP público; se o LiveKit fica com o de 127.0.0.1, nada
+  # sai (enviar de 127.0.0.1 para a internet falha) e nenhuma chamada conecta.
+  enable_loopback_candidate: false
+  ips:
+    excludes:
+      - 127.0.0.0/8
+      - 172.16.0.0/12
+# As chaves vêm de LIVEKIT_KEYS (compose.yaml), montada a partir de
+# LIVEKIT_API_KEY/LIVEKIT_API_SECRET: as mesmas que o backend usa para
+# assinar os tokens. Nada de segredo fixo aqui.
+logging:
+  json: false
+  level: info
+# Quem entra e sai das salas (tempo em voz do BI, chamadas entre amigos): o
+# LiveKit avisa o backend por webhook. Ele roda na rede do host e o backend
+# escuta em 127.0.0.1:4000. A chave que assina (o NOME, não o segredo) vem de
+# LIVEKIT_WEBHOOK_API_KEY (compose.yaml), o mesmo LIVEKIT_API_KEY de
+# LIVEKIT_KEYS: com uma URL e sem chave conhecida o LiveKit não sobe.
+webhook:
+  urls:
+    - http://127.0.0.1:4000/api/webhooks/livekit
+# Active-speaker updates (server-side `isSpeaking`). Defaults are 500 ms batches
+# smoothed over 2 intervals, which made the speaking ring lag. The web client
+# detects speech locally; this keeps the fallback (and other clients) snappy too.
+audio:
+  update_interval: 200
+  smooth_intervals: 1

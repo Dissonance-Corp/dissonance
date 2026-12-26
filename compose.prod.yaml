@@ -1,0 +1,80 @@
+# =============================================================================
+# Produção: o frontend vira o build estático servido pelo Caddy
+# (frontend/Dockerfile, alvo `prod`) em vez do servidor Vite de desenvolvimento,
+# e o backend vira uma release Elixir em MIX_ENV=prod (backend/Dockerfile, alvo
+# `prod`): código compilado na imagem, sem páginas de depuração nem recarga.
+#
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+#
+# O servidor (infra/deploy/follow-main.sh) já usa os dois arquivos. Em
+# desenvolvimento local, rode só `docker compose up` (compose.yaml).
+# =============================================================================
+services:
+  frontend:
+    build:
+      target: prod
+    # Nada de código-fonte nem node_modules: a imagem já traz o site pronto.
+    volumes: !reset []
+    # O Caddyfile já faz o papel do proxy do Vite; estas variáveis só valiam para ele.
+    environment: !reset {}
+
+  backend:
+    build:
+      target: prod
+    # O código vem na imagem; do host só a pasta dos arquivos enviados (o mesmo
+    # caminho que o código usa dentro do container). `!override` troca a lista do
+    # compose.yaml por esta; `!reset` a apagaria junto com o que vem embaixo.
+    volumes: !override
+      - ./backend/priv/static/uploads:/app/priv/static/uploads
+    environment:
+      MIX_ENV: prod
+      # Todo pedido chega pelo Caddy do frontend, que põe o IP do visitante em
+      # X-Forwarded-For. Sem isto, todos os usuários dividiriam o mesmo IP nos
+      # limites de login (veja backend/lib/dissonance_web/client_ip.ex).
+      TRUST_PROXY: "true"
+      # No S3 copy unless the .env sets these: compose.yaml's default is LocalStack, which
+      # here would only be a second copy on the same disk. Empty S3_ENDPOINT: Amazon S3.
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+
+  livekit:
+    # Só o IP público na mídia (veja infra/livekit/livekit.prod.yaml).
+    volumes: !override
+      - ./infra/livekit/livekit.prod.yaml:/etc/livekit.yaml:ro
+    environment:
+      - LIVEKIT_RTC_ENABLE_LOOPBACK_CANDIDATE=false
+
+  # Every night at BACKUP_TIME (UTC): the database, the uploads and the .env, encrypted by
+  # restic into BACKUP_REPOSITORY (infra/backup). Without a destination it only waits.
+  backup:
+    container_name: dissonance-backup
+    build: ./infra/backup
+    image: dissonance-backup
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-}
+      BACKUP_TIME: ${BACKUP_TIME:-03:00}
+      RESTIC_REPOSITORY: ${BACKUP_REPOSITORY:-}
+      RESTIC_PASSWORD: ${BACKUP_PASSWORD:-}
+      # An S3-compatible bucket (Backblaze B2, Cloudflare R2, …).
+      AWS_ACCESS_KEY_ID: ${BACKUP_S3_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${BACKUP_S3_SECRET:-}
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:-dissonance}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-dissonance}
+      PGDATABASE: ${POSTGRES_DB:-dissonance_dev}
+    volumes:
+      - ./.env:/data/.env:ro
+      - ./backend/priv/static/uploads:/data/uploads:ro
+      # How the last backup went (./dissonance status), and a restore's dump.
+      - ./.backup:/state
+      # A folder destination (another disk, mounted): BACKUP_REPOSITORY is then /repo.
+      - ${BACKUP_FOLDER:-./.backup/no-folder}:/repo
+      - restic_cache:/root/.cache/restic
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  restic_cache:

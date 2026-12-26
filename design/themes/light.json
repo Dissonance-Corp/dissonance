@@ -1,0 +1,31 @@
+{
+  "id": "light",
+  "name": "Light",
+  "base": "light",
+  "extends": "dark",
+  "colors": {
+    "bg-rail": "#E3E5E8",
+    "bg-column": "#F2F3F5",
+    "bg-field": "#FFFFFF",
+    "line": "#D4D7DC",
+    "bg-primary": "#F2F3F5",
+    "bg-sidebar": "#E3E5E8",
+    "bg-secondary": "#E3E5E8",
+    "bg-tertiary": "#FFFFFF",
+    "bg-surface": "#EBEDEF",
+    "bg-elevated": "#FFFFFF",
+    "bg-hover": "#D9DCE0",
+    "bg-active": "#CBCFD5",
+    "text-primary": "#1F2328",
+    "text-normal": "#2E3338",
+    "text-secondary": "#4F5660",
+    "text-muted": "#656D78",
+    "text-link": "#1372AD",
+    "text-brand": "#5B4BD6",
+    "text-danger": "#C62F33",
+    "text-success": "#157D54",
+    "text-warning": "#95640D",
+    "border": "#D4D7DC",
+    "border-subtle": "#E3E5E8"
+  }
+}

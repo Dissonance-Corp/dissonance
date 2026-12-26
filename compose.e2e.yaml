@@ -1,0 +1,29 @@
+# Used only by the Linux E2E job (.github/workflows/e2e.yml), on top of compose.yaml:
+#   docker compose -f compose.yaml -f compose.e2e.yaml up -d
+#
+# The self-hosted Linux runner is also a development machine, so the E2E stack
+# must not take names or ports that other stacks there already use:
+# - no fixed container_name: the containers are named after the project
+#   (COMPOSE_PROJECT_NAME=dissonance-e2e), not dissonance-postgres & co., which
+#   the local development stack uses;
+# - Postgres and LocalStack aren't published on the host (5433 and 4566): the
+#   suite only talks to the backend (4000) and the web app (5173).
+#
+# Still shared with the host: 4000 and 5173 (Playwright reaches them on
+# localhost) and LiveKit's ports (network_mode: host). A local stack using
+# those has to be stopped before a run.
+services:
+  postgres:
+    container_name: !reset null
+    ports: !reset []
+  redis:
+    container_name: !reset null
+  localstack:
+    container_name: !reset null
+    ports: !reset []
+  livekit:
+    container_name: !reset null
+  backend:
+    container_name: !reset null
+  frontend:
+    container_name: !reset null

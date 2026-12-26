@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dissonance-core",
+    "crates/dissonance",
+    "crates/dissonance-e2ee",
+    "crates/dissonance-e2ee-wasm",
+    "crates/dissonance-release-sig",
+]
+
+[workspace.package]
+version = "0.32.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# The WebAssembly package of dissonance-e2ee, built for size:
+# cargo build --profile wasm -p dissonance-e2ee-wasm --target wasm32-unknown-unknown
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+
+# Per-frame pixel work (webcam MJPEG decode) is unusable unoptimized; keep
+# debug builds of the app smooth without making everything slow to compile.
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.zune-core]
+opt-level = 3

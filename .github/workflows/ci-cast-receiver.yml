@@ -1,0 +1,42 @@
+# Receiver do Cast de tela (cast-receiver/): lint de sintaxe e testes unitários, sem dependências.
+# Os testes não substituem o aparelho: o Receiver só é dado como válido depois de rodar num
+# Chromecast (docs/cast.md, "Testado em aparelho").
+name: CI (cast receiver)
+
+on:
+  pull_request:
+    paths:
+      - "cast-receiver/**"
+      - ".github/workflows/ci-cast-receiver.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cast-receiver-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  receiver:
+    name: Receiver syntax and tests
+    # GitHub's machines in a public repository, the self-hosted Linux runners in a private one.
+    # A pull request from a fork never runs on the self-hosted runners
+    # (docs/self-hosted-runner.md, "Pull requests from forks").
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    container: node:22.14.0-slim
+    defaults:
+      run:
+        working-directory: cast-receiver
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax of every module
+        run: for f in receiver/js/*.js; do node --check "$f" || exit 1; done
+      - run: npm test
+
+      # The container runs as root: hand the runner's folder back to its user,
+      # or the next job that checks out on the host (E2E) can't write to it.
+      - name: Give the runner folder back to its user
+        if: always() && runner.environment == 'self-hosted'
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"

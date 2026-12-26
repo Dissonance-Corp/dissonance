@@ -1,0 +1,18 @@
+# A stand-in for the instance that answers ./dissonance's outside checks
+# (Dissonance.SelfhostCheck), in the end-to-end test (run.sh): the address it "sees", and a
+# reach check where HTTPS answers and LiveKit's port doesn't, so both kinds of line show.
+{
+	admin off
+	auto_https off
+}
+
+:8099 {
+	handle /api/selfhost/ip {
+		header Content-Type application/json
+		respond `{"ip":"203.0.113.10"}` 200
+	}
+	handle /api/selfhost/reach {
+		header Content-Type application/json
+		respond `{"https":"ok","livekit":"timeout"}` 200
+	}
+}

@@ -1,0 +1,37 @@
+[package]
+name = "dissonance-e2ee"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "End-to-end encrypted conversations for every Dissonance client: MLS groups, the message envelope, device checks (docs/e2ee.md)"
+
+[dependencies]
+openmls = "0.9.2"
+openmls_rust_crypto = "0.6.0"
+openmls_basic_credential = "0.6.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+thiserror = "2"
+zeroize = "1"
+# The engine recognizes a message of its own by the hash of its ciphertext.
+sha2 = "0.10"
+# A message's files: AES-256-GCM over pieces of the file (the STREAM construction).
+aes-gcm = { version = "0.10", features = ["stream"] }
+# The backup (docs/e2ee.md §15): keys derived with HKDF-SHA256, wrapped and sealed with
+# XChaCha20-Poly1305.
+hkdf = "0.12"
+chacha20poly1305 = "0.10"
+# The account key that signs a person's devices (docs/e2ee.md §15). The same crate
+# OpenMLS's RustCrypto provider signs with.
+ed25519-dalek = "2"
+# `Instant` that also works in the browser (std's panics there).
+web-time = "1"
+
+# The same crate is the web client's, compiled to WebAssembly
+# (crates/dissonance-e2ee-wasm). Randomness in the browser comes from
+# crypto.getRandomValues: the RustCrypto crates use getrandom 0.2 (feature "js"),
+# OpenMLS uses 0.4 (the cfg flag in desktop-native/.cargo/config.toml).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+openmls = { version = "0.9.2", features = ["js"] }
+getrandom02 = { package = "getrandom", version = "0.2", features = ["js"] }

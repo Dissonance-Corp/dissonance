@@ -1,0 +1,11 @@
+# docs/deployment.md, "A server that follows main". Started by the .timer of the same name.
+[Unit]
+Description=Update Dissonance from the main branch
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+# Said out loud because it also sets HOME, which Docker's build needs.
+User=root
+ExecStart=/bin/sh /opt/dissonance/infra/deploy/follow-main.sh

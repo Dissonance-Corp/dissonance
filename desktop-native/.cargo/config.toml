@@ -1,0 +1,11 @@
+# LiveKit's prebuilt libwebrtc for Windows uses the static MSVC runtime
+# (/MT); Rust's default is the dynamic one (/MD) and the linker refuses to
+# mix them (LNK2038 'RuntimeLibrary' mismatch). Link the CRT statically —
+# also means no VC++ redistributable is needed on testers' machines.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# dissonance-e2ee as WebAssembly (the web client): getrandom 0.3+ picks its browser
+# backend, crypto.getRandomValues, with a cfg flag instead of a feature.
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="wasm_js"']

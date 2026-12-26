@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Transmitir</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        background: #141518;
+        color: #f2f3f5;
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 14px;
+        display: flex;
+        flex-direction: column;
+        -webkit-user-select: none;
+        user-select: none;
+        /* Frameless window: a thin edge of our own instead of the system one. */
+        box-shadow: inset 0 0 0 1px #2b2d33;
+        box-sizing: border-box;
+      }
+      svg { display: block; }
+
+      /* Header: coloured icon key, title, close */
+      header { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; -webkit-app-region: drag; }
+      header button { -webkit-app-region: no-drag; }
+      .key {
+        display: flex; align-items: center; justify-content: center; flex: none;
+        width: 38px; height: 38px; border-radius: 11px; background: rgba(118, 103, 245, 0.15); color: #7667f5;
+      }
+      header .titles { flex: 1; min-width: 0; }
+      h1 { font-size: 16px; font-weight: 800; margin: 0; }
+      header p { margin: 2px 0 0; color: #858b98; font-size: 12.5px; }
+      .icon-btn {
+        display: flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #858b98; cursor: pointer;
+      }
+      .icon-btn:hover { background: #2b2d33; color: #f2f3f5; }
+
+      /* Telas / Janelas tabs */
+      .tabs { display: inline-flex; margin: 0 18px; padding: 3px; border-radius: 10px; background: #0e0f11; border: 1px solid #23252a; align-self: flex-start; }
+      .tab {
+        border: 0; border-radius: 8px; padding: 6px 12px; background: transparent; color: #858b98;
+        font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      }
+      .tab[aria-selected='true'] { background: #2b2d33; color: #f2f3f5; }
+      .tab .count { font-size: 11px; color: #858b98; font-weight: 700; }
+
+      /* Grid of sources */
+      #list { flex: 1; overflow-y: auto; padding: 14px 18px 16px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+      .card {
+        background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; font: inherit; min-width: 0;
+      }
+      .thumb {
+        position: relative; display: flex; align-items: center; justify-content: center;
+        aspect-ratio: 16 / 9; background: #0e0f11; border-radius: 10px; overflow: hidden;
+        box-shadow: inset 0 0 0 1px #2b2d33; transition: box-shadow 0.12s;
+      }
+      .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .card:hover .thumb { box-shadow: inset 0 0 0 1px #4e525c; }
+      .card:focus-visible { outline: none; }
+      .card:focus-visible .thumb { box-shadow: 0 0 0 2px #141518, 0 0 0 4px #4e525c; }
+      .card[aria-pressed='true'] .thumb { box-shadow: 0 0 0 2px #141518, 0 0 0 4px #7667f5; }
+      .check {
+        display: none; position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 7px;
+        background: #7667f5; color: #fff; align-items: center; justify-content: center;
+      }
+      .card[aria-pressed='true'] .check { display: flex; }
+      .label { display: flex; align-items: center; gap: 7px; margin-top: 8px; min-width: 0; font-size: 12.5px; font-weight: 700; color: #dbdee1; }
+      .label img { width: 14px; height: 14px; flex: none; border-radius: 3px; }
+      .label .screen-icon { color: #858b98; flex: none; }
+      .label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #empty { color: #858b98; padding: 28px 0; text-align: center; }
+
+      /* Bottom bar: audio switch, cancel, transmit */
+      footer {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 18px; border-top: 1px solid #23252a; background: #1b1c20;
+      }
+      #audio-label { display: none; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+      #audio { position: absolute; opacity: 0; width: 0; height: 0; }
+      .switch {
+        flex: none; display: flex; width: 34px; height: 20px; box-sizing: border-box; padding: 2px; border-radius: 7px;
+        background: #3b3e47; transition: background 0.12s;
+      }
+      .switch::after { content: ''; width: 16px; height: 16px; border-radius: 5px; background: #fff; transition: transform 0.12s; }
+      #audio:checked + .switch { background: #7667f5; }
+      #audio:checked + .switch::after { transform: translateX(14px); }
+      #audio:focus-visible + .switch { box-shadow: 0 0 0 2px #1b1c20, 0 0 0 4px #4e525c; }
+      #audio:disabled + .switch { opacity: 0.45; }
+      .audio-texts { min-width: 0; }
+      .audio-texts strong { display: block; font-size: 12.5px; }
+      #audio-hint { display: block; font-size: 11px; color: #858b98; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .spacer { flex: 1; }
+      button.action {
+        display: inline-flex; align-items: center; gap: 7px; height: 36px; border: 0; border-radius: 10px; padding: 0 16px;
+        font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; flex: none;
+      }
+      #cancel { background: #2b2d33; color: #b5bac3; }
+      #cancel:hover { background: #34363e; color: #f2f3f5; }
+      #share { background: #7667f5; color: #fff; }
+      #share:hover:not(:disabled) { background: #6a5be6; }
+      #share:disabled { opacity: 0.45; cursor: not-allowed; }
+      button.action:focus-visible, .tab:focus-visible, .icon-btn:focus-visible { outline: 2px solid #7667f5; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="key" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m17 8 5-5"/><path d="M17 3h5v5"/></svg>
+      </span>
+      <div class="titles">
+        <h1>Transmitir</h1>
+        <p>Escolha o que a sala vai ver</p>
+      </div>
+      <button id="close" class="icon-btn" type="button" aria-label="Fechar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Tipo de fonte">
+      <button id="tab-screen" class="tab" type="button" role="tab" aria-selected="true">Telas <span class="count" id="count-screen"></span></button>
+      <button id="tab-window" class="tab" type="button" role="tab" aria-selected="false">Janelas <span class="count" id="count-window"></span></button>
+    </div>
+    <div id="list" role="tabpanel"></div>
+    <footer>
+      <label id="audio-label">
+        <input id="audio" type="checkbox" checked />
+        <span class="switch" aria-hidden="true"></span>
+        <span class="audio-texts"><strong>Áudio</strong><span id="audio-hint">Som do computador, sem o do Dissonance</span></span>
+      </label>
+      <span class="spacer"></span>
+      <button id="cancel" class="action" type="button">Cancelar</button>
+      <button id="share" class="action" type="button" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m17 8 5-5"/><path d="M17 3h5v5"/></svg>
+        Transmitir
+      </button>
+    </footer>
+    <script>
+      var selected = null
+      var tab = 'screen'
+      var sources = { screen: [], window: [] }
+      var listEl = document.getElementById('list')
+      var shareBtn = document.getElementById('share')
+      var audioEl = document.getElementById('audio')
+      var audioHint = document.getElementById('audio-hint')
+      var SVG_NS = 'http://www.w3.org/2000/svg'
+
+      function choose() {
+        if (selected) window.dissonancePicker.choose(selected, audioEl.checked)
+      }
+
+      // Only a whole screen carries sound, and without Dissonance's own: a window would
+      // bring every other program's audio with it, so it is shared without sound.
+      function showAudioFor(kind) {
+        var isWindow = kind === 'window'
+        audioEl.disabled = isWindow
+        audioHint.textContent = isWindow
+          ? 'Janelas vão sem som (escolha uma tela para incluir o áudio)'
+          : 'Som do computador, sem o do Dissonance'
+      }
+
+      // Small icons built with DOM calls (fixed paths, no untrusted text involved).
+      function icon(paths, size, strokeWidth) {
+        var svg = document.createElementNS(SVG_NS, 'svg')
+        svg.setAttribute('width', size)
+        svg.setAttribute('height', size)
+        svg.setAttribute('viewBox', '0 0 24 24')
+        svg.setAttribute('fill', 'none')
+        svg.setAttribute('stroke', 'currentColor')
+        svg.setAttribute('stroke-width', strokeWidth)
+        svg.setAttribute('stroke-linecap', 'round')
+        svg.setAttribute('stroke-linejoin', 'round')
+        svg.setAttribute('aria-hidden', 'true')
+        for (var i = 0; i < paths.length; i++) {
+          var p = document.createElementNS(SVG_NS, 'path')
+          p.setAttribute('d', paths[i])
+          svg.appendChild(p)
+        }
+        return svg
+      }
+      var MONITOR = ['M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z', 'M8 21h8', 'M12 17v4']
+      var CHECK = ['M20 6 9 17l-5-5']
+
+      function select(button, source) {
+        var cards = listEl.querySelectorAll('.card')
+        for (var i = 0; i < cards.length; i++) cards[i].setAttribute('aria-pressed', 'false')
+        button.setAttribute('aria-pressed', 'true')
+        selected = source.id
+        showAudioFor(source.kind)
+        shareBtn.disabled = false
+      }
+
+      // Window titles are untrusted text: only textContent and data: images, never innerHTML.
+      function card(source) {
+        var button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'card'
+        button.setAttribute('aria-pressed', source.id === selected ? 'true' : 'false')
+        var thumb = document.createElement('div')
+        thumb.className = 'thumb'
+        if (source.thumbnail) {
+          var img = document.createElement('img')
+          img.src = source.thumbnail
+          img.alt = ''
+          thumb.appendChild(img)
+        }
+        var check = document.createElement('span')
+        check.className = 'check'
+        check.appendChild(icon(CHECK, 13, 3))
+        thumb.appendChild(check)
+        var label = document.createElement('div')
+        label.className = 'label'
+        if (source.icon) {
+          var appIcon = document.createElement('img')
+          appIcon.src = source.icon
+          appIcon.alt = ''
+          label.appendChild(appIcon)
+        } else {
+          var screenIcon = icon(MONITOR, 14, 2)
+          screenIcon.setAttribute('class', 'screen-icon')
+          label.appendChild(screenIcon)
+        }
+        var name = document.createElement('span')
+        name.textContent = source.name
+        name.title = source.name
+        label.appendChild(name)
+        button.appendChild(thumb)
+        button.appendChild(label)
+        button.addEventListener('click', function () { select(button, source) })
+        button.addEventListener('dblclick', function () { select(button, source); choose() })
+        return button
+      }
+
+      function render() {
+        document.getElementById('tab-screen').setAttribute('aria-selected', tab === 'screen' ? 'true' : 'false')
+        document.getElementById('tab-window').setAttribute('aria-selected', tab === 'window' ? 'true' : 'false')
+        while (listEl.firstChild) listEl.removeChild(listEl.firstChild)
+        var shown = sources[tab]
+        if (shown.length === 0) {
+          var empty = document.createElement('div')
+          empty.id = 'empty'
+          empty.textContent = tab === 'screen' ? 'Nenhuma tela disponível.' : 'Nenhuma janela aberta para compartilhar.'
+          listEl.appendChild(empty)
+          return
+        }
+        var grid = document.createElement('div')
+        grid.className = 'grid'
+        for (var i = 0; i < shown.length; i++) grid.appendChild(card(shown[i]))
+        listEl.appendChild(grid)
+      }
+
+      function setTab(next) {
+        tab = next
+        render()
+      }
+
+      document.getElementById('tab-screen').addEventListener('click', function () { setTab('screen') })
+      document.getElementById('tab-window').addEventListener('click', function () { setTab('window') })
+      document.getElementById('cancel').addEventListener('click', function () { window.dissonancePicker.cancel() })
+      document.getElementById('close').addEventListener('click', function () { window.dissonancePicker.cancel() })
+      shareBtn.addEventListener('click', choose)
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.dissonancePicker.cancel()
+      })
+
+      window.dissonancePicker.init().then(function (data) {
+        if (data.canShareAudio) document.getElementById('audio-label').style.display = 'flex'
+        sources.screen = data.sources.filter(function (s) { return s.kind === 'screen' })
+        sources.window = data.sources.filter(function (s) { return s.kind === 'window' })
+        document.getElementById('count-screen').textContent = String(sources.screen.length)
+        document.getElementById('count-window').textContent = String(sources.window.length)
+        // Nothing focused at start: otherwise the first tab opens with a focus ring around it.
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
+        if (sources.screen.length === 0 && sources.window.length > 0) tab = 'window'
+        render()
+      })
+    </script>
+  </body>
+</html>

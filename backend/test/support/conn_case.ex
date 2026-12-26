@@ -1,0 +1,30 @@
+defmodule DissonanceWeb.ConnCase do
+  @moduledoc """
+  This module defines the test case to be used by tests that require
+  setting up a connection.
+  """
+
+  use ExUnit.CaseTemplate
+
+  using do
+    quote do
+      # Import conveniences for testing with connections
+      import Plug.Conn
+      import Phoenix.ConnTest
+      import DissonanceWeb.ConnCase
+
+      # Verified routes (sigil ~p)
+      use DissonanceWeb, :verified_routes
+
+      alias Dissonance.Repo
+
+      # The default endpoint for testing
+      @endpoint DissonanceWeb.Endpoint
+    end
+  end
+
+  setup tags do
+    Dissonance.DataCase.setup_sandbox(tags)
+    {:ok, conn: Phoenix.ConnTest.build_conn()}
+  end
+end

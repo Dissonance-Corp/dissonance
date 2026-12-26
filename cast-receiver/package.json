@@ -1,0 +1,11 @@
+{
+  "name": "dissonance-cast-receiver",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Custom Web Receiver do Dissonance Cast de tela (roda no Chromecast). Sem dependências e sem build.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "check": "node --check receiver/js/screencast.js"
+  }
+}

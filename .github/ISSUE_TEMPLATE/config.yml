@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/Dissonance-Corp/dissonance/security/policy
+    about: Don't open an issue for it. This page says how to report it privately.
+  - name: Help with an instance of your own
+    url: https://github.com/Dissonance-Corp/dissonance/blob/main/docs/deployment.md
+    about: Setting it up, updates, backups and the commands that say what is wrong.

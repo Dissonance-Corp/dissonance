@@ -1,0 +1,127 @@
+[package]
+name = "dissonance-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Native Dissonance client core: Phoenix REST/WS protocol, presence, game detection"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "fs"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink", "async-await", "async-await-macro"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-webpki-roots", "multipart"] }
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm"] }
+nnnoiseless = { version = "0.5", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+# The name of a command's variant, for logs that must not carry what is inside it (cmd.rs).
+strum = { version = "0.26", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+parking_lot = "0.12"
+url = "2"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+directories = "6"
+
+# Voice via LiveKit (official Rust client SDK; uses prebuilt static libwebrtc,
+# auto-downloaded by webrtc-sys's build script on first compile).
+# TLS for the signaling socket (`wss://`, i.e. LiveKit Cloud and any
+# reverse-proxied server); same rustls + webpki stack as reqwest above.
+livekit = { version = "0.10", features = ["rustls-tls-webpki-roots"] }
+
+# Webcam capture through each OS's native API (V4L2 / Media Foundation /
+# AVFoundation). Default `decoding` (mozjpeg, a C build) is off: frames are
+# converted in `media.rs` (libyuv + pure-Rust zune-jpeg for MJPEG).
+nokhwa = { version = "0.10", default-features = false, features = ["input-native"] }
+zune-jpeg = "0.4"
+
+# Native audio I/O for our own voice pipeline (ALSA incl. PipeWire/Pulse
+# via their ALSA plugins, WASAPI, CoreAudio).
+cpal = "0.18"
+
+# PKCE for the loopback browser sign-in.
+sha2 = "0.10"
+# Who made an update: the signature the updater checks (`update.rs`).
+dissonance-release-sig = { path = "../dissonance-release-sig" }
+base64 = "0.22"
+# The game's icon, read from its executable, goes to the server as a PNG.
+png = "0.18"
+
+# End-to-end encrypted direct messages (docs/e2ee.md): the crate every client shares,
+# and this app's local store. SQLite holds the device's state and the messages it
+# decrypted; each value is encrypted by the app before it is written
+# (XChaCha20-Poly1305), with a key that lives in the OS keychain. Not SQLCipher: it
+# needs OpenSSL built from source, which is a new requirement on every build machine.
+dissonance-e2ee = { path = "../dissonance-e2ee" }
+rusqlite = { version = "0.42", features = ["bundled"] }
+chacha20poly1305 = "0.10"
+
+# OS name/version for problem reports.
+os_info = { version = "3", default-features = false }
+tract-onnx = "0.23.10"
+
+# Cast of a call's live to a TV (`cast/`): Chromecasts are found over mDNS
+# (`_googlecast._tcp`) and spoken to over TLS (port 8009, self-signed, so its
+# own verifier). Same rustls + ring as the rest.
+mdns-sd = "0.21.6"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+# Linux: talk to the sound server (PulseAudio, or PipeWire via
+# pipewire-pulse) with cpal's pure-Rust Pulse client — clean device names,
+# shared access, no libpipewire link. ALSA stays as the fallback host.
+[target.'cfg(target_os = "linux")'.dependencies]
+# Wayland screen share goes through xdg-desktop-portal, whose GDBus calls
+# only run with a GLib main loop; this makes the SDK run one per capture.
+livekit = { version = "0.10", features = ["glib-main-loop"] }
+cpal = { version = "0.18", features = ["pulseaudio"] }
+# Which keys are down, asked of the X server (push-to-talk with another
+# window in focus). Already in the tree through the window library. `res`:
+# which process a window belongs to, for the overlay's list of programs.
+x11rb = { version = "0.13", features = ["res"] }
+# The desktop's Global Shortcuts portal (the same keys on Wayland). Already
+# in the tree through the file dialogs, with these same features.
+ashpd = { version = "0.11", default-features = false, features = ["async-std"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libproc = "0.14"
+# Screen audio: ScreenCaptureKit (screen_audio_mac.rs).
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2 = "0.6"
+# Names of the programs running (games/macos.rs).
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "bitflags", "libc", "NSRunningApplication", "NSWorkspace"] }
+objc2-core-audio-types = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-media = { version = "0.3", default-features = false, features = ["std", "CMBlockBuffer", "CMSampleBuffer", "CMTime", "bitflags", "objc2", "objc2-core-audio-types"] }
+# Keys held while another window has the focus (keys_mac.rs), remote control (remote_input_mac.rs).
+objc2-core-graphics = { version = "0.3", default-features = false, features = ["std", "bitflags", "CGDirectDisplay", "CGError", "CGEvent", "CGEventSource", "CGEventTypes", "CGGeometry", "CGRemoteOperation", "CGWindow", "libc", "objc2"] }
+objc2-foundation = "0.3"
+objc2-screen-capture-kit = { version = "0.3", default-features = false, features = ["std", "SCContentSharingPicker", "SCShareableContent", "SCStream", "bitflags", "block2", "dispatch2", "objc2-core-foundation", "objc2-core-graphics", "objc2-core-media"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_SystemInformation"] }
+# Screen audio: WASAPI process loopback (screen_audio.rs).
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+] }
+windows-core = "0.62"
+
+[build-dependencies]
+pkg-config = "0.3"
+# GTCRN noise suppression: vendored C (vendor/gtcrn, build.rs).
+cc = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+# video_e2e mints LiveKit JWTs directly (no Phoenix needed).
+hmac = "0.12"

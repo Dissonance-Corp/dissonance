@@ -1,0 +1,23 @@
+{
+  "id": "amoled",
+  "name": "Midnight (AMOLED)",
+  "base": "dark",
+  "extends": "dark",
+  "colors": {
+    "bg-rail": "#000000",
+    "bg-column": "#0A0A0C",
+    "bg-field": "#0A0A0C",
+    "line": "#16171A",
+    "bg-primary": "#000000",
+    "bg-sidebar": "#0A0A0C",
+    "bg-secondary": "#0A0A0C",
+    "bg-tertiary": "#000000",
+    "bg-surface": "#16171A",
+    "bg-elevated": "#202127",
+    "bg-hover": "#2B2D33",
+    "bg-active": "#202127",
+    "bg-card": "#0A0A0C",
+    "border": "#2B2D33",
+    "border-subtle": "#16171A"
+  }
+}

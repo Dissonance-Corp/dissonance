@@ -1,0 +1,26 @@
+{
+  "id": "high-contrast",
+  "name": "High contrast",
+  "base": "dark",
+  "extends": "amoled",
+  "colors": {
+    "text-primary": "#FFFFFF",
+    "text-normal": "#FFFFFF",
+    "text-secondary": "#E6E6E6",
+    "text-muted": "#C2C2C2",
+    "text-link": "#5CC8FF",
+    "text-brand": "#B3AAFF",
+    "text-danger": "#FF6B6B",
+    "text-success": "#4BE3A4",
+    "text-warning": "#FFD166",
+    "accent": "#9D92FF",
+    "accent-hover": "#B3AAFF",
+    "brand": "#9D92FF",
+    "border": "#FFFFFF",
+    "border-subtle": "#8A8A8A",
+    "danger": "#FF6B6B",
+    "warning": "#FFD166",
+    "success": "#4BE3A4",
+    "accent-text": "#000000"
+  }
+}

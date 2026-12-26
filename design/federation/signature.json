@@ -1,0 +1,172 @@
+{
+  "keys": [
+    {
+      "name": "a",
+      "domain": "a.example",
+      "seed": "c86b66f0ba2177983db3fdf48468bae2ebec199ebbc49fd6d7cc8a086c9ac364",
+      "publicKey": "HSzjsxbDn0EXa5hsqhpvOSpeKDdbfXp5dLe1Vvde87E",
+      "keyId": "AioocwqaLYeo"
+    },
+    {
+      "name": "a2",
+      "domain": "a.example",
+      "seed": "53b0a91a0c569ba42d4c8b3aff57038e11c7aede681a721083881d6def03e7d5",
+      "publicKey": "WUwzhYYz6LeLxpTbi15-_ri3tkRsdSDQgjAUSBZA1SU",
+      "keyId": "glYebpTxrxhC"
+    },
+    {
+      "name": "b",
+      "domain": "b.example",
+      "seed": "37b8c1d6513018305e93d84c95da47882c63ab2d2b85c2ae464090052615ec8d",
+      "publicKey": "l1vBSWcokGVIUB2hD9n5gfbl9LEXmmuzB9aq-hE_i6A",
+      "keyId": "XsDR0zy6F6PW"
+    }
+  ],
+  "description": "Signed requests between instances (docs/federation-protocol.md section 4): RFC 9421 with Ed25519 over @method, @target-uri and content-digest (RFC 9530, SHA-256). Keys come from their 32-byte seed. A request must give exactly these headers; each refused one must be refused with that reason (checked at `now`).",
+  "requests": [
+    {
+      "name": "POST with a JSON body",
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "key": "a",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "method": "POST",
+      "nonce": "Kq3vN8sWx2LmPz7RtYb4Hc",
+      "created": 1795000000,
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\"",
+      "signatureBase": "\"@method\": POST\n\"@target-uri\": https://b.example/api/federation/v1/inbox\n\"content-digest\": sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "GET without a body (the digest of an empty body)",
+      "signature": "sig1=:au/2CYTJCVEK4BYciMWrzWVvbMdHC3OvwV47KVTlchsZG8GcP4LP3V1RUIFaQiWUPotMBHs7Zoj697yTZCDjDw==:",
+      "key": "a",
+      "body": null,
+      "url": "https://b.example/api/federation/v1/dm/0e1f2a3b-4c5d-4e6f-8a9b-c0d1e2f3a4b5/events?after=12",
+      "method": "GET",
+      "nonce": "Qw9eRt5yUi3oPa1sDf7gHj",
+      "created": 1795000000,
+      "contentDigest": "sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Qw9eRt5yUi3oPa1sDf7gHj\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\"",
+      "signatureBase": "\"@method\": GET\n\"@target-uri\": https://b.example/api/federation/v1/dm/0e1f2a3b-4c5d-4e6f-8a9b-c0d1e2f3a4b5/events?after=12\n\"content-digest\": sha-256=:47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Qw9eRt5yUi3oPa1sDf7gHj\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    }
+  ],
+  "rotation": {
+    "message": "646973736f6e616e63652d66656465726174696f6e206b6579207631000009612e6578616d706c65594c33858633e8b78bc694db8b5e7efeb8b7b6446c7520d0823014481640d525",
+    "domain": "a.example",
+    "description": "A new key (a2) signed by the one it replaces (a): the card lists it with signedBy {key: <old key id>, signature}.",
+    "signature": "LIyPeiHGwfBFu0MyiLOJOMQ0zGgmBAS9RIUvv2nkw45ExtshblIBIbOlic6uoLkqHU_VpyJVTJOWfe7Cty-qAg",
+    "oldKey": "a",
+    "newKey": "a2"
+  },
+  "refused": [
+    {
+      "name": "the body changed",
+      "reason": "digest_mismatch",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"pong\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "another address",
+      "reason": "bad_signature",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://c.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "another method",
+      "reason": "bad_signature",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "PUT",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "older than five minutes",
+      "reason": "expired",
+      "now": 1795000301,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "more than a minute ahead",
+      "reason": "from_the_future",
+      "now": 1794999939,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "another label",
+      "reason": "bad_signature_input",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig2=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "other covered components",
+      "reason": "bad_signature_input",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\" \"@authority\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    },
+    {
+      "name": "another algorithm",
+      "reason": "bad_signature_input",
+      "now": 1795000000,
+      "signature": "sig1=:TD0GeGH0veGMHdINyqHJ6z1Fkvjc0yUmywCAgcXfBg+eTSIubKKTa6TQmvjyM5sFXUHndM73qYd4wwG6bd4oCg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"rsa-pss-sha512\""
+    },
+    {
+      "name": "signed by another key than its keyid",
+      "reason": "bad_signature",
+      "now": 1795000000,
+      "signature": "sig1=:pblm+e4QHkfNTC3YkDl+TeFPmFORgIvyA09VgyFBhdAAAY5ogrSdqD0yFfKmsVgh/AnvvrDeLsl7ky4HLBb5Bg==:",
+      "body": "{\"id\":\"7d3c1a5e-2f4b-4c6d-8e9f-0a1b2c3d4e5f\",\"kind\":\"ping\",\"body\":{},\"at\":\"2026-11-18T12:00:00Z\"}",
+      "url": "https://b.example/api/federation/v1/inbox",
+      "from": "POST with a JSON body",
+      "method": "POST",
+      "contentDigest": "sha-256=:F7mt0m/f1r0dAqY5GgOSSdqKG7f6mZi7o5M9w36VvWk=:",
+      "signatureInput": "sig1=(\"@method\" \"@target-uri\" \"content-digest\");created=1795000000;nonce=\"Kq3vN8sWx2LmPz7RtYb4Hc\";keyid=\"a.example#AioocwqaLYeo\";alg=\"ed25519\""
+    }
+  ]
+}

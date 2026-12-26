@@ -1,0 +1,399 @@
+{
+  "data": {
+    "averageItemLevel": 3,
+    "class": "Druidesa",
+    "classEnum": "DRUID",
+    "faction": "HORDE",
+    "factionName": "Horda",
+    "guild": null,
+    "items": [
+      {
+        "armor": 8,
+        "binding": null,
+        "durability": null,
+        "enchantments": [],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133150.jpg",
+        "id": 7276,
+        "itemLevel": 9,
+        "itemLevelText": "Nível do Item: 9",
+        "key": "back",
+        "name": "Manto de Couro Feito à Mão",
+        "quality": "COMMON",
+        "requirement": "Requer o Nível 4",
+        "sellPrice": {
+          "copper": "34",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "0"
+        },
+        "slot": "BACK",
+        "slotName": "Costas",
+        "spells": [],
+        "stats": [],
+        "subclass": null,
+        "type": "Costas",
+        "weapon": null
+      },
+      {
+        "armor": 62,
+        "binding": "Vincula-se quando equipado",
+        "durability": "Durabilidade 55 / 60",
+        "enchantments": [
+          "Encantado: +1 de Vigor e +8 de Armadura"
+        ],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132724.jpg",
+        "id": 2300,
+        "itemLevel": 12,
+        "itemLevelText": "Nível do Item: 12",
+        "key": "chest",
+        "name": "Colete de Couro com Relevo",
+        "quality": "UNCOMMON",
+        "requirement": "Requer o Nível 7",
+        "sellPrice": {
+          "copper": "92",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "1"
+        },
+        "slot": "CHEST",
+        "slotName": "Torso",
+        "spells": [],
+        "stats": [
+          {
+            "color": [
+              255,
+              255,
+              255
+            ],
+            "equip": false,
+            "text": "+2 Vigor"
+          }
+        ],
+        "subclass": "Couro",
+        "type": "Torso",
+        "weapon": null
+      },
+      {
+        "armor": 31,
+        "binding": null,
+        "durability": "Durabilidade 24 / 25",
+        "enchantments": [
+          "Encantado: +1 de Vigor e +8 de Armadura"
+        ],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132538.jpg",
+        "id": 2302,
+        "itemLevel": 8,
+        "itemLevelText": "Nível do Item: 8",
+        "key": "foot",
+        "name": "Botas de Couro Feitas à Mão",
+        "quality": "COMMON",
+        "requirement": "Requer o Nível 3",
+        "sellPrice": {
+          "copper": "29",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "0"
+        },
+        "slot": "FEET",
+        "slotName": "Pés",
+        "spells": [],
+        "stats": [],
+        "subclass": "Couro",
+        "type": "Pés",
+        "weapon": null
+      },
+      {
+        "armor": 41,
+        "binding": null,
+        "durability": "Durabilidade 18 / 20",
+        "enchantments": [
+          "Encantado: +1 de Vigor e +8 de Armadura"
+        ],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132939.jpg",
+        "id": 15300,
+        "itemLevel": 14,
+        "itemLevelText": "Nível do Item: 14",
+        "key": "hand",
+        "name": "Luvas Pardas",
+        "quality": "COMMON",
+        "requirement": "Requer o Nível 9",
+        "sellPrice": {
+          "copper": "86",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "0"
+        },
+        "slot": "HANDS",
+        "slotName": "Mãos",
+        "spells": [],
+        "stats": [],
+        "subclass": "Couro",
+        "type": "Mãos",
+        "weapon": null
+      },
+      {
+        "armor": 61,
+        "binding": "Vincula-se ao ser recolhido",
+        "durability": "Durabilidade 43 / 45",
+        "enchantments": [
+          "Encantado: +1 de Vigor e +8 de Armadura"
+        ],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134582.jpg",
+        "id": 4909,
+        "itemLevel": 15,
+        "itemLevelText": "Nível do Item: 15",
+        "key": "leg",
+        "name": "Perneiras do Caçador de Kodos",
+        "quality": "UNCOMMON",
+        "requirement": null,
+        "sellPrice": {
+          "copper": "68",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "3"
+        },
+        "slot": "LEGS",
+        "slotName": "Pernas",
+        "spells": [],
+        "stats": [
+          {
+            "color": [
+              255,
+              255,
+              255
+            ],
+            "equip": false,
+            "text": "+4 Agilidade"
+          }
+        ],
+        "subclass": "Couro",
+        "type": "Pernas",
+        "weapon": null
+      },
+      {
+        "armor": 29,
+        "binding": null,
+        "durability": "Durabilidade 19 / 20",
+        "enchantments": [],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132493.jpg",
+        "id": 4675,
+        "itemLevel": 10,
+        "itemLevelText": "Nível do Item: 10",
+        "key": "waist",
+        "name": "Cinto Tribal",
+        "quality": "COMMON",
+        "requirement": "Requer o Nível 5",
+        "sellPrice": {
+          "copper": "35",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "0"
+        },
+        "slot": "WAIST",
+        "slotName": "Cintura",
+        "spells": [],
+        "stats": [],
+        "subclass": "Couro",
+        "type": "Cintura",
+        "weapon": null
+      },
+      {
+        "armor": null,
+        "binding": "Vincula-se quando equipado",
+        "durability": "Durabilidade 50 / 50",
+        "enchantments": [],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133489.jpg",
+        "id": 4564,
+        "itemLevel": 13,
+        "itemLevelText": "Nível do Item: 13",
+        "key": "weapon",
+        "name": "Clava com Pontas da Coruja",
+        "quality": "UNCOMMON",
+        "requirement": "Requer o Nível 8",
+        "sellPrice": {
+          "copper": "10",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "6"
+        },
+        "slot": "MAIN_HAND",
+        "slotName": "Mão principal",
+        "spells": [],
+        "stats": [
+          {
+            "color": [
+              255,
+              255,
+              255
+            ],
+            "equip": false,
+            "text": "+2 Intelecto"
+          },
+          {
+            "color": [
+              0,
+              255,
+              0
+            ],
+            "equip": true,
+            "text": "+2 Espírito"
+          }
+        ],
+        "subclass": "Maça",
+        "type": "Duas mãos",
+        "weapon": {
+          "damage": "22 - 34 de dano",
+          "dps": "(9,0 de dano por segundo)",
+          "speed": "Velocidade 3,10"
+        }
+      },
+      {
+        "armor": 23,
+        "binding": "Vincula-se ao ser recolhido",
+        "durability": "Durabilidade 19 / 20",
+        "enchantments": [],
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/132606.jpg",
+        "id": 4973,
+        "itemLevel": 10,
+        "itemLevelText": "Nível do Item: 10",
+        "key": "wrist",
+        "name": "Munhequeiras do Caçador das Planícies",
+        "quality": "COMMON",
+        "requirement": null,
+        "sellPrice": {
+          "copper": "35",
+          "gold": "0",
+          "header": "Preço de Venda:",
+          "silver": "0"
+        },
+        "slot": "WRIST",
+        "slotName": "Pulsos",
+        "spells": [],
+        "stats": [],
+        "subclass": "Couro",
+        "type": "Pulsos",
+        "weapon": null
+      }
+    ],
+    "level": 13,
+    "name": "Vixi",
+    "professions": {
+      "primaries": [
+        {
+          "description": "Um alto nível na perícia couraria permite aprender moldes de nível mais alto. Os moldes podem ser aprendidos ou comprados dos instrutores de couraria espalhados pelo mundo, bem como saqueados de monstros e obtidos como recompensa de missões.",
+          "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/136247.jpg",
+          "id": 165,
+          "max": 75,
+          "name": "Leatherworking",
+          "skill": 40
+        },
+        {
+          "description": "Um alto nível na perícia esfolamento permite esfolar e retirar o couro de monstros de níveis mais altos pelo mundo. A partir do nível de perícia 100, divida o nível por 5 para determinar o nível mais alto dos monstros que poderá esfolar.",
+          "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/134366.jpg",
+          "id": 393,
+          "max": 150,
+          "name": "Skinning",
+          "skill": 103
+        }
+      ],
+      "secondaries": [
+        {
+          "description": "Um alto nível na perícia culinária permite aprender receitas de nível mais alto. As receitas podem ser aprendidas ou compradas dos instrutores de culinária espalhados pelo mundo, bem como saqueadas de monstros e obtidas como recompensa de missões.",
+          "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/133971.jpg",
+          "id": 185,
+          "max": 75,
+          "name": "Cooking",
+          "skill": 32
+        },
+        {
+          "description": "Um alto nível na perícia pesca aumenta a chance de pegar peixes pelo mundo. Se você tiver problemas para pescar em determinada área, vá para uma área de nível mais baixo ou use uma isca de pesca e tente novamente.",
+          "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/136245.jpg",
+          "id": 356,
+          "max": 75,
+          "name": "Fishing",
+          "skill": 8
+        },
+        {
+          "description": "Um alto nível na perícia Primeiros Socorros permite aprender habilidades de nível mais alto. As habilidades podem ser ensinadas por instrutores espalhados pelo mundo, bem como saqueadas de monstros e obtidas como recompensa de missões.",
+          "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135966.jpg",
+          "id": 129,
+          "max": 75,
+          "name": "First Aid",
+          "skill": 49
+        }
+      ]
+    },
+    "pvp": {
+      "honorableKills": 0,
+      "rank": 0,
+      "ratings": [
+        {
+          "bracket": "2v2",
+          "losses": 0,
+          "rating": 0,
+          "wins": 0
+        },
+        {
+          "bracket": "3v3",
+          "losses": 0,
+          "rating": 0,
+          "wins": 0
+        },
+        {
+          "bracket": "battlegrounds",
+          "losses": 0,
+          "rating": 0,
+          "wins": 0
+        },
+        {
+          "bracket": "shuffle",
+          "losses": 0,
+          "rating": 0,
+          "wins": 0
+        },
+        {
+          "bracket": "blitz",
+          "losses": 0,
+          "rating": 0,
+          "wins": 0
+        }
+      ]
+    },
+    "race": "Taurena",
+    "raceEnum": "TAUREN",
+    "render": {
+      "background": "https://render.worldofwarcraft.com/profile-backgrounds/v2/armory_bg_race_tauren.jpg",
+      "foreground": "https://render.worldofwarcraft.com/forever-us/character/9/5580041-main-raw.png",
+      "shadow": "https://render.worldofwarcraft.com/profile-foreground/foreground-shadow.png"
+    },
+    "ruleset": "JxJ",
+    "specs": [
+      {
+        "active": true,
+        "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/136096.jpg",
+        "id": "balance",
+        "name": "Equilíbrio",
+        "spentPoints": 4,
+        "talents": [
+          {
+            "description": "Reduz em 0,2 s o tempo de lançamento do seu feitiço Ira e em 20% o custo de mana dele.",
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/136006.jpg",
+            "id": 134384,
+            "name": "Ira Aprimorada",
+            "rank": 2
+          },
+          {
+            "description": "Aumenta em 4% o dano periódico e a cura periódica realizados pelos seus feitiços e habilidades.",
+            "icon": "https://render.worldofwarcraft.com/forever-us/icons/56/135730.jpg",
+            "id": 134385,
+            "name": "Gênese",
+            "rank": 2
+          }
+        ]
+      }
+    ],
+    "surname": "Maria",
+    "updatedAt": "2026-11-08T20:16:39Z",
+    "url": "https://worldofwarcraft.blizzard.com/pt-br/forever/us/armory/character/vixi-maria"
+  }
+}

@@ -1,0 +1,60 @@
+# =============================================================================
+# A self-hosted instance (docs/setup-wizard.md), on top of the production files:
+#
+#   docker compose -f compose.yaml -f compose.prod.yaml -f compose.selfhost.yaml up -d --build
+#
+# `./dissonance setup` writes the .env this reads and runs that command. What it
+# adds to production:
+#   - `edge`: Caddy on ports 80 and 443, which gets and renews the certificate for
+#     DOMAIN by itself (Let's Encrypt) and passes everything to the frontend's Caddy.
+#     The production server runs that Caddy outside the stack instead.
+#   - no LocalStack: uploads live on disk, and S3 is only an optional copy
+#     (S3_ACCESS_KEY and S3_SECRET_KEY in the .env turn it on).
+# The backend and the frontend bind to PUBLISH_IP (127.0.0.1 in the .env): Docker's
+# published ports skip the host's firewall, so only `edge` and LiveKit face the internet.
+# =============================================================================
+services:
+  edge:
+    container_name: dissonance-edge
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN is not set in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL is not set in .env}
+      # Another ACME server instead of Let's Encrypt (the wizard's end-to-end test).
+      ACME_CA: ${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./infra/caddy/Caddyfile.selfhost:/etc/caddy/Caddyfile:ro
+      # The certificates and the ACME account: kept across restarts, or Let's
+      # Encrypt's limits would be hit by a few restarts in a row.
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+
+  # Started only with `--profile s3-dev`: nothing in a self-hosted stack needs it.
+  localstack:
+    profiles: ["s3-dev"]
+
+  backend:
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      # No S3 copy unless the .env sets these (compose.yaml defaults them to LocalStack).
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+      # The database's password comes from the .env (compose.yaml's default is fixed).
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is not set in .env}
+
+volumes:
+  caddy_data:
+  caddy_config:

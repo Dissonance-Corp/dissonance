@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Dissonance
+## Notes: Lets the Dissonance app show your character (name, race, class, level and zone) on your profile.
+## Author: Dissonance
+## Version: 0.2.0
+## SavedVariables: DissonanceDB
+
+Dissonance.lua

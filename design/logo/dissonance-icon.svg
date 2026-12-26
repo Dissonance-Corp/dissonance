@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9184FF"/><stop offset="1" stop-color="#5B4BE3"/></linearGradient><clipPath id="top"><rect width="100" height="43"/></clipPath><clipPath id="mid"><rect y="43" width="100" height="14"/></clipPath><clipPath id="bot"><rect y="57" width="100" height="43"/></clipPath></defs>
+  <rect width="100" height="100" rx="22" fill="url(#brand)"/>
+  <g transform="translate(-8.860 -4.000) scale(1.08)">
+    <g clip-path="url(#top)"><path fill="#FFFFFF" fill-rule="evenodd" d="M27 24 H49 A26 26 0 0 1 49 76 H27 Z M38 35 H49 A15 15 0 0 1 49 65 H38 Z"/></g>
+    <g clip-path="url(#mid)" transform="translate(7 0)"><path fill="#C9C1FF" fill-rule="evenodd" d="M27 24 H49 A26 26 0 0 1 49 76 H27 Z M38 35 H49 A15 15 0 0 1 49 65 H38 Z"/></g>
+    <g clip-path="url(#bot)"><path fill="#FFFFFF" fill-rule="evenodd" d="M27 24 H49 A26 26 0 0 1 49 76 H27 Z M38 35 H49 A15 15 0 0 1 49 65 H38 Z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+# The video helper of the native desktop app (dissonance-ffmpeg): a small
+# ffmpeg that plays video attachments inside the app. See
+# desktop-native/packaging/ffmpeg/build.sh for what is in it.
+#
+# Started by hand only, when desktop-native/packaging/ffmpeg/versions.env
+# changes (a new ffmpeg version or new build options). It builds the Linux
+# and the Windows helper and publishes them as the GitHub release
+# `ffmpeg-helper-<ffmpeg version>-<build>`, then builds the two macOS helpers
+# and adds them to it. Desktop releases download the helper from there instead
+# of building it again.
+#
+# Linux and Windows build in the same Ubuntu 22.04 container as the Linux desktop
+# build, on GitHub's machines in a public repository and on the self-hosted Linux
+# runner in a private one (docs/self-hosted-runner.md). macOS always runs on one of
+# GitHub's Macs, which builds the helper of both chips.
+name: ffmpeg helper
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "all: every system, as a new release. macos: only the macOS helpers, added to the release versions.env names"
+        type: choice
+        options: [all, macos]
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ffmpeg-helper
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and publish
+    if: inputs.what != 'macos'
+    runs-on: ${{ (vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    container: ubuntu:22.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Container base
+        run: |
+          # Brazilian mirror: archive.ubuntu.com is often unreachable over IPv4
+          # from the self-hosted runner (and the container has no IPv6).
+          sed -i 's|http://archive.ubuntu.com|http://br.archive.ubuntu.com|g' /etc/apt/sources.list
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git curl ca-certificates xz-utils build-essential nasm pkg-config \
+            meson ninja-build mingw-w64
+
+      - uses: actions/checkout@v7
+
+      - name: Build the helpers
+        run: |
+          . desktop-native/packaging/ffmpeg/versions.env
+          echo "HELPER_TAG=ffmpeg-helper-$FFMPEG_VERSION-$HELPER_BUILD" >> "$GITHUB_ENV"
+          # Outside the checkout: nothing of the build stays in the repository folder.
+          FFMPEG_WORK="$RUNNER_TEMP/ffmpeg-helper" FFMPEG_OUT="$PWD/helper-out" \
+            desktop-native/packaging/ffmpeg/build.sh all
+
+      # Flagged pre-release like the native releases: the Electron app's
+      # updater follows GitHub's "latest" release.
+      - name: Publish as a GitHub release
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          tag_name: ${{ env.HELPER_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.HELPER_TAG }}
+          prerelease: true
+          fail_on_unmatched_files: true
+          body: |
+            The video helper bundled with the native desktop app. Not something to install by hand.
+            `BUILD-INFO.txt` lists the versions, the sources and the build options; `SHA256SUMS` the checksums.
+          files: helper-out/*
+
+      # The container runs as root: hand the folders back to the runner's
+      # user, as the desktop release does.
+      - name: Give the runner folder back to its user
+        if: always() && runner.environment == 'self-hosted'
+        run: |
+          rm -rf "$RUNNER_TEMP/ffmpeg-helper" helper-out
+          chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"
+
+  macos:
+    name: macOS (both chips)
+    needs: build
+    # Also when `build` was left out (what: macos): the release is already there.
+    if: ${{ !cancelled() && needs.build.result != 'failure' }}
+    # Apple Silicon: Homebrew has no packages for Intel Macs any more.
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build tools
+        # bash: build.sh needs a newer one than the 3.2 of macOS. Rosetta runs the Intel helper for its check.
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install bash meson ninja nasm pkgconf
+          softwareupdate --install-rosetta --agree-to-license
+
+      - name: Build the helpers
+        run: |
+          . desktop-native/packaging/ffmpeg/versions.env
+          echo "HELPER_TAG=ffmpeg-helper-$FFMPEG_VERSION-$HELPER_BUILD" >> "$GITHUB_ENV"
+          FFMPEG_WORK="$RUNNER_TEMP/ffmpeg-helper" FFMPEG_OUT="$PWD/helper-out" \
+            desktop-native/packaging/ffmpeg/build.sh macos
+
+      - name: Add to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$HELPER_TAG" helper-out/* --clobber

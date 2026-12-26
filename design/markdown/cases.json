@@ -1,0 +1,33 @@
+{
+  "about": "Message formatting both clients must agree on. Web: frontend/src/lib/markdown.ts (test markdown.test.ts). Native: desktop-native/crates/dissonance/src/views/markdown.rs (test shared_cases). Blocks: {text} plain lines (bold, links, mentions… are handled inline and not listed here), {heading: 1-3, text}, {quote: text}, {list: 'bullet'|'ordered', start?, items}, {code: language, text}. Spoilers: the parts of one line, strings and {spoiler: text}. Previews: a message's text in a list (the DM list), each spoiler as one bullet per character.",
+  "blocks": [
+    { "name": "plain text keeps its lines", "input": "oi\ntudo bem?", "blocks": [{ "text": "oi\ntudo bem?" }] },
+    { "name": "headings need a space", "input": "# Grande\n## Médio\n### Pequeno\n#canal não é título", "blocks": [{ "heading": 1, "text": "Grande" }, { "heading": 2, "text": "Médio" }, { "heading": 3, "text": "Pequeno" }, { "text": "#canal não é título" }] },
+    { "name": "four hashes is text", "input": "#### nada", "blocks": [{ "text": "#### nada" }] },
+    { "name": "a quote groups its lines", "input": "> primeira\n> segunda\nfora", "blocks": [{ "quote": "primeira\nsegunda" }, { "text": "fora" }] },
+    { "name": "an empty quote line stays", "input": "> a\n>\n> b", "blocks": [{ "quote": "a\n\nb" }] },
+    { "name": "a greater-than without space is text", "input": ">nada\n3 > 2", "blocks": [{ "text": ">nada\n3 > 2" }] },
+    { "name": "bullet list with - or *", "input": "compras:\n- pão\n* leite", "blocks": [{ "text": "compras:" }, { "list": "bullet", "items": ["pão", "leite"] }] },
+    { "name": "ordered list keeps its first number", "input": "3. três\n4. quatro", "blocks": [{ "list": "ordered", "start": 3, "items": ["três", "quatro"] }] },
+    { "name": "a list kind change starts a new list", "input": "- a\n1. b", "blocks": [{ "list": "bullet", "items": ["a"] }, { "list": "ordered", "start": 1, "items": ["b"] }] },
+    { "name": "a dash without space is text", "input": "-nada\n1.nada", "blocks": [{ "text": "-nada\n1.nada" }] },
+    { "name": "blank lines around blocks go away", "input": "texto\n\n- item\n\nfim", "blocks": [{ "text": "texto" }, { "list": "bullet", "items": ["item"] }, { "text": "fim" }] },
+    { "name": "blank lines inside text stay", "input": "a\n\nb", "blocks": [{ "text": "a\n\nb" }] },
+    { "name": "code fence with a language", "input": "veja:\n```rust\nfn main() {}\n```\ndepois", "blocks": [{ "text": "veja:" }, { "code": "rust", "text": "fn main() {}\n" }, { "text": "depois" }] },
+    { "name": "markers inside code are kept", "input": "```\n# não é título\n> nem citação\n```", "blocks": [{ "code": "", "text": "# não é título\n> nem citação\n" }] },
+    { "name": "heading inside a quote is quote text", "input": "> # oi", "blocks": [{ "quote": "# oi" }] }
+  ],
+  "spoilers": [
+    { "name": "one spoiler", "input": "o fim é ||ele morre|| viu", "parts": ["o fim é ", { "spoiler": "ele morre" }, " viu"] },
+    { "name": "two spoilers", "input": "||a|| e ||b||", "parts": [{ "spoiler": "a" }, " e ", { "spoiler": "b" }] },
+    { "name": "unclosed bars are text", "input": "a || b", "parts": ["a || b"] },
+    { "name": "empty bars are text", "input": "a |||| b", "parts": ["a |||| b"] },
+    { "name": "bars inside code are not a spoiler", "input": "`a ||b|| c`", "parts": ["`a ||b|| c`"] }
+  ],
+  "previews": [
+    { "name": "a whole spoiler", "input": "||lulandroidcachaça||", "preview": "•••••••••••••••••" },
+    { "name": "a spoiler in a sentence", "input": "o fim é ||ele morre|| viu", "preview": "o fim é ••••••••• viu" },
+    { "name": "no spoiler", "input": "a || b", "preview": "a || b" },
+    { "name": "bars inside code stay", "input": "`a ||b|| c`", "preview": "`a ||b|| c`" }
+  ]
+}

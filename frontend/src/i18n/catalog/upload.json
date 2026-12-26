@@ -1,0 +1,46 @@
+{
+  "upload.failedTitle": {
+    "pt-BR": "Não foi possível enviar o arquivo",
+    "en": "Could not send the file",
+    "es": "No se pudo enviar el archivo",
+    "de": "Die Datei konnte nicht gesendet werden",
+    "zh-CN": "无法发送文件",
+    "ru": "Не удалось отправить файл",
+    "ja": "ファイルを送信できませんでした",
+    "ko": "파일을 보내지 못했어요",
+    "hi": "फ़ाइल भेजी नहीं जा सकी"
+  },
+  "upload.tooBigTitle": {
+    "pt-BR": "Arquivo grande demais",
+    "en": "File too large",
+    "es": "Archivo demasiado grande",
+    "de": "Datei zu groß",
+    "zh-CN": "文件过大",
+    "ru": "Файл слишком большой",
+    "ja": "ファイルが大きすぎます",
+    "ko": "파일이 너무 커요",
+    "hi": "फ़ाइल बहुत बड़ी है"
+  },
+  "upload.imageTooBig": {
+    "pt-BR": "\"{name}\" passa do limite de {max} para imagens.",
+    "en": "\"{name}\" is over the {max} limit for images.",
+    "es": "\"{name}\" supera el límite de {max} para imágenes.",
+    "de": "„{name}“ überschreitet das Limit von {max} für Bilder.",
+    "zh-CN": "“{name}”超过了图片 {max} 的上限。",
+    "ru": "«{name}» больше лимита для изображений — {max}.",
+    "ja": "「{name}」は画像の上限 {max} を超えています。",
+    "ko": "\"{name}\"은(는) 이미지 제한 {max}을(를) 넘어요.",
+    "hi": "\"{name}\" छवियों की {max} की सीमा से बड़ी है।"
+  },
+  "upload.fileTooBig": {
+    "pt-BR": "\"{name}\" passa do limite de {max} para arquivos.",
+    "en": "\"{name}\" is over the {max} limit for files.",
+    "es": "\"{name}\" supera el límite de {max} para archivos.",
+    "de": "„{name}“ überschreitet das Limit von {max} für Dateien.",
+    "zh-CN": "“{name}”超过了文件 {max} 的上限。",
+    "ru": "«{name}» больше лимита для файлов — {max}.",
+    "ja": "「{name}」はファイルの上限 {max} を超えています。",
+    "ko": "\"{name}\"은(는) 파일 제한 {max}을(를) 넘어요.",
+    "hi": "\"{name}\" फ़ाइलों की {max} की सीमा से बड़ी है।"
+  }
+}

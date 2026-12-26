@@ -1,0 +1,718 @@
+{
+  "common.addFailed": {
+    "pt-BR": "Não foi possível adicionar {file}",
+    "en": "Couldn't add {file}",
+    "es": "No se pudo añadir {file}",
+    "de": "{file} konnte nicht hinzugefügt werden",
+    "zh-CN": "无法添加 {file}",
+    "ru": "Не удалось добавить {file}",
+    "ja": "{file} を追加できませんでした",
+    "ko": "{file}을(를) 추가하지 못했어요",
+    "hi": "{file} जोड़ा नहीं जा सका"
+  },
+  "common.back": {
+    "pt-BR": "Voltar",
+    "en": "Back",
+    "es": "Volver",
+    "de": "Zurück",
+    "zh-CN": "返回",
+    "ru": "Назад",
+    "ja": "戻る",
+    "ko": "뒤로",
+    "hi": "वापस"
+  },
+  "common.cancel": {
+    "pt-BR": "Cancelar",
+    "en": "Cancel",
+    "es": "Cancelar",
+    "de": "Abbrechen",
+    "zh-CN": "取消",
+    "ru": "Отмена",
+    "ja": "キャンセル",
+    "ko": "취소",
+    "hi": "रद्द करें"
+  },
+  "common.clearSearch": {
+    "pt-BR": "Limpar busca",
+    "en": "Clear search",
+    "es": "Borrar búsqueda",
+    "de": "Suche löschen",
+    "zh-CN": "清除搜索",
+    "ru": "Очистить поиск",
+    "ja": "検索をクリア",
+    "ko": "검색 지우기",
+    "hi": "खोज साफ़ करें"
+  },
+  "common.close": {
+    "pt-BR": "Fechar",
+    "en": "Close",
+    "es": "Cerrar",
+    "de": "Schließen",
+    "zh-CN": "关闭",
+    "ru": "Закрыть",
+    "ja": "閉じる",
+    "ko": "닫기",
+    "hi": "बंद करें"
+  },
+  "common.closeEsc": {
+    "pt-BR": "Fechar (Esc)",
+    "en": "Close (Esc)",
+    "es": "Cerrar (Esc)",
+    "de": "Schließen (Esc)",
+    "zh-CN": "关闭 (Esc)",
+    "ru": "Закрыть (Esc)",
+    "ja": "閉じる (Esc)",
+    "ko": "닫기 (Esc)",
+    "hi": "बंद करें (Esc)"
+  },
+  "common.copy": {
+    "pt-BR": "Copiar",
+    "en": "Copy",
+    "es": "Copiar",
+    "de": "Kopieren",
+    "zh-CN": "复制",
+    "ru": "Копировать",
+    "ja": "コピー",
+    "ko": "복사",
+    "hi": "कॉपी करें"
+  },
+  "common.create": {
+    "pt-BR": "Criar",
+    "en": "Create",
+    "es": "Crear",
+    "de": "Erstellen",
+    "zh-CN": "创建",
+    "ru": "Создать",
+    "ja": "作成",
+    "ko": "만들기",
+    "hi": "बनाएँ"
+  },
+  "common.creating": {
+    "pt-BR": "Criando…",
+    "en": "Creating…",
+    "es": "Creando…",
+    "de": "Wird erstellt…",
+    "zh-CN": "正在创建…",
+    "ru": "Создание…",
+    "ja": "作成中…",
+    "ko": "만드는 중…",
+    "hi": "बन रहा है…"
+  },
+  "common.dateShort": {
+    "pt-BR": "%d/%m",
+    "en": "%b %-d",
+    "es": "%d/%m",
+    "de": "%d.%m.",
+    "zh-CN": "%-m月%-d日",
+    "ru": "%d.%m",
+    "ja": "%-m月%-d日",
+    "ko": "%-m월 %-d일",
+    "hi": "%d/%m"
+  },
+  "common.default": {
+    "pt-BR": "Padrão",
+    "en": "Default",
+    "es": "Predeterminado",
+    "de": "Standard",
+    "zh-CN": "默认",
+    "ru": "По умолчанию",
+    "ja": "デフォルト",
+    "ko": "기본값",
+    "hi": "डिफ़ॉल्ट"
+  },
+  "common.dismiss": {
+    "pt-BR": "Dispensar",
+    "en": "Dismiss",
+    "es": "Descartar",
+    "de": "Schließen",
+    "zh-CN": "关闭",
+    "ru": "Закрыть",
+    "ja": "閉じる",
+    "ko": "닫기",
+    "hi": "हटाएँ"
+  },
+  "common.done": {
+    "pt-BR": "Concluído",
+    "en": "Done",
+    "es": "Listo",
+    "de": "Fertig",
+    "zh-CN": "完成",
+    "ru": "Готово",
+    "ja": "完了",
+    "ko": "완료",
+    "hi": "हो गया"
+  },
+  "common.edit": {
+    "pt-BR": "Editar",
+    "en": "Edit",
+    "es": "Editar",
+    "de": "Bearbeiten",
+    "zh-CN": "编辑",
+    "ru": "Изменить",
+    "ja": "編集",
+    "ko": "편집",
+    "hi": "संपादित करें"
+  },
+  "common.edited": {
+    "pt-BR": "(editado)",
+    "en": "(edited)",
+    "es": "(editado)",
+    "de": "(bearbeitet)",
+    "zh-CN": "（已编辑）",
+    "ru": "(изменено)",
+    "ja": "（編集済み）",
+    "ko": "(수정됨)",
+    "hi": "(संपादित)"
+  },
+  "common.loadMore": {
+    "pt-BR": "Carregar mais",
+    "en": "Load more",
+    "es": "Cargar más",
+    "de": "Mehr laden",
+    "zh-CN": "加载更多",
+    "ru": "Загрузить ещё",
+    "ja": "さらに読み込む",
+    "ko": "더 불러오기",
+    "hi": "और लोड करें"
+  },
+  "common.loading": {
+    "pt-BR": "Carregando…",
+    "en": "Loading…",
+    "es": "Cargando…",
+    "de": "Wird geladen…",
+    "zh-CN": "加载中…",
+    "ru": "Загрузка…",
+    "ja": "読み込み中…",
+    "ko": "불러오는 중…",
+    "hi": "लोड हो रहा है…"
+  },
+  "common.more": {
+    "pt-BR": "Mais",
+    "en": "More",
+    "es": "Más",
+    "de": "Mehr",
+    "zh-CN": "更多",
+    "ru": "Ещё",
+    "ja": "その他",
+    "ko": "더 보기",
+    "hi": "और"
+  },
+  "common.moreOptions": {
+    "pt-BR": "Mais opções",
+    "en": "More options",
+    "es": "Más opciones",
+    "de": "Weitere Optionen",
+    "zh-CN": "更多选项",
+    "ru": "Другие действия",
+    "ja": "その他のオプション",
+    "ko": "옵션 더 보기",
+    "hi": "और विकल्प"
+  },
+  "common.name": {
+    "pt-BR": "Nome",
+    "en": "Name",
+    "es": "Nombre",
+    "de": "Name",
+    "zh-CN": "名称",
+    "ru": "Название",
+    "ja": "名前",
+    "ko": "이름",
+    "hi": "नाम"
+  },
+  "common.next": {
+    "pt-BR": "Próximo",
+    "en": "Next",
+    "es": "Siguiente",
+    "de": "Weiter",
+    "zh-CN": "下一页",
+    "ru": "Далее",
+    "ja": "次へ",
+    "ko": "다음",
+    "hi": "अगला"
+  },
+  "common.owner": {
+    "pt-BR": "Dono",
+    "en": "Owner",
+    "es": "Propietario",
+    "de": "Eigentümer",
+    "zh-CN": "所有者",
+    "ru": "Владелец",
+    "ja": "オーナー",
+    "ko": "소유자",
+    "hi": "मालिक"
+  },
+  "common.pages": {
+    "pt-BR": "Páginas",
+    "en": "Pages",
+    "es": "Páginas",
+    "de": "Seiten",
+    "zh-CN": "页面",
+    "ru": "Страницы",
+    "ja": "ページ",
+    "ko": "페이지",
+    "hi": "पृष्ठ"
+  },
+  "common.previous": {
+    "pt-BR": "Anterior",
+    "en": "Previous",
+    "es": "Anterior",
+    "de": "Zurück",
+    "zh-CN": "上一页",
+    "ru": "Назад",
+    "ja": "前へ",
+    "ko": "이전",
+    "hi": "पिछला"
+  },
+  "common.readFileFailed": {
+    "pt-BR": "Não foi possível ler {file}: {error}",
+    "en": "Couldn't read {file}: {error}",
+    "es": "No se pudo leer {file}: {error}",
+    "de": "{file} konnte nicht gelesen werden: {error}",
+    "zh-CN": "无法读取 {file}：{error}",
+    "ru": "Не удалось прочитать {file}: {error}",
+    "ja": "{file} を読み込めませんでした: {error}",
+    "ko": "{file}을(를) 읽지 못했어요: {error}",
+    "hi": "{file} पढ़ी नहीं जा सकी: {error}"
+  },
+  "common.refresh": {
+    "pt-BR": "Atualizar",
+    "en": "Refresh",
+    "es": "Actualizar",
+    "de": "Aktualisieren",
+    "zh-CN": "刷新",
+    "ru": "Обновить",
+    "ja": "更新",
+    "ko": "새로고침",
+    "hi": "रीफ़्रेश करें"
+  },
+  "common.removeFailed": {
+    "pt-BR": "Não foi possível remover",
+    "en": "Couldn't remove",
+    "es": "No se pudo quitar",
+    "de": "Entfernen fehlgeschlagen",
+    "zh-CN": "无法移除",
+    "ru": "Не удалось удалить",
+    "ja": "削除できませんでした",
+    "ko": "삭제하지 못했어요",
+    "hi": "हटाया नहीं जा सका"
+  },
+  "common.removeNamed": {
+    "pt-BR": "Remover {name}",
+    "en": "Remove {name}",
+    "es": "Quitar {name}",
+    "de": "{name} entfernen",
+    "zh-CN": "移除 {name}",
+    "ru": "Удалить {name}",
+    "ja": "{name} を削除",
+    "ko": "{name} 삭제",
+    "hi": "{name} हटाएँ"
+  },
+  "common.renameFailed": {
+    "pt-BR": "Não foi possível renomear",
+    "en": "Couldn't rename",
+    "es": "No se pudo cambiar el nombre",
+    "de": "Umbenennen fehlgeschlagen",
+    "zh-CN": "无法重命名",
+    "ru": "Не удалось переименовать",
+    "ja": "名前を変更できませんでした",
+    "ko": "이름을 바꾸지 못했어요",
+    "hi": "नाम बदला नहीं जा सका"
+  },
+  "common.reset": {
+    "pt-BR": "Redefinir",
+    "en": "Reset",
+    "es": "Restablecer",
+    "de": "Zurücksetzen",
+    "zh-CN": "重置",
+    "ru": "Сбросить",
+    "ja": "リセット",
+    "ko": "초기화",
+    "hi": "रीसेट करें"
+  },
+  "common.save": {
+    "pt-BR": "Salvar",
+    "en": "Save",
+    "es": "Guardar",
+    "de": "Speichern",
+    "zh-CN": "保存",
+    "ru": "Сохранить",
+    "ja": "保存",
+    "ko": "저장",
+    "hi": "सहेजें"
+  },
+  "common.saveChanges": {
+    "pt-BR": "Salvar alterações",
+    "en": "Save changes",
+    "es": "Guardar cambios",
+    "de": "Änderungen speichern",
+    "zh-CN": "保存更改",
+    "ru": "Сохранить изменения",
+    "ja": "変更を保存",
+    "ko": "변경사항 저장",
+    "hi": "बदलाव सहेजें"
+  },
+  "common.saveFailed": {
+    "pt-BR": "Não foi possível salvar",
+    "en": "Couldn't save",
+    "es": "No se pudo guardar",
+    "de": "Konnte nicht gespeichert werden",
+    "zh-CN": "无法保存",
+    "ru": "Не удалось сохранить",
+    "ja": "保存できませんでした",
+    "ko": "저장하지 못했어요",
+    "hi": "सहेजा नहीं जा सका"
+  },
+  "common.saved": {
+    "pt-BR": "Salvo!",
+    "en": "Saved!",
+    "es": "¡Guardado!",
+    "de": "Gespeichert!",
+    "zh-CN": "已保存！",
+    "ru": "Сохранено!",
+    "ja": "保存しました！",
+    "ko": "저장됨!",
+    "hi": "सहेजा गया!"
+  },
+  "common.saving": {
+    "pt-BR": "Salvando…",
+    "en": "Saving…",
+    "es": "Guardando…",
+    "de": "Wird gespeichert…",
+    "zh-CN": "正在保存…",
+    "ru": "Сохранение…",
+    "ja": "保存中…",
+    "ko": "저장 중…",
+    "hi": "सहेजा जा रहा है…"
+  },
+  "common.search": {
+    "pt-BR": "Buscar",
+    "en": "Search",
+    "es": "Buscar",
+    "de": "Suchen",
+    "zh-CN": "搜索",
+    "ru": "Поиск",
+    "ja": "検索",
+    "ko": "검색",
+    "hi": "खोजें"
+  },
+  "common.stop": {
+    "pt-BR": "Parar",
+    "en": "Stop",
+    "es": "Detener",
+    "de": "Stopp",
+    "zh-CN": "停止",
+    "ru": "Стоп",
+    "ja": "停止",
+    "ko": "정지",
+    "hi": "रोकें"
+  },
+  "common.systemDefault": {
+    "pt-BR": "Padrão do sistema",
+    "en": "System default",
+    "es": "Predeterminado del sistema",
+    "de": "Systemstandard",
+    "zh-CN": "系统默认",
+    "ru": "Системное по умолчанию",
+    "ja": "システムの既定",
+    "ko": "시스템 기본값",
+    "hi": "सिस्टम डिफ़ॉल्ट"
+  },
+  "common.tryAgain": {
+    "pt-BR": "Tentar de novo",
+    "en": "Try again",
+    "es": "Reintentar",
+    "de": "Erneut versuchen",
+    "zh-CN": "重试",
+    "ru": "Повторить",
+    "ja": "再試行",
+    "ko": "다시 시도",
+    "hi": "फिर से कोशिश करें"
+  },
+  "common.tryAgainSentence": {
+    "pt-BR": "Tente novamente.",
+    "en": "Try again.",
+    "es": "Inténtalo de nuevo.",
+    "de": "Versuch es noch einmal.",
+    "zh-CN": "请重试。",
+    "ru": "Попробуйте ещё раз.",
+    "ja": "もう一度お試しください。",
+    "ko": "다시 시도해 주세요.",
+    "hi": "फिर से कोशिश करें।"
+  },
+  "common.unsaved": {
+    "pt-BR": "Cuidado — você tem alterações não salvas!",
+    "en": "Careful — you have unsaved changes!",
+    "es": "¡Cuidado! Tienes cambios sin guardar.",
+    "de": "Achtung – du hast ungespeicherte Änderungen!",
+    "zh-CN": "注意——你有未保存的更改！",
+    "ru": "Осторожно — есть несохранённые изменения!",
+    "ja": "注意 — 保存されていない変更があります！",
+    "ko": "주의 — 저장하지 않은 변경사항이 있어요!",
+    "hi": "सावधान — आपके कुछ बदलाव सहेजे नहीं गए हैं!"
+  },
+  "common.uploadImage": {
+    "pt-BR": "Enviar imagem",
+    "en": "Upload image",
+    "es": "Subir imagen",
+    "de": "Bild hochladen",
+    "zh-CN": "上传图片",
+    "ru": "Загрузить изображение",
+    "ja": "画像をアップロード",
+    "ko": "이미지 업로드",
+    "hi": "छवि अपलोड करें"
+  },
+  "common.uploading": {
+    "pt-BR": "Enviando…",
+    "en": "Uploading…",
+    "es": "Subiendo…",
+    "de": "Wird hochgeladen…",
+    "zh-CN": "正在上传…",
+    "ru": "Загрузка…",
+    "ja": "アップロード中…",
+    "ko": "업로드 중…",
+    "hi": "अपलोड हो रहा है…"
+  },
+  "date.dayMonth": {
+    "pt-BR": "%A, %-d de %B",
+    "en": "%A, %B %-d",
+    "es": "%A, %-d de %B",
+    "de": "%A, %-d. %B",
+    "zh-CN": "%-m月%-d日 %A",
+    "ru": "%A, %-d %B",
+    "ja": "%-m月%-d日（%a）",
+    "ko": "%-m월 %-d일 %A",
+    "hi": "%A, %-d %B"
+  },
+  "date.numeric": {
+    "pt-BR": "%d/%m/%Y",
+    "en": "%m/%d/%Y",
+    "es": "%d/%m/%Y",
+    "de": "%d.%m.%Y",
+    "zh-CN": "%Y/%m/%d",
+    "ru": "%d.%m.%Y",
+    "ja": "%Y/%m/%d",
+    "ko": "%Y. %m. %d.",
+    "hi": "%d/%m/%Y"
+  },
+  "date.dayMonthNumeric": {
+    "pt-BR": "%d/%m",
+    "en": "%m/%d",
+    "es": "%d/%m",
+    "de": "%d.%m.",
+    "zh-CN": "%m/%d",
+    "ru": "%d.%m",
+    "ja": "%m/%d",
+    "ko": "%m. %d.",
+    "hi": "%d/%m"
+  },
+  "date.long": {
+    "pt-BR": "%-d de %B de %Y",
+    "en": "%B %-d, %Y",
+    "es": "%-d de %B de %Y",
+    "de": "%-d. %B %Y",
+    "zh-CN": "%Y年%-m月%-d日",
+    "ru": "%-d %B %Y г.",
+    "ja": "%Y年%-m月%-d日",
+    "ko": "%Y년 %-m월 %-d일",
+    "hi": "%-d %B %Y"
+  },
+  "date.medium": {
+    "pt-BR": "%-d de %b de %Y",
+    "en": "%b %-d, %Y",
+    "es": "%-d %b %Y",
+    "de": "%-d. %b %Y",
+    "zh-CN": "%Y年%-m月%-d日",
+    "ru": "%-d %b %Y",
+    "ja": "%Y年%-m月%-d日",
+    "ko": "%Y년 %-m월 %-d일",
+    "hi": "%-d %b %Y"
+  },
+  "date.monthYear": {
+    "pt-BR": "%b de %Y",
+    "en": "%b %Y",
+    "es": "%b %Y",
+    "de": "%b %Y",
+    "zh-CN": "%Y年%-m月",
+    "ru": "%b %Y",
+    "ja": "%Y年%-m月",
+    "ko": "%Y년 %-m월",
+    "hi": "%b %Y"
+  },
+  "date.monthYearLong": {
+    "pt-BR": "%B de %Y",
+    "en": "%B %Y",
+    "es": "%B de %Y",
+    "de": "%B %Y",
+    "zh-CN": "%Y年%-m月",
+    "ru": "%b %Y",
+    "ja": "%Y年%-m月",
+    "ko": "%Y년 %-m월",
+    "hi": "%B %Y"
+  },
+  "status.away": {
+    "pt-BR": "Ausente",
+    "en": "Away",
+    "es": "Ausente",
+    "de": "Abwesend",
+    "zh-CN": "离开",
+    "ru": "Отошёл",
+    "ja": "離席中",
+    "ko": "자리 비움",
+    "hi": "दूर"
+  },
+  "status.dnd": {
+    "pt-BR": "Não Perturbe",
+    "en": "Do not disturb",
+    "es": "No molestar",
+    "de": "Bitte nicht stören",
+    "zh-CN": "请勿打扰",
+    "ru": "Не беспокоить",
+    "ja": "取り込み中",
+    "ko": "방해 금지",
+    "hi": "परेशान न करें"
+  },
+  "status.invisible": {
+    "pt-BR": "Invisível",
+    "en": "Invisible",
+    "es": "Invisible",
+    "de": "Unsichtbar",
+    "zh-CN": "隐身",
+    "ru": "Невидимка",
+    "ja": "オフライン表示",
+    "ko": "오프라인 표시",
+    "hi": "अदृश्य"
+  },
+  "status.offline": {
+    "pt-BR": "Offline",
+    "en": "Offline",
+    "es": "Desconectado",
+    "de": "Offline",
+    "zh-CN": "离线",
+    "ru": "Не в сети",
+    "ja": "オフライン",
+    "ko": "오프라인",
+    "hi": "ऑफ़लाइन"
+  },
+  "status.online": {
+    "pt-BR": "Disponível",
+    "en": "Online",
+    "es": "En línea",
+    "de": "Online",
+    "zh-CN": "在线",
+    "ru": "В сети",
+    "ja": "オンライン",
+    "ko": "온라인",
+    "hi": "ऑनलाइन"
+  },
+  "time.dayHours": {
+    "pt-BR": "{d}d {h}h",
+    "en": "{d}d {h}h",
+    "es": "{d} d {h} h",
+    "de": "{d} T. {h} Std.",
+    "zh-CN": "{d}天{h}小时",
+    "ru": "{d} дн. {h} ч",
+    "ja": "{d}日{h}時間",
+    "ko": "{d}일 {h}시간",
+    "hi": "{d} दिन {h} घं॰"
+  },
+  "time.days": {
+    "pt-BR": "{n}d",
+    "en": "{n}d",
+    "es": "{n} d",
+    "de": "{n} T.",
+    "zh-CN": "{n}天",
+    "ru": "{n} дн.",
+    "ja": "{n}日",
+    "ko": "{n}일",
+    "hi": "{n} दिन"
+  },
+  "time.hours": {
+    "pt-BR": "{n}h",
+    "en": "{n}h",
+    "es": "{n} h",
+    "de": "{n} Std.",
+    "zh-CN": "{n}小时",
+    "ru": "{n} ч",
+    "ja": "{n}時間",
+    "ko": "{n}시간",
+    "hi": "{n} घं॰"
+  },
+  "time.minutes": {
+    "pt-BR": "{n}min",
+    "en": "{n}m",
+    "es": "{n} min",
+    "de": "{n} Min.",
+    "zh-CN": "{n}分钟",
+    "ru": "{n} мин",
+    "ja": "{n}分",
+    "ko": "{n}분",
+    "hi": "{n} मि॰"
+  },
+  "time.months_few": {
+    "ru": "{count} мес."
+  },
+  "time.months_many": {
+    "ru": "{count} мес."
+  },
+  "time.months_one": {
+    "pt-BR": "{count} mês",
+    "en": "{count} mo",
+    "es": "{count} mes",
+    "de": "{count} Monat",
+    "ru": "{count} мес.",
+    "hi": "{count} महीना"
+  },
+  "time.months_other": {
+    "pt-BR": "{count} meses",
+    "en": "{count} mo",
+    "es": "{count} meses",
+    "de": "{count} Monate",
+    "zh-CN": "{count}个月",
+    "ru": "{count} мес.",
+    "ja": "{count}か月",
+    "ko": "{count}개월",
+    "hi": "{count} महीने"
+  },
+  "time.months_zero": {
+    "pt-BR": "{count} meses"
+  },
+  "time.now": {
+    "pt-BR": "agora",
+    "en": "now",
+    "es": "ahora",
+    "de": "jetzt",
+    "zh-CN": "刚刚",
+    "ru": "сейчас",
+    "ja": "たった今",
+    "ko": "방금",
+    "hi": "अभी"
+  },
+  "time.years_few": {
+    "ru": "{count} года"
+  },
+  "time.years_many": {
+    "ru": "{count} лет"
+  },
+  "time.years_one": {
+    "pt-BR": "{count} ano",
+    "en": "{count} yr",
+    "es": "{count} año",
+    "de": "{count} Jahr",
+    "ru": "{count} год",
+    "hi": "{count} साल"
+  },
+  "time.years_other": {
+    "pt-BR": "{count} anos",
+    "en": "{count} yrs",
+    "es": "{count} años",
+    "de": "{count} Jahre",
+    "zh-CN": "{count}年",
+    "ru": "{count} лет",
+    "ja": "{count}年",
+    "ko": "{count}년",
+    "hi": "{count} साल"
+  },
+  "time.years_zero": {
+    "pt-BR": "{count} anos"
+  }
+}

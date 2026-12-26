@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Dissonance - desenhos</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      // Draws what the viewers draw on this person's shared screen. Strokes arrive
+      // normalised (0..1) over the shared area, which this window covers exactly.
+      // Pen ink on a live with a time comes with `lifeMs`: it fades out over its last
+      // second and goes, as it does for the viewers.
+      const FADE_MS = 2000 // same fade as the in-app laser
+      const FADE_OUT_MS = 1000 // pen ink's last second
+      const canvas = document.getElementById('c')
+      const ctx = canvas.getContext('2d')
+      let strokes = []
+      let frame = 0
+      let timer = 0
+
+      function resize() {
+        const ratio = window.devicePixelRatio || 1
+        canvas.width = Math.max(1, Math.round(window.innerWidth * ratio))
+        canvas.height = Math.max(1, Math.round(window.innerHeight * ratio))
+      }
+
+      /** How long it stays (ms), or Infinity for pen ink that stays until erased. */
+      function life(s) {
+        return s.isLaser ? FADE_MS : s.lifeMs || Infinity
+      }
+
+      /** Laser ink fades all along; pen ink with a time over its last second. */
+      function opacity(s, now) {
+        const left = life(s) - (now - s.createdAt)
+        if (left === Infinity) return 1
+        return Math.max(0, Math.min(1, left / (s.isLaser ? FADE_MS : Math.min(FADE_OUT_MS, life(s)))))
+      }
+
+      function render() {
+        frame = 0
+        const now = Date.now()
+        strokes = strokes.filter((s) => now - s.createdAt < life(s))
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        // Strokes are sized for a ~960 px wide tile; scale them to this screen.
+        const scale = Math.max(1, window.innerWidth / 960) * (canvas.width / window.innerWidth)
+        for (const s of strokes) {
+          if (s.points.length < 2) continue
+          ctx.save()
+          ctx.strokeStyle = s.color
+          ctx.globalAlpha = opacity(s, now)
+          ctx.lineWidth = s.width * scale
+          ctx.lineCap = 'round'
+          ctx.lineJoin = 'round'
+          if (s.isLaser) {
+            ctx.shadowColor = s.color
+            ctx.shadowBlur = 8 * scale
+          }
+          ctx.beginPath()
+          ctx.moveTo(s.points[0].x * canvas.width, s.points[0].y * canvas.height)
+          for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x * canvas.width, s.points[i].y * canvas.height)
+          ctx.stroke()
+          ctx.restore()
+        }
+        // Every frame while ink fades; otherwise wake up when the next pen stroke starts to.
+        if (strokes.some((s) => opacity(s, now) < 1 || s.isLaser)) schedule()
+        else {
+          const waits = strokes.filter((s) => s.lifeMs).map((s) => s.createdAt + s.lifeMs - FADE_OUT_MS - now)
+          if (waits.length) later(Math.max(0, Math.min(...waits)))
+        }
+      }
+
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render)
+      }
+
+      function later(ms) {
+        clearTimeout(timer)
+        timer = setTimeout(schedule, ms)
+      }
+
+      window.addEventListener('resize', () => {
+        resize()
+        schedule()
+      })
+      resize()
+
+      window.dissonanceOverlay.onEvent((event) => {
+        if (event.type === 'clear') strokes = []
+        else if (event.type === 'stroke') strokes.push({ ...event.stroke, createdAt: Date.now() })
+        schedule()
+      })
+    </script>
+  </body>
+</html>

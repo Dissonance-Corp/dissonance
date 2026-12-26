@@ -1,0 +1,18 @@
+{
+  "about": "Code block highlighting both clients must agree on. Web: frontend/src/lib/highlight.ts (test highlight.test.ts). Native: desktop-native/crates/dissonance/src/views/highlight.rs (test shared_cases). Kinds: k keyword, s string, c comment, n number, t text. Adjacent tokens of one kind are merged. An unknown language is one text token.",
+  "cases": [
+    { "name": "rust", "lang": "rust", "input": "fn main() { let x = 42; // ok\n}", "tokens": [["k", "fn"], ["t", " main() { "], ["k", "let"], ["t", " x = "], ["n", "42"], ["t", "; "], ["c", "// ok"], ["t", "\n}"]] },
+    { "name": "rust lifetimes are not strings", "lang": "rs", "input": "fn f<'a>(s: &'a str)", "tokens": [["k", "fn"], ["t", " f<'a>(s: &'a str)"]] },
+    { "name": "typescript strings and template", "lang": "ts", "input": "const a = 'x' + `y ${b}`", "tokens": [["k", "const"], ["t", " a = "], ["s", "'x'"], ["t", " + "], ["s", "`y ${b}`"]] },
+    { "name": "js block comment", "lang": "js", "input": "/* a\nb */ return 1", "tokens": [["c", "/* a\nb */"], ["t", " "], ["k", "return"], ["t", " "], ["n", "1"]] },
+    { "name": "python hash comment and triple quotes", "lang": "py", "input": "def f():\n    \"\"\"doc\nmore\"\"\"  # nada\n    return None", "tokens": [["k", "def"], ["t", " f():\n    "], ["s", "\"\"\"doc\nmore\"\"\""], ["t", "  "], ["c", "# nada"], ["t", "\n    "], ["k", "return"], ["t", " "], ["k", "None"]] },
+    { "name": "elixir", "lang": "elixir", "input": "defmodule A do\n  def b, do: :ok # c\nend", "tokens": [["k", "defmodule"], ["t", " A "], ["k", "do"], ["t", "\n  "], ["k", "def"], ["t", " b, "], ["k", "do"], ["t", ": :ok "], ["c", "# c"], ["t", "\n"], ["k", "end"]] },
+    { "name": "sql keywords ignore case", "lang": "sql", "input": "SELECT id FROM users -- todos", "tokens": [["k", "SELECT"], ["t", " id "], ["k", "FROM"], ["t", " users "], ["c", "-- todos"]] },
+    { "name": "json", "lang": "json", "input": "{\"a\": 1.5, \"b\": null}", "tokens": [["t", "{"], ["s", "\"a\""], ["t", ": "], ["n", "1.5"], ["t", ", "], ["s", "\"b\""], ["t", ": "], ["k", "null"], ["t", "}"]] },
+    { "name": "escaped quote stays in the string", "lang": "js", "input": "\"a\\\"b\" x", "tokens": [["s", "\"a\\\"b\""], ["t", " x"]] },
+    { "name": "an unclosed string ends at the line", "lang": "py", "input": "x = 'oops\ny = 1", "tokens": [["t", "x = "], ["s", "'oops"], ["t", "\ny = "], ["n", "1"]] },
+    { "name": "digits inside a name are text", "lang": "go", "input": "var x2 = 0x1F", "tokens": [["k", "var"], ["t", " x2 = "], ["n", "0x1F"]] },
+    { "name": "unknown language is plain", "lang": "brainfuck", "input": "if 1 // x", "tokens": [["t", "if 1 // x"]] },
+    { "name": "no language is plain", "lang": "", "input": "let x = 1", "tokens": [["t", "let x = 1"]] }
+  ]
+}

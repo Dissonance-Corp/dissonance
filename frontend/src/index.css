@@ -1,0 +1,1046 @@
+@import "tailwindcss";
+
+@import "./theme/themes.css";
+
+/* The app's own typeface, Inter 4.1 (SIL OFL), every weight in one file: shipped, so the web
+   looks the same with or without Inter installed (the native app bakes in the same release). */
+@font-face { font-family: 'Inter'; src: url('/fonts/InterVariable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/InterVariable-Italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+/* The typefaces a theme can pick (theme/fonts.ts); loaded only when used. */
+@font-face { font-family: 'Dissonance Marcellus'; src: url('/fonts/Marcellus-Regular.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Dissonance Nunito'; src: url('/fonts/Nunito-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Dissonance Nunito'; src: url('/fonts/Nunito-SemiBold.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: 'Dissonance Atkinson'; src: url('/fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Dissonance Atkinson'; src: url('/fonts/AtkinsonHyperlegible-SemiBold.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: 'Dissonance Space Grotesk'; src: url('/fonts/SpaceGrotesk-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Dissonance Space Grotesk'; src: url('/fonts/SpaceGrotesk-SemiBold.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: 'Dissonance JetBrains Mono'; src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Dissonance JetBrains Mono'; src: url('/fonts/JetBrainsMono-SemiBold.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+
+/* Colors of single elements: a theme can set them; without, they follow their role. The
+   glass over pictures and the moderation orange are tokens too. */
+@theme {
+  --color-el-send: var(--color-accent);
+  --color-el-sidebar: var(--color-bg-column);
+  --color-el-header: var(--color-bg-column);
+  --color-el-mine: transparent;
+  --color-overlay: #111214;
+  --color-moderation: #E67E22;
+}
+
+@theme {
+  --text-xs: calc(0.75rem * var(--font-scale, 1));
+  --text-sm: calc(0.875rem * var(--font-scale, 1));
+  --text-base: calc(1rem * var(--font-scale, 1));
+  --text-lg: calc(1.125rem * var(--font-scale, 1));
+  --text-xl: calc(1.25rem * var(--font-scale, 1));
+  --text-2xl: calc(1.5rem * var(--font-scale, 1));
+  --text-3xl: calc(1.875rem * var(--font-scale, 1));
+}
+
+/* Color tokens (--color-*) come from design/themes/*.json through the generated
+   theme/themes.css, and every token is a Tailwind color: bg-bg-surface,
+   text-text-muted, border-border… Use those instead of hex values. */
+@layer base {
+  :root {
+    --font-scale: 1;
+    /* Scrollbar */
+    --scrollbar-thumb:     #2B2D33;
+    --scrollbar-track:     transparent;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    /* A theme's font (theme/fonts.ts) comes first when it has one. */
+    font-family: var(--font-ui, 'Inter'), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: calc(14px * var(--font-scale, 1));
+    line-height: 1.5;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+}
+
+/* ============================================================
+   LIGHT theme: white text and white surfaces.
+   Colors come from the theme tokens (bg-bg-surface, text-text-muted…); only
+   `text-white`/`bg-white` are still remapped here, because in the dark design
+   they mean "brightest text"/"brightest surface". On colored backgrounds
+   (brand, danger, success, black, gradients) white text stays white.
+   Elements inside [data-fixed-dark] (landing, controls over video or images)
+   keep their dark look.
+   ============================================================ */
+[data-theme-base="light"] .text-white:not([data-fixed-dark] *) { color: var(--color-text-primary); }
+[data-theme-base="light"] .text-white\/60:not([data-fixed-dark] *), [data-theme-base="light"] .text-white\/80:not([data-fixed-dark] *) { color: color-mix(in oklab, var(--color-text-primary) 70%, transparent); }
+[data-theme-base="light"] .hover\:text-white:hover:not([data-fixed-dark] *), [data-theme-base="light"] .group:hover .group-hover\:text-white:not([data-fixed-dark] *), [data-theme-base="light"] .md\:text-white:not([data-fixed-dark] *) { color: var(--color-text-primary); }
+[data-theme-base="light"] .bg-white:not([data-fixed-dark] *) { background-color: #ffffff; }
+[data-theme-base="light"] .hover\:bg-white\/10:hover:not([data-fixed-dark] *), [data-theme-base="light"] .bg-white\/10:not([data-fixed-dark] *) { background-color: rgba(0, 0, 0, 0.06); }
+/* White text stays white on colored backgrounds (tokens, black, gradients). */
+[data-theme-base="light"] .bg-brand .text-white,
+[data-theme-base="light"] .bg-brand.text-white,
+[data-theme-base="light"] .bg-brand .text-white\/80,
+[data-theme-base="light"] .bg-brand.text-white\/80,
+[data-theme-base="light"] .bg-brand.hover\:text-white:hover,
+[data-theme-base="light"] .bg-brand-hover .text-white,
+[data-theme-base="light"] .bg-brand-hover.text-white,
+[data-theme-base="light"] .bg-brand-hover .text-white\/80,
+[data-theme-base="light"] .bg-brand-hover.text-white\/80,
+[data-theme-base="light"] .bg-brand-hover.hover\:text-white:hover,
+[data-theme-base="light"] .bg-danger .text-white,
+[data-theme-base="light"] .bg-danger.text-white,
+[data-theme-base="light"] .bg-danger .text-white\/80,
+[data-theme-base="light"] .bg-danger.text-white\/80,
+[data-theme-base="light"] .bg-danger.hover\:text-white:hover,
+[data-theme-base="light"] .bg-danger-hover .text-white,
+[data-theme-base="light"] .bg-danger-hover.text-white,
+[data-theme-base="light"] .bg-danger-hover .text-white\/80,
+[data-theme-base="light"] .bg-danger-hover.text-white\/80,
+[data-theme-base="light"] .bg-danger-hover.hover\:text-white:hover,
+[data-theme-base="light"] .bg-success .text-white,
+[data-theme-base="light"] .bg-success.text-white,
+[data-theme-base="light"] .bg-success .text-white\/80,
+[data-theme-base="light"] .bg-success.text-white\/80,
+[data-theme-base="light"] .bg-success.hover\:text-white:hover,
+[data-theme-base="light"] .bg-success-hover .text-white,
+[data-theme-base="light"] .bg-success-hover.text-white,
+[data-theme-base="light"] .bg-success-hover .text-white\/80,
+[data-theme-base="light"] .bg-success-hover.text-white\/80,
+[data-theme-base="light"] .bg-success-hover.hover\:text-white:hover,
+[data-theme-base="light"] .hover\:bg-brand:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-brand:hover .text-white,
+[data-theme-base="light"] .hover\:bg-brand-hover:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-brand-hover:hover .text-white,
+[data-theme-base="light"] .hover\:bg-danger:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-danger:hover .text-white,
+[data-theme-base="light"] .hover\:bg-danger-hover:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-danger-hover:hover .text-white,
+[data-theme-base="light"] .hover\:bg-success:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-success:hover .text-white,
+[data-theme-base="light"] .hover\:bg-success-hover:hover.hover\:text-white,
+[data-theme-base="light"] .hover\:bg-success-hover:hover .text-white,
+[data-theme-base="light"] .bg-black .text-white,
+[data-theme-base="light"] .bg-black.text-white,
+[data-theme-base="light"] .bg-black .text-white\/80,
+[data-theme-base="light"] .bg-black.text-white\/80,
+[data-theme-base="light"] .bg-black.hover\:text-white:hover,
+[data-theme-base="light"] .bg-black\/60 .text-white,
+[data-theme-base="light"] .bg-black\/60.text-white,
+[data-theme-base="light"] .bg-black\/60 .text-white\/80,
+[data-theme-base="light"] .bg-black\/60.text-white\/80,
+[data-theme-base="light"] .bg-black\/60.hover\:text-white:hover,
+[data-theme-base="light"] .bg-black\/80 .text-white,
+[data-theme-base="light"] .bg-black\/80.text-white,
+[data-theme-base="light"] .bg-black\/80 .text-white\/80,
+[data-theme-base="light"] .bg-black\/80.text-white\/80,
+[data-theme-base="light"] .bg-black\/80.hover\:text-white:hover,
+[data-theme-base="light"] .bg-gradient-to-tr .text-white,
+[data-theme-base="light"] .bg-gradient-to-tr.text-white,
+[data-theme-base="light"] .bg-gradient-to-tr .text-white\/80,
+[data-theme-base="light"] .bg-gradient-to-tr.text-white\/80,
+[data-theme-base="light"] .bg-gradient-to-tr.hover\:text-white:hover { color: #ffffff; }
+
+/* Labels on the accent follow the theme's `accent-text` (white in the built-in themes; a
+   custom theme with a light accent can make them dark). After the rules above, same weight. */
+:root .bg-el-send.text-white,
+:root .bg-brand .text-white,
+:root .bg-brand.text-white,
+:root .bg-brand.hover\:text-white:hover,
+:root .bg-brand-hover .text-white,
+:root .bg-brand-hover.text-white,
+:root .hover\:bg-brand:hover.hover\:text-white,
+:root .hover\:bg-brand:hover .text-white,
+:root .hover\:bg-brand-hover:hover.hover\:text-white,
+:root .hover\:bg-brand-hover:hover .text-white { color: var(--color-accent-text); }
+
+/* Voice panel is forced black on phones; keep it readable in the light theme. */
+@media (width < 48rem) {
+  [data-theme-base="light"] .max-md\:bg-black\! { background-color: var(--color-bg-tertiary) !important; }
+  [data-theme-base="light"] .max-md\:bg-black { background-color: var(--color-bg-tertiary); }
+}
+
+/* Soundboard button icon (SoundboardIcon): still at rest; the component adds
+   .soundboard-beat-on while hovered or open, and eases the bars back when it stops. */
+.soundboard-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.soundboard-beat-on {
+  animation: soundboard-beat 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes soundboard-beat {
+  0%,
+  100% {
+    transform: scaleY(0.14);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Fader slider (components/ui/RangeSlider.tsx): a sunken groove, purple up to the
+   value (--fill, set by the component), and a fader cap with grip lines as the handle. */
+.dissonance-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+.dissonance-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.dissonance-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 0%), var(--color-border) var(--fill, 0%));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.dissonance-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+.dissonance-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-brand);
+}
+.dissonance-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 30px;
+  margin-top: -13px;
+  border-radius: 5px;
+  border: 1px solid #FFFFFF;
+  background: #DBDEE1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Crect y='1' width='10' height='2' rx='1' fill='%236D717C'/%3E%3Crect y='5' width='10' height='2' rx='1' fill='%237667F5'/%3E%3Crect y='9' width='10' height='2' rx='1' fill='%236D717C'/%3E%3C/svg%3E") center / 10px 12px no-repeat;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+.dissonance-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid #FFFFFF;
+  background: #DBDEE1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Crect y='1' width='10' height='2' rx='1' fill='%236D717C'/%3E%3Crect y='5' width='10' height='2' rx='1' fill='%237667F5'/%3E%3Crect y='9' width='10' height='2' rx='1' fill='%236D717C'/%3E%3C/svg%3E") center / 10px 12px no-repeat;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+.dissonance-range:enabled:hover::-webkit-slider-thumb,
+.dissonance-range:enabled:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+.dissonance-range:enabled:hover::-moz-range-thumb,
+.dissonance-range:enabled:active::-moz-range-thumb {
+  transform: scale(1.08);
+}
+/* Keyboard focus outlines the whole slider: browsers don't restyle the handle on focus. */
+.dissonance-range:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Volume pill (components/ui/VolumeSlider.tsx): the native input lies transparent over
+   the pill with a zero-width handle, so a click anywhere sets the value right there. */
+.dissonance-pill input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dissonance-pill input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1px;
+  height: 32px;
+  background: transparent;
+}
+.dissonance-pill input[type="range"]::-moz-range-thumb {
+  width: 1px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+}
+.dissonance-pill input[type="range"]:focus-visible {
+  outline: none;
+}
+.dissonance-pill:has(input[type="range"]:focus-visible) {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* "Fulano está digitando…" strip (components/messaging/TypingIndicator.tsx): fades from clear
+   to the chat background (main's bg-bg-primary) over the last lines of the list. */
+.typing-fade { background: linear-gradient(to bottom, transparent, var(--color-bg-primary) 65%); }
+
+/* Someone talking in a voice list (components/voice/SpeakingBars.tsx): three bouncing purple bars.
+   They keep moving under "reduce motion": they say who is talking (a live indicator, not
+   decoration), and Windows turns that preference on just by disabling its animations. */
+.speaking-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+.speaking-bars > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-brand);
+  transform-origin: center;
+  animation: speaking-bar 0.9s ease-in-out infinite;
+}
+.speaking-bars > span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.speaking-bars > span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes speaking-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+/* ============================================================
+   Desktop app title bar (Windows). Drawn by DesktopTitleBar.tsx
+   when the window has no native frame. The bar is a child of <html>
+   (a sibling of <body>); <body> is moved under it and, being transformed, is the
+   containing block of every `fixed` modal, which therefore stops
+   at the bar instead of covering it.
+   ============================================================ */
+html.has-titlebar body {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: auto;
+  overflow: auto;
+  transform: translateZ(0);
+}
+/* Radix dialogs lock scrolling through react-remove-scroll, which stamps
+   `body[data-scroll-locked] { position: relative !important }`. That would unpin <body> from
+   the bar and let it shrink to its content (squashed layout, empty strip at the bottom). */
+html.has-titlebar body[data-scroll-locked] {
+  position: absolute !important;
+  top: 32px !important;
+  bottom: 0 !important;
+  height: auto !important;
+}
+/* Menus, popovers, tooltips and the hover cards are placed from screen coordinates
+   (getBoundingClientRect, the pointer) but, being `fixed` inside the transformed <body>, they
+   are laid out from the body's corner, 32px below the screen's top. Radix's positioning
+   (floating-ui) does not count a transform on <body>, so pull them back up by the bar. */
+html.has-titlebar [data-radix-popper-content-wrapper],
+html.has-titlebar [data-floating-card] {
+  margin-top: -32px;
+}
+html.has-titlebar .min-h-screen,
+html.has-titlebar .min-h-\[100dvh\] {
+  min-height: calc(100dvh - 32px);
+}
+.titlebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-sidebar);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-nodrag { -webkit-app-region: no-drag; }
+.titlebar-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 100%;
+}
+.titlebar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+.titlebar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dot);
+  color: transparent;
+  cursor: default;
+}
+.titlebar[data-focused='false'] .titlebar-button { background: var(--color-bg-hover); }
+.titlebar-buttons:hover .titlebar-button { color: rgba(0, 0, 0, 0.6); }
+.titlebar[data-focused='false'] .titlebar-buttons:hover .titlebar-button { background: var(--dot); }
+.titlebar-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.titlebar-button svg { width: 9px; height: 9px; }
+
+/* Code block highlighting (lib/highlight.ts; native views/highlight.rs uses the same colours).
+   One Dark on the dark themes, One Light on the light one. */
+.hl-k { color: #c678dd; }
+.hl-s { color: #98c379; }
+.hl-c { color: #7f848e; font-style: italic; }
+.hl-n { color: #d19a66; }
+[data-theme-base="light"] .hl-k { color: #a626a4; }
+[data-theme-base="light"] .hl-s { color: #50a14f; }
+[data-theme-base="light"] .hl-c { color: #a0a1a7; }
+[data-theme-base="light"] .hl-n { color: #986801; }
+
+/* Hue sliders of the theme editor (components/theme/ThemeEditor.tsx): the track is a gradient
+   of the hues (set inline), the handle a white knob that reads on any of them. */
+.theme-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+}
+.theme-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgb(0 0 0 / 0.35);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+.theme-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgb(0 0 0 / 0.35);
+}
+.theme-slider:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   PIXEL ART style (design/themes/pixel.json, `style: "pixel"`; also any custom theme with it):
+   bevelled corners everywhere (Chromium's `corner-shape`; elsewhere they stay round), small
+   stars in the backgrounds and a night landscape under the channel list. The art is drawn at
+   low resolution and enlarged without smoothing; what people send (avatars, pictures, videos,
+   GIFs) is never pixelated.
+   ============================================================ */
+[data-theme-style="pixel"] * {
+  corner-shape: bevel;
+}
+[data-theme-style="pixel"] .rounded-full {
+  corner-shape: round;
+}
+[data-theme-style="pixel"] .pixel-stars {
+  background-image: url('/themes/pixel/stars.png');
+  background-size: 384px 384px;
+  image-rendering: pixelated;
+}
+[data-theme-style="pixel"] .app-sidebar {
+  background-image: url('/themes/pixel/landscape.png'), url('/themes/pixel/stars.png');
+  background-repeat: no-repeat, repeat;
+  background-position: bottom center, 0 0;
+  background-size: 100% auto, 384px 384px;
+  image-rendering: pixelated;
+}
+/* Only the backgrounds above are pixel art: everything inside draws as usual. */
+[data-theme-style="pixel"] .pixel-stars *,
+[data-theme-style="pixel"] .app-sidebar * {
+  image-rendering: auto;
+}
+[data-theme-style="pixel"] .pixel-clear,
+[data-theme-style="fantasy"] .pixel-clear {
+  background-color: transparent;
+}
+
+/* ============================================================
+   FANTASY style (design/themes/fortress.json, the Fortress theme, `style: "fantasy"`; also any
+   custom theme with it), after the game's interface: a painted background behind the chat
+   (darkened on the messages' side so they read) and a banner under the channel list, ornate
+   gold-and-iron frames (frame.svg, a 9-slice), keys of dark metal with a gold rim, buttons in
+   the accent with a bevel and a gold rim, round avatars
+   in gold rings, and titles and names in gold in a serif. People's pictures are never
+   changed, only framed.
+   ============================================================ */
+[data-theme-style="fantasy"] .pixel-stars {
+  background:
+    linear-gradient(90deg, rgb(23 17 13 / 0.94) 0%, rgb(23 17 13 / 0.82) 40%, rgb(23 17 13 / 0.4) 75%, rgb(23 17 13 / 0.25) 100%),
+    url('/themes/fortress/chat.webp') center / cover no-repeat,
+    var(--color-bg-primary);
+}
+[data-theme-style="fantasy"] .app-sidebar {
+  background: url('/themes/fortress/sidebar.webp') bottom center / 100% auto no-repeat, var(--color-el-sidebar);
+}
+[data-theme-style="fantasy"] .theme-frame {
+  border: 8px solid transparent;
+  border-image: url('/themes/fortress/frame.svg') 16 / 8px stretch;
+  border-radius: 0;
+  background-clip: padding-box;
+}
+[data-theme-style="fantasy"] .theme-key,
+[data-theme-style="fantasy"] .theme-tile {
+  background: linear-gradient(180deg, #3B2D1F 0%, #241A12 55%, #1A130D 100%);
+  border: 1px solid #8C6A2E;
+  box-shadow: inset 0 1px 0 rgb(255 225 160 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.6);
+  color: #E6C47A;
+}
+[data-theme-style="fantasy"] .theme-key:hover,
+[data-theme-style="fantasy"] .theme-tile:hover {
+  background: linear-gradient(180deg, #4A3926 0%, #2E2217 55%, #20170F 100%);
+  color: #F6DC9A;
+}
+/* The selected server keeps the accent, still in metal. */
+[data-theme-style="fantasy"] .theme-tile.bg-brand {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent), #ffffff 22%) 0%, var(--color-accent) 55%, color-mix(in srgb, var(--color-accent), #000000 35%) 100%);
+  border-color: #E9C77A;
+  color: var(--color-accent-text);
+}
+/* Buttons in the accent: the game's buttons, lit from above, dark below, in a gold rim. */
+[data-theme-style="fantasy"] button.bg-brand,
+[data-theme-style="fantasy"] a.bg-brand {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.04) 48%, rgb(0 0 0 / 0.12) 52%, rgb(0 0 0 / 0.35) 100%);
+  box-shadow: inset 0 0 0 1px #C9A24A, inset 0 0 0 2px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.6);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.8);
+}
+[data-theme-style="fantasy"] button.bg-brand:hover:not(:disabled),
+[data-theme-style="fantasy"] a.bg-brand:hover {
+  box-shadow: inset 0 0 0 1px #F4DFA4, inset 0 0 0 2px rgb(0 0 0 / 0.45), 0 0 8px rgb(255 209 0 / 0.35);
+}
+[data-theme-style="fantasy"] .theme-avatar {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px #C9A24A, 0 0 0 4px #2A1D10, 0 2px 6px 4px rgb(0 0 0 / 0.5);
+}
+[data-theme-style="fantasy"] .theme-avatar img {
+  border-radius: 9999px;
+}
+[data-theme-style="fantasy"] .theme-title {
+  font-family: 'Dissonance Marcellus', serif;
+  color: var(--color-text-brand);
+  letter-spacing: 0.01em;
+}
+[data-theme-style="fantasy"] .theme-name {
+  font-family: 'Dissonance Marcellus', serif;
+  color: var(--color-text-brand);
+}
+/* A gold edge on what is selected (the open channel). */
+[data-theme-style="fantasy"] .bg-bg-active {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* ============================================================
+   FROST style (design/themes/frost.json, the Geleira theme, `style: "frost"`; also any custom
+   theme with it): a frozen fortress. Slate behind the columns, a pale stone slab behind the
+   chat, iron frames with snow and icicles on the fields and the message box (a dark plank),
+   the servers on frozen shields, the rail's actions in ice, avatars in spiked iron rings, the
+   gold logo over the chat's header, blue gems where the columns meet and snowy ivy on the
+   member list. The art is design/themes/frost/make_art.py's. People's pictures are never
+   changed, only framed.
+   ============================================================ */
+[data-theme-style="frost"] .theme-rail {
+  background: linear-gradient(rgb(6 12 18 / 0.55), rgb(6 12 18 / 0.55)), url('/themes/frost/stone.webp') 0 0 / 512px 512px, var(--color-bg-rail);
+  border-right: 3px solid #26323C;
+  box-shadow: inset -1px 0 0 #4A5D6C;
+}
+[data-theme-style="frost"] .app-sidebar {
+  background: linear-gradient(rgb(8 16 24 / 0.35), rgb(8 16 24 / 0.35)), url('/themes/frost/stone.webp') 0 0 / 512px 512px, var(--color-el-sidebar);
+}
+[data-theme-style="frost"] .app-sidebar,
+[data-theme-style="frost"] .theme-members {
+  border-color: #26323C;
+}
+[data-theme-style="frost"] .theme-members {
+  background: url('/themes/frost/ivy.png') top right / 260px auto no-repeat, linear-gradient(rgb(8 16 24 / 0.35), rgb(8 16 24 / 0.35)), url('/themes/frost/stone.webp') 0 0 / 512px 512px, var(--color-bg-column);
+  border-left: 3px solid #26323C;
+}
+[data-theme-style="frost"] .pixel-clear {
+  background-color: transparent;
+}
+/* The chat: the slab, and a gem on each side where the columns meet. */
+[data-theme-style="frost"] .pixel-stars {
+  position: relative;
+  background: url('/themes/frost/slab.webp') center / cover no-repeat, var(--color-bg-primary);
+}
+[data-theme-style="frost"] main.pixel-stars::before,
+[data-theme-style="frost"] main.pixel-stars::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  background: url('/themes/frost/gem.png') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 30;
+}
+[data-theme-style="frost"] main.pixel-stars::before { left: -2px; }
+[data-theme-style="frost"] main.pixel-stars::after { right: -2px; }
+/* Header: an iron bar with icicles under it and the logo hanging over its middle. */
+[data-theme-style="frost"] .theme-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(rgb(255 255 255 / 0.04), rgb(0 0 0 / 0.25)), url('/themes/frost/stone.webp') 0 40% / 512px 512px, var(--color-el-header);
+  border-bottom: 3px solid #2E3B46;
+  box-shadow: inset 0 -1px 0 #5B7084, 0 2px 6px rgb(0 0 0 / 0.5);
+}
+[data-theme-style="frost"] .theme-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 36px;
+  background: url('/themes/frost/icicles.png') 0 -8px / 256px 36px repeat-x;
+  pointer-events: none;
+}
+[data-theme-style="frost"] .theme-header {
+  container-type: inline-size;
+}
+/* The logo: in the bar's middle when it has room, else smaller and hanging under it. */
+[data-theme-style="frost"] .theme-header::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 150px;
+  height: 69px;
+  margin-left: -75px;
+  background: url('/themes/frost/logo.png') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+@container (min-width: 760px) {
+  [data-theme-style="frost"] .theme-header::before {
+    top: -4px;
+    width: 200px;
+    height: 92px;
+    margin-left: -100px;
+  }
+}
+@container (max-width: 420px) {
+  [data-theme-style="frost"] .theme-header::before {
+    display: none;
+  }
+}
+/* Fields and the message box, after Warcraft III's chat box: a sunk, nearly black field in a
+   bevelled steel frame; under the message box, a studded iron band. Cold steel and blue, with
+   the caret and the focus in the theme's ice blue. */
+[data-theme-style="frost"] .theme-frame {
+  border: 12px solid transparent;
+  border-image: url('/themes/frost/frame.png') 24 / 12px stretch;
+  border-radius: 0;
+  background: linear-gradient(180deg, #030507 0%, #080B0F 40%, #0B0F14 100%);
+  background-clip: padding-box;
+  caret-color: #8FD8FF;
+  transition: box-shadow 0.15s;
+}
+[data-theme-style="frost"] .theme-frame textarea,
+[data-theme-style="frost"] .theme-frame input {
+  caret-color: #8FD8FF;
+}
+[data-theme-style="frost"] input.theme-frame {
+  height: 2.5rem;
+}
+[data-theme-style="frost"] .theme-frame:focus,
+[data-theme-style="frost"] .theme-frame:focus-within {
+  box-shadow: inset 0 0 0 1px rgb(143 216 255 / 0.35), inset 0 0 14px rgb(80 180 255 / 0.12);
+}
+[data-theme-style="frost"] div.theme-frame {
+  position: relative;
+  margin-bottom: 10px;
+}
+[data-theme-style="frost"] div.theme-frame::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: -24px;
+  height: 22px;
+  background: url('/themes/frost/band.png') 0 0 / 64px 22px repeat-x;
+  pointer-events: none;
+}
+/* Rail: every server on a steel shield (brass line, blue enamel; the selected one lit), a
+   picture as a round medallion on it; the actions on square plaques of the same make. */
+[data-theme-style="frost"] .theme-tile {
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+}
+[data-theme-style="frost"] .theme-tile::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 56px;
+  height: 64px;
+  background: url('/themes/frost/shield.png') center / 56px 64px no-repeat;
+  pointer-events: none;
+  z-index: -1;
+  transition: filter 0.15s;
+}
+[data-theme-style="frost"] .theme-tile.bg-brand::before {
+  background-image: url('/themes/frost/shield-on.png');
+}
+[data-theme-style="frost"] .theme-tile:hover::before {
+  filter: brightness(1.18) drop-shadow(0 0 5px rgb(90 190 255 / 0.55));
+}
+[data-theme-style="frost"] .theme-tile.theme-action::before {
+  height: 56px;
+  background-image: url('/themes/frost/icebox.png');
+  background-size: 56px 56px;
+}
+[data-theme-style="frost"] .theme-tile:has(img) > :first-child {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1.5px #D9B25C, 0 0 0 3px #0B1118, 0 2px 4px 3px rgb(0 0 0 / 0.45);
+}
+[data-theme-style="frost"] .theme-tile,
+[data-theme-style="frost"] .theme-tile svg {
+  color: #CFE6F7;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+[data-theme-style="frost"] .theme-tile.theme-action,
+[data-theme-style="frost"] .theme-tile.theme-action svg {
+  color: #6FE3BC;
+}
+[data-theme-style="frost"] .theme-tile:hover,
+[data-theme-style="frost"] .theme-tile.bg-brand {
+  background: transparent;
+}
+[data-theme-style="frost"] .theme-tile.bg-brand,
+[data-theme-style="frost"] .theme-tile.bg-brand svg,
+[data-theme-style="frost"] .theme-tile:hover svg {
+  color: #FFFFFF;
+}
+/* Keys of the user bar and the message box: plain, icy on hover. */
+[data-theme-style="frost"] .theme-key {
+  background: transparent;
+  color: #C9DCE9;
+}
+[data-theme-style="frost"] .theme-key:hover {
+  background: rgb(120 190 240 / 0.12);
+  color: #FFFFFF;
+  filter: drop-shadow(0 0 4px rgb(80 180 255 / 0.7));
+}
+/* The user card at the bottom: an iron frame. */
+[data-theme-style="frost"] .theme-panel {
+  border: 10px solid transparent;
+  border-image: url('/themes/frost/frame.png') 24 / 10px stretch;
+  border-radius: 0;
+  background: linear-gradient(rgb(6 12 18 / 0.45), rgb(6 12 18 / 0.45)), url('/themes/frost/stone.webp') 0 0 / 512px 512px;
+  background-clip: padding-box;
+}
+/* Avatars: round, in a spiked iron ring. */
+[data-theme-style="frost"] .theme-avatar {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 9999px;
+  background: transparent;
+}
+[data-theme-style="frost"] .theme-avatar > * {
+  border-radius: 9999px;
+  overflow: hidden;
+}
+[data-theme-style="frost"] .theme-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -23%;
+  background: url('/themes/frost/ring.png') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+/* A status dot beside an avatar stays on top of the ring. */
+[data-theme-style="frost"] .theme-avatar ~ .absolute {
+  z-index: 2;
+}
+[data-theme-style="frost"] button.bg-brand:not(.theme-tile),
+[data-theme-style="frost"] a.bg-brand {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.04) 48%, rgb(0 0 0 / 0.12) 52%, rgb(0 0 0 / 0.3) 100%);
+  box-shadow: inset 0 0 0 1px #8FD8FF, inset 0 0 0 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.6);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.7);
+}
+[data-theme-style="frost"] button.bg-brand:not(.theme-tile):hover:not(:disabled),
+[data-theme-style="frost"] a.bg-brand:hover {
+  box-shadow: inset 0 0 0 1px #DDF4FF, inset 0 0 0 2px rgb(0 0 0 / 0.4), 0 0 10px rgb(80 180 255 / 0.55);
+}
+/* Text over the stone keeps a shadow so it reads. */
+[data-theme-style="frost"] .pixel-stars,
+[data-theme-style="frost"] .app-sidebar,
+[data-theme-style="frost"] .theme-members {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+[data-theme-style="frost"] .bg-bg-active {
+  box-shadow: inset 2px 0 0 #8FD8FF;
+}
+
+/* ============================================================
+   PARCHMENT style (design/themes/parchment.json, the Pergaminho theme, `style: "parchment"`;
+   also any custom theme with it), after an old map and a quest log: aged, folded paper behind
+   the chat and vellum behind the columns (dark ink on them), dark leather on the rail with the
+   servers on gold medallions, gold frames with a gem on each corner around the fields and the
+   user card, a gold-and-iron trim under the headers, buttons in the accent with the game's
+   gloss and a gold rim, avatars in gold rings and titles in a serif. The art is
+   design/themes/parchment/make_art.py's. People's pictures are never changed, only framed.
+   ============================================================ */
+[data-theme-style="parchment"] .theme-rail {
+  /* Light marks on the leather (the unread pill, the separators, an action's icon). */
+  --color-text-primary: #F4DFA4;
+  --color-text-normal: #EAD3A0;
+  --color-text-secondary: #D9BC7A;
+  --color-text-muted: #C9A24A;
+  --color-text-success: #7FD87F;
+  --color-bg-surface: #2A1D10;
+  --color-line: #5A4220;
+  background: url('/themes/parchment/leather.webp') 0 0 / 256px 256px, var(--color-bg-rail);
+  border-right: 3px solid #0B0705;
+  box-shadow: inset -2px 0 0 #8C6A2E;
+}
+[data-theme-style="parchment"] .app-sidebar {
+  background: url('/themes/parchment/vellum.webp') 0 0 / 256px 256px, var(--color-el-sidebar);
+}
+[data-theme-style="parchment"] .theme-members {
+  background: url('/themes/parchment/vellum.webp') 0 0 / 256px 256px, var(--color-bg-column);
+  border-left: 3px solid #3A2814;
+  box-shadow: inset 2px 0 0 #8C6A2E;
+}
+[data-theme-style="parchment"] .app-sidebar,
+[data-theme-style="parchment"] .theme-members {
+  border-color: #3A2814;
+}
+[data-theme-style="parchment"] .pixel-clear {
+  background-color: transparent;
+}
+/* The chat: a sheet of old paper, folded like a map. */
+[data-theme-style="parchment"] .pixel-stars {
+  background: url('/themes/parchment/parchment.webp') center / cover no-repeat, var(--color-bg-primary);
+}
+/* Headers: a darker vellum, a gold-and-iron trim under them. */
+[data-theme-style="parchment"] .theme-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(rgb(90 55 20 / 0.12), rgb(90 55 20 / 0.22)), url('/themes/parchment/vellum.webp') 0 30% / 256px 256px, var(--color-el-header);
+}
+[data-theme-style="parchment"] .theme-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  margin-top: -6px;
+  background: url('/themes/parchment/trim.png') 0 0 / 128px 12px repeat-x;
+  pointer-events: none;
+}
+/* Fields and the message box: pale paper in a gold frame with a gem on each corner. */
+[data-theme-style="parchment"] .theme-frame {
+  border: 12px solid transparent;
+  border-image: url('/themes/parchment/frame.png') 24 / 12px stretch;
+  border-radius: 0;
+  background: linear-gradient(180deg, #E9D6AC 0%, var(--color-bg-field) 30%);
+  background-clip: padding-box;
+  caret-color: #7A190E;
+}
+[data-theme-style="parchment"] input.theme-frame {
+  height: 2.75rem;
+}
+[data-theme-style="parchment"] .theme-frame:focus,
+[data-theme-style="parchment"] .theme-frame:focus-within {
+  box-shadow: inset 0 0 0 1px rgb(201 162 74 / 0.8), inset 0 0 10px rgb(255 209 0 / 0.25);
+}
+/* Rail: every server on a gold medallion (the selected one's well lit red), a picture as a
+   round medallion in it; the actions on the same medallions. */
+[data-theme-style="parchment"] .theme-tile {
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+  color: #E6C47A;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+}
+[data-theme-style="parchment"] .theme-tile::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 56px;
+  height: 56px;
+  background: url('/themes/parchment/medallion.png') center / 56px 56px no-repeat;
+  pointer-events: none;
+  z-index: -1;
+  transition: filter 0.15s;
+}
+[data-theme-style="parchment"] .theme-tile.bg-brand::before {
+  background-image: url('/themes/parchment/medallion-on.png');
+}
+[data-theme-style="parchment"] .theme-tile:hover::before {
+  filter: brightness(1.15) drop-shadow(0 0 5px rgb(255 209 0 / 0.55));
+}
+[data-theme-style="parchment"] .theme-tile:has(img) > :first-child {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+}
+[data-theme-style="parchment"] .theme-tile svg {
+  color: #E6C47A;
+}
+[data-theme-style="parchment"] .theme-tile.theme-action,
+[data-theme-style="parchment"] .theme-tile.theme-action svg {
+  color: #7FD87F;
+}
+[data-theme-style="parchment"] .theme-tile:hover,
+[data-theme-style="parchment"] .theme-tile.bg-brand {
+  background: transparent;
+}
+[data-theme-style="parchment"] .theme-tile.bg-brand,
+[data-theme-style="parchment"] .theme-tile.bg-brand svg,
+[data-theme-style="parchment"] .theme-tile:hover svg {
+  color: #FFD100;
+}
+/* Keys of the user bar and the message box: plain ink, gold on hover. */
+[data-theme-style="parchment"] .theme-key {
+  background: transparent;
+}
+[data-theme-style="parchment"] .theme-key:hover {
+  background: rgb(122 25 14 / 0.1);
+  color: #7A190E;
+}
+/* The user card: vellum in a gold frame. */
+[data-theme-style="parchment"] .theme-panel {
+  border: 12px solid transparent;
+  border-image: url('/themes/parchment/frame.png') 24 / 12px stretch;
+  border-radius: 0;
+  background: url('/themes/parchment/vellum.webp') 0 0 / 256px 256px;
+  background-clip: padding-box;
+}
+/* Avatars: round, in a gold ring. */
+[data-theme-style="parchment"] .theme-avatar {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 9999px;
+  background: transparent;
+}
+[data-theme-style="parchment"] .theme-avatar > * {
+  border-radius: 9999px;
+  overflow: hidden;
+}
+[data-theme-style="parchment"] .theme-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  background: url('/themes/parchment/ring.png') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-theme-style="parchment"] .theme-avatar ~ .absolute {
+  z-index: 2;
+}
+/* Buttons in the accent: the game's red buttons, lit above, dark below, in a gold rim. */
+[data-theme-style="parchment"] button.bg-brand:not(.theme-tile),
+[data-theme-style="parchment"] a.bg-brand {
+  /* Drawn over the border box with no border of its own: the button keeps its size. */
+  border: 0 solid transparent;
+  border-image: url('/themes/parchment/button.png') 16 fill / 8px stretch;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.85);
+  box-shadow: 0 1px 3px rgb(40 20 5 / 0.5);
+}
+[data-theme-style="parchment"] button.bg-brand:not(.theme-tile):hover:not(:disabled),
+[data-theme-style="parchment"] a.bg-brand:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 8px rgb(255 209 0 / 0.45);
+}
+[data-theme-style="parchment"] .theme-title,
+[data-theme-style="parchment"] .theme-name {
+  font-family: 'Dissonance Marcellus', serif;
+  color: var(--color-text-brand);
+  letter-spacing: 0.01em;
+}
+/* What is selected (the open channel): a gold edge on the left. */
+[data-theme-style="parchment"] .bg-bg-active {
+  box-shadow: inset 3px 0 0 #C9A24A;
+}
+
+/* The tour (components/tour/Tour): each step's card comes in, the lit part's ring breathes. */
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tour-ring {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.04);
+  }
+}
+.tour-in {
+  animation: tour-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tour-ring {
+  animation: tour-ring 2.2s ease-in-out infinite;
+}
+.tour-move {
+  transition:
+    left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 0.45s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-in,
+  .tour-ring {
+    animation: none;
+  }
+  .tour-move {
+    transition: none;
+  }
+}

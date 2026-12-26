@@ -1,0 +1,145 @@
+{
+  "about": "Safety numbers of end-to-end encrypted conversations (docs/e2ee.md §6), what two people compare to know that their apps encrypt for each other's real devices. Read by desktop-native/crates/dissonance-e2ee (tests/vectors.rs), which is also the web's implementation through WebAssembly. A person's part: sort their devices' public signing keys (bytes) and drop repeats; keys = for each key, its length as 2 bytes big endian, then the key; input = 0 as 2 bytes big endian (the version) || keys || the account id in UTF-8; hash = SHA-512(input), then 5200 times hash = SHA-512(hash || keys); take the first 30 bytes, in 6 pieces of 5, each read as a big-endian number modulo 100000 and written with 5 digits. The safety number is the two people's 30 digits, the one with the smaller account id (compared as strings) first. scannable (base64) is 0 as 2 bytes, then the two people's 30 bytes in the same order. Keys are base64.",
+  "cases": [
+    {
+      "a": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "aDigits": "404179019075365904860654894164",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0"
+      },
+      "bDigits": "765405563763384473204058002873",
+      "digits": "404179019075365904860654894164765405563763384473204058002873",
+      "name": "one device each",
+      "scannable": "AAB64BLUAenh0BQOnT07gUXf82sd1q0iHA+UKClXiBTRbz8unAZ3ceD1qbLkDngO48YD+KnKzYjkfGU5XPk="
+    },
+    {
+      "a": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0"
+      },
+      "aDigits": "765405563763384473204058002873",
+      "b": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "bDigits": "404179019075365904860654894164",
+      "digits": "404179019075365904860654894164765405563763384473204058002873",
+      "name": "the same two, asked from the other side",
+      "scannable": "AAB64BLUAenh0BQOnT07gUXf82sd1q0iHA+UKClXiBTRbz8unAZ3ceD1qbLkDngO48YD+KnKzYjkfGU5XPk="
+    },
+    {
+      "a": {
+        "keys": [
+          "AyJBYH+evdz7GjlYd5a11PMSMVBvjq3M6wopSGeGpcQ=",
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "aDigits": "402818755140383417845892724264",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0"
+      },
+      "bDigits": "765405563763384473204058002873",
+      "digits": "402818755140383417845892724264765405563763384473204058002873",
+      "name": "two devices on one side, in either order",
+      "scannable": "AAAY+7GsOZN9gls/iVyMo7++4AoO2BfoVu3vUOxmgKjRbz8unAZ3ceD1qbLkDngO48YD+KnKzYjkfGU5XPk="
+    },
+    {
+      "a": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I=",
+          "AyJBYH+evdz7GjlYd5a11PMSMVBvjq3M6wopSGeGpcQ=",
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "aDigits": "402818755140383417845892724264",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0"
+      },
+      "bDigits": "765405563763384473204058002873",
+      "digits": "402818755140383417845892724264765405563763384473204058002873",
+      "name": "a key repeated counts once",
+      "scannable": "AAAY+7GsOZN9gls/iVyMo7++4AoO2BfoVu3vUOxmgKjRbz8unAZ3ceD1qbLkDngO48YD+KnKzYjkfGU5XPk="
+    },
+    {
+      "a": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I=",
+          "AyJBYH+evdz7GjlYd5a11PMSMVBvjq3M6wopSGeGpcQ=",
+          "BSRDYoGgv979HDtaeZi31vUUM1JxkK/O7QwrSmmIp8Y="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "aDigits": "826970508348076776339429654451",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM=",
+          "BCNCYYCfvt38GzpZeJe21fQTMlFwj67N7AsqSWiHpsU=",
+          "BiVEY4KhwN/+HTxbepm41/YVNFNykbDP7g0sS2qJqMc="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0"
+      },
+      "bDigits": "499128313323838085864225679637",
+      "digits": "826970508348076776339429654451499128313323838085864225679637",
+      "name": "three devices each",
+      "scannable": "AACThQNdKcQHNQR7MuQr6kx18RI7wU9XJYnYpws2bDPorlDlmJzH2n19XUSStR7i2uwAagnvfl9wQf28v1U="
+    },
+    {
+      "a": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "ana"
+      },
+      "aDigits": "743768490698700516980849077589",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "ânia ☕"
+      },
+      "bDigits": "190806893559918895583199863881",
+      "digits": "743768490698700516980849077589190806893559918895583199863881",
+      "name": "account ids that are not UUIDs",
+      "scannable": "AAB2DoD5SHHJUEMKd8GJJIz5W+8UcmIeR6uq4ZNi9PXY3DnqqI6+zqHnwDgjUu6AZdbLtgtmfVyeQE4IJkk="
+    },
+    {
+      "a": {
+        "keys": [
+          "ASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWEo8I="
+        ],
+        "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+      },
+      "aDigits": "404179019075365904860654894164",
+      "b": {
+        "keys": [
+          "AiFAX36dvNv6GThXdpW00/IRME9ujazL6gkoR2aFpMM="
+        ],
+        "user": "63eb40fb-ff05-4efe-9b7e-5c68b6b86ec0@b.example"
+      },
+      "bDigits": "965578739207554018819443526460",
+      "digits": "404179019075365904860654894164965578739207554018819443526460",
+      "name": "someone of another instance",
+      "scannable": "AAB64BLUAenh0BQOnT07gUXf82sd1q0iHA+UKClXiBQJeFvvDVCOXzNA6ZDXR0L8XOJueTL5o1ADxioLk/w="
+    }
+  ]
+}

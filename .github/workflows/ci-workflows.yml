@@ -1,0 +1,37 @@
+# The workflows themselves: every action that isn't GitHub's own is named by a full commit,
+# never by a tag or a branch (.github/scripts/pinned-actions.sh says why), and no job of a
+# public repository, or of a fork's pull request, goes to a self-hosted runner
+# (.github/scripts/fork-runners.sh). A second or two, and only when something under
+# .github/ changes.
+name: CI (workflows)
+
+on:
+  pull_request:
+    paths:
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-workflows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  actions:
+    name: Third-party actions by commit, forks off our runners
+    # GitHub's machines in a public repository, the self-hosted Linux runners in a private one.
+    # A pull request from a fork never runs on the self-hosted runners
+    # (docs/self-hosted-runner.md, "Pull requests from forks").
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The runner's folder is shared with desktop-release.yml, which keeps
+          # desktop-native/target there between runs.
+          clean: false
+
+      - run: sh .github/scripts/pinned-actions.sh
+      - run: sh .github/scripts/fork-runners.sh

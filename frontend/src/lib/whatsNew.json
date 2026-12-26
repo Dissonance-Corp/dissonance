@@ -1,0 +1,449 @@
+[
+  {
+    "id": 20,
+    "date": "2026-12-26",
+    "items": [
+      {
+        "key": "fortress",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "date": "2026-12-25",
+    "items": [
+      {
+        "key": "macApp",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "date": "2026-12-14",
+    "items": [
+      {
+        "key": "railMenu",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "popoutSize",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "interFont",
+        "kind": "fix",
+        "on": [
+          "web"
+        ]
+      },
+      {
+        "key": "mentionPill",
+        "kind": "fix",
+        "on": [
+          "web"
+        ]
+      },
+      {
+        "key": "archiveUploads",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "removeFailed",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "mobileFriends",
+        "kind": "fix",
+        "on": [
+          "web"
+        ]
+      },
+      {
+        "key": "spoilerHide",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "offlineSignIn",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "muteWave",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "date": "2026-12-08",
+    "items": [
+      {
+        "key": "wowForeverStatus",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "date": "2026-12-02",
+    "items": [
+      {
+        "key": "friendByUsername",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "encryptionHolds",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "date": "2026-12-01",
+    "items": [
+      {
+        "key": "inviteAsks",
+        "kind": "new",
+        "on": [
+          "web"
+        ]
+      },
+      {
+        "key": "linkedImages",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "signedUpdates",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "date": "2026-12-01",
+    "items": [
+      {
+        "key": "joinedElsewhere",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "date": "2026-12-01",
+    "items": [
+      {
+        "key": "smallImageFills",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "date": "2026-12-01",
+    "items": [
+      {
+        "key": "openedImageSharp",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "date": "2026-11-29",
+    "items": [
+      {
+        "key": "profileGameIcons",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "date": "2026-11-28",
+    "items": [
+      {
+        "key": "dropFiles",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "failedStays",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "brokenImage",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "imageZoom",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "enterToType",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "date": "2026-11-26",
+    "items": [
+      {
+        "key": "liveInk",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "toastFocus",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "date": "2026-11-25",
+    "items": [
+      {
+        "key": "serverLists",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "tips",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "gameIcon",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "date": "2026-11-25",
+    "items": [
+      {
+        "key": "messageLayout",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "minimizedWindow",
+        "kind": "fix",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "cameraInList",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "date": "2026-11-24",
+    "items": [
+      {
+        "key": "alarmLook",
+        "kind": "new",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2026-11-24",
+    "items": [
+      {
+        "key": "serverNotifications",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "railDms",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "calmPhotos",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "alarm",
+        "kind": "new",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2026-11-24",
+    "items": [
+      {
+        "key": "arrivals",
+        "kind": "new",
+        "on": [
+          "desktop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "date": "2026-11-24",
+    "items": [
+      {
+        "key": "overlayChat",
+        "kind": "new",
+        "on": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "spoilerImages",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "cropPhoto",
+        "kind": "new",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      },
+      {
+        "key": "notFriends",
+        "kind": "fix",
+        "on": [
+          "web",
+          "desktop"
+        ]
+      }
+    ]
+  }
+]

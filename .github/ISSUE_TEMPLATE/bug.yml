@@ -1,0 +1,53 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please write in English if you can, and search the open issues first.
+        **Security problem?** Don't report it here: see the [security policy](https://github.com/Dissonance-Corp/dissonance/security/policy).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Web
+        - Desktop app (native)
+        - Desktop app (Electron, the older one)
+        - Android or iPhone app
+        - Server, or ./dissonance (self-hosting)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: Desktop app, in Settings → About. Server, with `./dissonance status`. Web, the browser and its version.
+      placeholder: native 0.31.1, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: |
+        Desktop app: Settings → About → "Report a problem" saves a file with recent logs. Server: `./dissonance logs`.
+        Read them before posting: take out names, addresses, messages, passwords and tokens.

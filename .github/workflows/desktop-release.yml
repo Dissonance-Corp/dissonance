@@ -1,0 +1,428 @@
+# Native desktop client (desktop-native/) releases. Tags are `native-v*`
+# — `desktop-v*` belongs to the Electron app's releases.
+#
+# - Tag `native-vX.Y.Z` → a *stable* build: Linux (.deb, .tar.gz), Windows
+#   (installer + .zip) and macOS (arm64 + x86_64 .dmg), published as a
+#   GitHub release. `native-vX.Y.Z-beta.N` (any suffix) → a *testing* build.
+# - "Run workflow" (manual) → same builds as workflow artifacts, no release
+#   (run it on a tag to rebuild that release, e.g. to add macOS).
+#
+# Where it builds (docs/self-hosted-runner.md): in a public repository, everything on
+# GitHub's machines, which are free there. In a private one, where their minutes are
+# counted (Windows ×2, macOS ×10), Windows and Linux build on the self-hosted runners
+# (the variables HOSTED_WINDOWS and HOSTED_LINUX = `true` send them to GitHub), and a tag
+# builds macOS only with RELEASE_MACOS = `true`.
+# "Run workflow" → targets "macos" / "macos-arm64" builds only that, e.g. to add macOS to a
+# release that already has Linux and Windows (the publish step adds the new
+# files; the server replaces a file it already has).
+#
+# Linux builds in an Ubuntu 22.04 container on either machine (an older glibc, so it runs
+# on older distros). The release-page job (a few seconds) runs where the Linux build does;
+# each build then publishes its own files (see the end of the build job).
+#
+# Installed apps don't read GitHub, they ask the Dissonance server they use: each build
+# job also uploads its files to the Dissonance server (secrets
+# DESKTOP_RELEASE_URL + DESKTOP_RELEASE_TOKEN, see docs/deployment.md), and
+# the apps ask the server they use for the latest version. The GitHub
+# release is for people. It stays flagged "pre-release" on purpose: the
+# Electron app's updater follows GitHub's "latest" release and would
+# otherwise try to read its `latest.yml` from a native release.
+#
+# An installed app takes a newer version only when this job signed it: the
+# server just keeps the files, and can be any instance. The key is the secret
+# DISSONANCE_UPDATE_SIGNING_KEY, and its public half is in
+# desktop-native/update-signing-keys.pub, built into the app
+# (docs/desktop-code-signing.md, "The update signature"). Without the secret
+# a tag publishes nothing to the server.
+#
+# Windows signing is optional: with the Azure Trusted Signing secrets the
+# Electron workflow uses (docs/desktop-code-signing.md), the exe and the
+# installer are signed; without them they ship unsigned (SmartScreen warns).
+name: Desktop release
+
+on:
+  push:
+    tags: ["native-v*"]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Release channel baked into the build (a stable tag is always stable)"
+        default: testing
+        type: choice
+        options: [testing, stable]
+      targets:
+        description: "What to build (macOS counts ×10 in GitHub minutes in a private repository)"
+        type: choice
+        default: linux+windows
+        options:
+          - linux+windows
+          - all
+          - macos
+          - macos-arm64
+      hosted_windows:
+        description: "Build Windows on GitHub's machines instead of the self-hosted runner (a private repository; counts ×2)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    # A tag first creates the release page; "Run workflow" skips that job.
+    needs: release-page
+    if: ${{ !cancelled() && needs.release-page.result != 'failure' }}
+    # In a public repository, a tag waits here for a maintainer's approval, and only then gets
+    # the publishing and signing secrets (docs/self-hosted-runner.md, "The release secrets").
+    # Empty: no environment ("Run workflow" on a branch publishes nothing; the free plan has
+    # no protected environments in a private repository).
+    environment: ${{ startsWith(github.ref, 'refs/tags/') && !github.event.repository.private && 'release' || '' }}
+    # GitHub's machines in a public repository; in a private one, the self-hosted runners for
+    # Windows and Linux unless asked otherwise (see the top).
+    runs-on: >-
+      ${{ matrix.kind == 'windows' && ((inputs.hosted_windows || vars.HOSTED_WINDOWS == 'true' || !github.event.repository.private) && 'windows-latest' || fromJSON('["self-hosted","Windows","X64"]'))
+      || matrix.kind == 'linux' && ((vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]'))
+      || matrix.os }}
+    # Empty: no container (Windows, macOS).
+    container: ${{ matrix.kind == 'linux' && 'ubuntu:22.04' || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS on every tag of a public repository; in a private one only with RELEASE_MACOS
+        # or when "Run workflow" asks for it (see the top).
+        include: >-
+          ${{ fromJSON(
+            inputs.targets == 'macos-arm64' && '[
+          {"name":"macos-arm64","os":"macos-15","target":"aarch64-apple-darwin","kind":"macos"}
+          ]' || inputs.targets == 'macos' && '[
+          {"name":"macos-arm64","os":"macos-15","target":"aarch64-apple-darwin","kind":"macos"},
+          {"name":"macos-x86_64","os":"macos-15","target":"x86_64-apple-darwin","kind":"macos"}
+          ]' || (inputs.targets == 'all' || github.event_name == 'push' && (vars.RELEASE_MACOS == 'true' || !github.event.repository.private)) && '[
+          {"name":"linux-x86_64","os":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu","kind":"linux"},
+          {"name":"windows-x86_64","os":"windows-latest","target":"x86_64-pc-windows-msvc","kind":"windows"},
+          {"name":"macos-arm64","os":"macos-15","target":"aarch64-apple-darwin","kind":"macos"},
+          {"name":"macos-x86_64","os":"macos-15","target":"x86_64-apple-darwin","kind":"macos"}
+          ]' || '[
+          {"name":"linux-x86_64","os":"ubuntu-22.04","target":"x86_64-unknown-linux-gnu","kind":"linux"},
+          {"name":"windows-x86_64","os":"windows-latest","target":"x86_64-pc-windows-msvc","kind":"windows"}
+          ]') }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop-native
+    env:
+      CARGO_TERM_COLOR: always
+      AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+    steps:
+      - name: Linux container base
+        if: matrix.kind == 'linux'
+        working-directory: .
+        run: |
+          # Brazilian mirror: archive.ubuntu.com is often unreachable over IPv4
+          # from the self-hosted runner (and the container has no IPv6).
+          sed -i 's|http://archive.ubuntu.com|http://br.archive.ubuntu.com|g' /etc/apt/sources.list
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends             sudo git curl wget ca-certificates gnupg build-essential file xz-utils
+          # Outside the checkout (other workflows' checkouts clean it) and
+          # outside the container (gone after the job): a self-hosted runner
+          # keeps Rust, cargo-deb and target/ between runs.
+          keep="$RUNNER_WORKSPACE/native-linux"
+          mkdir -p "$keep"
+          {
+            echo "CARGO_HOME=$keep/cargo"
+            echo "RUSTUP_HOME=$keep/rustup"
+            echo "CARGO_TARGET_DIR=$keep/target"
+          } >> "$GITHUB_ENV"
+          echo "$keep/cargo/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # build.rs reads the commit
+          # A self-hosted runner keeps target/ between runs (fast rebuilds).
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Release channel
+        run: |
+          if [[ "${{ github.ref_name }}" =~ ^native-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            channel=stable
+          else
+            channel="${{ inputs.channel }}"
+            channel="${channel:-testing}"
+          fi
+          echo "DISSONANCE_CHANNEL=$channel" >> "$GITHUB_ENV"
+          echo "channel: $channel"
+
+      # By commit, like every action that isn't GitHub's own (.github/scripts/pinned-actions.sh).
+      # For this one the commit must be in the history of `master` (others are
+      # garbage-collected, its README says), and the toolchain is named here: it
+      # was the `stable` branch that chose it.
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master, 2026-11-15
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+
+      - name: Trim the kept build folder (self-hosted)
+        # A self-hosted runner keeps target/ between runs, and Cargo never removes
+        # anything from it: every version leaves another copy of this workspace's
+        # binaries (the version is part of their hash, and one test binary is
+        # ~700 MB), and every new Rust another copy of everything. It had grown to
+        # 170 GB on Linux and 95 GB on Windows. Dependencies stay, so builds stay fast.
+        if: runner.environment == 'self-hosted'
+        run: |
+          target="${CARGO_TARGET_DIR:-target}"
+          [ -d "$target" ] || exit 0
+          rust="$(rustc -vV)"
+          stamp="$target/.dissonance-rustc"
+          if [ -f "$stamp" ] && [ "$(cat "$stamp")" != "$rust" ]; then
+            echo "New Rust: the build folder starts over."
+            rm -rf "$target"
+          else
+            # Integration tests and examples are named after their files, not the crates.
+            tests=""
+            for f in crates/*/tests/*.rs crates/*/examples/*.rs; do
+              n="$(basename "$f" .rs)"
+              tests="$tests ${n//-/_}"
+            done
+            for p in "$target"/debug "$target"/release "$target"/*/debug "$target"/*/release; do
+              [ -d "$p" ] || continue
+              rm -rf "$p"/incremental "$p"/examples \
+                "$p"/deps/dissonance* "$p"/deps/libdissonance* \
+                "$p"/.fingerprint/dissonance* "$p"/build/dissonance*
+              # Only their executables (name + 16-character hash), never a dependency's lib.
+              for n in $tests; do
+                rm -f "$p"/deps/"$n"-???????????????? "$p"/deps/"$n"-????????????????.*
+              done
+            done
+          fi
+          mkdir -p "$target"
+          echo "$rust" > "$stamp"
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        # A self-hosted runner keeps its own target/.
+        if: runner.environment == 'github-hosted'
+        with:
+          workspaces: desktop-native
+          key: ${{ matrix.target }}
+
+      - name: Linux build dependencies
+        if: matrix.kind == 'linux'
+        run: |
+          # LiveKit's prebuilt libwebrtc ships a hermetic libc++ that needs
+          # clang >= 21 (Ubuntu 22.04 has 14): official LLVM apt repo.
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc >/dev/null
+          echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-21 main" | sudo tee /etc/apt/sources.list.d/llvm-21.list
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config clang-21 libclang-21-dev lld-21 \
+            libglib2.0-dev libgtk-3-dev libdbus-1-dev libasound2-dev \
+            libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev \
+            libgl1-mesa-dev libdrm-dev libgbm-dev libv4l-dev
+          command -v cargo-deb >/dev/null || cargo install cargo-deb --locked
+          echo "CC=clang-21" >> "$GITHUB_ENV"
+          echo "CXX=clang++-21" >> "$GITHUB_ENV"
+          echo "LIBCLANG_PATH=/usr/lib/llvm-21/lib" >> "$GITHUB_ENV"
+
+      # The small ffmpeg that plays video attachments (packaging/ffmpeg): built
+      # once per ffmpeg version by the "ffmpeg helper" workflow, downloaded here
+      # next to where the binary will be. From there the tests that decode
+      # video use it, the Windows signing step signs it with the app, and
+      # package.sh puts it in every package.
+      - name: Video helper
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          dir="${CARGO_TARGET_DIR:-target}/${{ matrix.target }}/release"
+          kind=${{ matrix.kind }}
+          # macOS has one helper per chip (aarch64, x86_64).
+          if [ "$kind" = macos ]; then kind="macos-$(echo ${{ matrix.target }} | cut -d- -f1)"; fi
+          packaging/ffmpeg/fetch.sh "$kind" "$dir"
+          helper="$(cd "$dir" && pwd)/dissonance-ffmpeg"
+          if [ "${{ matrix.kind }}" = windows ]; then helper="$(cygpath -w "$helper.exe")"; fi
+          echo "DISSONANCE_FFMPEG=$helper" >> "$GITHUB_ENV"
+
+      - name: Unit tests
+        # Native-target only (the live E2E suites are #[ignore]d).
+        # On Windows at most 2 crates at a time: each E2E test binary links all of LiveKit,
+        # and many linking at once ran the self-hosted runner out of memory ("out of memory",
+        # "paging file is too small") in native-v0.12.0 and v0.12.1.
+        if: matrix.target != 'x86_64-apple-darwin'
+        env:
+          # No debug information in the test binaries: a dozen of them link all of LiveKit,
+          # and on GitHub's Linux machine the linker died with "Bus error" in native-v0.31.0
+          # (most likely a full disk: even without it only 4.9 GB of 72 were left). A failed
+          # assertion still says its file and line.
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+        run: |
+          cargo test --workspace --target ${{ matrix.target }} ${{ matrix.kind == 'windows' && '--jobs 2' || '' }}
+          df -h .
+
+      - name: Build
+        run: cargo build --release -p dissonance --target ${{ matrix.target }}
+
+      - name: Sign the exe (Azure Trusted Signing, optional)
+        if: matrix.kind == 'windows' && env.AZURE_SIGNING_ENDPOINT != ''
+        uses: azure/trusted-signing-action@1d365fec12862c4aa68fcac418143d73f0cea293 # v0.5.11
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ secrets.AZURE_SIGNING_PROFILE }}
+          files-folder: desktop-native/target/${{ matrix.target }}/release
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      - name: Unsigned Windows build
+        if: matrix.kind == 'windows' && env.AZURE_SIGNING_ENDPOINT == ''
+        run: echo "::warning::Azure Trusted Signing secrets not set; the Windows exe and installer ship unsigned (SmartScreen warns on first run)."
+
+      - name: NSIS (Windows installer)
+        if: matrix.kind == 'windows'
+        run: |
+          # Not on the runner's PATH (and not on every image at all).
+          if ! command -v makensis >/dev/null 2>&1; then
+            for d in "/c/Program Files (x86)/NSIS" "/c/Program Files/NSIS"; do
+              [ -x "$d/makensis.exe" ] && break
+            done
+            if [ ! -x "$d/makensis.exe" ]; then
+              choco install nsis -y --no-progress
+              d="/c/Program Files (x86)/NSIS"
+            fi
+            echo "$d" >> "$GITHUB_PATH"
+          fi
+
+      - name: Fresh dist
+        # Self-hosted runs keep the folder: old versions must not ship again.
+        run: rm -rf dist
+
+      - name: Package
+        env:
+          # A release without the Windows installer is useless to the updater.
+          REQUIRE_INSTALLER: ${{ matrix.kind == 'windows' && '1' || '' }}
+          # Nor one whose videos don't play in the app.
+          REQUIRE_HELPER: '1'
+        run: packaging/package.sh ${{ matrix.kind }} ${{ matrix.target }}
+
+      - name: Sign the installer (Azure Trusted Signing, optional)
+        if: matrix.kind == 'windows' && env.AZURE_SIGNING_ENDPOINT != ''
+        uses: azure/trusted-signing-action@1d365fec12862c4aa68fcac418143d73f0cea293 # v0.5.11
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          trusted-signing-account-name: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ secrets.AZURE_SIGNING_PROFILE }}
+          files-folder: desktop-native/dist
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+
+      # A tag publishes straight from here: to the Dissonance server (what
+      # installed apps read) and to the GitHub release page. No workflow
+      # artifacts in between: they count against the free plan's Actions
+      # storage (0.5 GB, summed over the month), which blocked 0.7.0. Release
+      # files don't count. A platform that fails doesn't hold the others back.
+      - name: Publish to the Dissonance server
+        if: startsWith(github.ref, 'refs/tags/native-v')
+        env:
+          DESKTOP_RELEASE_URL: ${{ secrets.DESKTOP_RELEASE_URL }}
+          DESKTOP_RELEASE_TOKEN: ${{ secrets.DESKTOP_RELEASE_TOKEN }}
+          # What says these files are the project's: read by `sign-update` from the
+          # environment, never written anywhere.
+          DISSONANCE_UPDATE_SIGNING_KEY: ${{ secrets.DISSONANCE_UPDATE_SIGNING_KEY }}
+        run: |
+          ls -l dist
+          if [ -z "$DESKTOP_RELEASE_URL" ] || [ -z "$DESKTOP_RELEASE_TOKEN" ]; then
+            echo "::warning::DESKTOP_RELEASE_URL / DESKTOP_RELEASE_TOKEN not set: installed apps won't see this version."
+            exit 0
+          fi
+          # Installed apps take only a build signed with a key they carry. Published
+          # unsigned, this version would sit on the server and reach nobody, with no
+          # error anywhere: so nothing is published without the key.
+          if [ -z "$DISSONANCE_UPDATE_SIGNING_KEY" ]; then
+            echo "::error::The DISSONANCE_UPDATE_SIGNING_KEY secret is not set: this version can't be signed, and installed apps would not take it. See docs/desktop-code-signing.md, \"The update signature\"."
+            exit 1
+          fi
+          cargo build --release -p dissonance-release-sig --bin sign-update --target ${{ matrix.target }}
+          signer="${CARGO_TARGET_DIR:-target}/${{ matrix.target }}/release/sign-update"
+          if [ -f "$signer.exe" ]; then signer="$signer.exe"; fi
+          version="${GITHUB_REF_NAME#native-v}"
+          for f in dist/*; do
+            name="$(basename "$f")"
+            case "$name" in
+              *-windows-x86_64-setup.exe) platform=windows-x86_64; kind=installer ;;
+              *-windows-x86_64.zip)       platform=windows-x86_64; kind=archive ;;
+              *-macos-aarch64.dmg)        platform=macos-aarch64;  kind=installer ;;
+              *-macos-x86_64.dmg)         platform=macos-x86_64;   kind=installer ;;
+              *.deb)                      platform=linux-x86_64;   kind=package ;;
+              *-linux-x86_64.tar.gz)      platform=linux-x86_64;   kind=archive ;;
+              *) echo "skipping $name"; continue ;;
+            esac
+            sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            # It fails, and so does the job, when the key is not one the apps carry.
+            signature="$("$signer" sign "$version" "$platform" "$kind" "$f")"
+            curl -fsS -o /dev/null -H "X-Release-Token: $DESKTOP_RELEASE_TOKEN" \
+              -F client=native -F "version=$version" -F "platform=$platform" -F "kind=$kind" \
+              -F "sha256=$sha" --form-string "signature=$signature" -F "file=@$f" \
+              "${DESKTOP_RELEASE_URL%/}/api/desktop/releases"
+            echo "published $name ($platform, $kind), signed"
+          done
+
+      # The page itself is created by the release-page job, before the builds
+      # (two builds creating it at once could make two releases).
+      - name: Add the files to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/native-v')
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          prerelease: true
+          fail_on_unmatched_files: true
+          files: desktop-native/dist/*
+
+      # "Run workflow" without a tag: the files only exist as artifacts (which
+      # need room in the Actions storage quota).
+      - uses: actions/upload-artifact@v7
+        if: ${{ !startsWith(github.ref, 'refs/tags/native-v') }}
+        with:
+          name: dissonance-${{ matrix.name }}
+          path: desktop-native/dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+      # The container runs as root, so the checkout and native-linux/ end up
+      # owned by root. The next workflow on this runner (E2E, which keeps the
+      # folder) then can't write to .git/config. Hand everything back to the
+      # runner's user, read from the work folder the runner itself created.
+      - name: Give the runner folder back to its user
+        if: always() && matrix.kind == 'linux' && runner.environment == 'self-hosted'
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"
+
+  release-page:
+    name: Release page
+    if: startsWith(github.ref, 'refs/tags/native-v')
+    # On the same machine as the Linux build.
+    runs-on: ${{ (vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    steps:
+      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        with:
+          # Always flagged pre-release: see the note at the top of this file.
+          prerelease: true
+          name: ${{ contains(github.ref_name, '-') && format('Dissonance native {0} (testing)', github.ref_name) || format('Dissonance {0}', github.ref_name) }}
+          generate_release_notes: true
+          body: |
+            **Windows:** run `dissonance-*-windows-x86_64-setup.exe` (per-user install, no admin; the app updates itself from here on).
+            The `.zip` is the portable build. **macOS** (when built): open the `.dmg` for your chip (Apple Silicon = aarch64), drag the app to
+            Applications and open it; the first time, allow it in System Settings → Privacy & Security → Open Anyway (not notarized). **Linux:** `.deb`, or the `.tar.gz` with its `install.sh`.
+
+            A testing build (version with a suffix) is only offered to testing builds of the app.

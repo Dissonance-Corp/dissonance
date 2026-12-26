@@ -1,0 +1,979 @@
+{
+  "poll.addOption": {
+    "pt-BR": "Adicionar opção",
+    "en": "Add option",
+    "es": "Añadir opción",
+    "de": "Option hinzufügen",
+    "zh-CN": "添加选项",
+    "ru": "Добавить вариант",
+    "ja": "選択肢を追加",
+    "ko": "선택지 추가",
+    "hi": "विकल्प जोड़ें"
+  },
+  "poll.addSuggestion": {
+    "pt-BR": "Adicionar sugestão",
+    "en": "Add suggestion",
+    "es": "Añadir sugerencia",
+    "de": "Vorschlag hinzufügen",
+    "zh-CN": "添加建议",
+    "ru": "Добавить предложение",
+    "ja": "提案を追加",
+    "ko": "제안 추가",
+    "hi": "सुझाव जोड़ें"
+  },
+  "poll.allowComments": {
+    "pt-BR": "Habilitar comentários dentro da enquete",
+    "en": "Enable comments inside the poll",
+    "es": "Activar comentarios en la encuesta",
+    "de": "Kommentare in der Umfrage erlauben",
+    "zh-CN": "允许在投票内评论",
+    "ru": "Включить комментарии в опросе",
+    "ja": "投票内のコメントを有効にする",
+    "ko": "투표 안에서 댓글 허용",
+    "hi": "पोल में टिप्पणियाँ चालू करें"
+  },
+  "poll.allowSuggestions": {
+    "pt-BR": "Permitir que participantes sugiram outros horários ou opções",
+    "en": "Allow suggestions of other times or options",
+    "es": "Permitir sugerir otros horarios u opciones",
+    "de": "Vorschläge für andere Zeiten oder Optionen erlauben",
+    "zh-CN": "允许参与者建议其他时间或选项",
+    "ru": "Разрешить предлагать другое время или варианты",
+    "ja": "ほかの時間や選択肢の提案を許可",
+    "ko": "다른 시간이나 선택지 제안 허용",
+    "hi": "दूसरे समय या विकल्प सुझाने दें"
+  },
+  "poll.at": {
+    "pt-BR": "{date} às {time}",
+    "en": "{date} at {time}",
+    "es": "{date} a las {time}",
+    "de": "{date} um {time}",
+    "zh-CN": "{date} {time}",
+    "ru": "{date} в {time}",
+    "ja": "{date} {time}",
+    "ko": "{date} {time}",
+    "hi": "{date}, {time} बजे"
+  },
+  "poll.by": {
+    "pt-BR": "Enquete de {name}",
+    "en": "Poll by {name}",
+    "es": "Encuesta de {name}",
+    "de": "Umfrage von {name}",
+    "zh-CN": "{name} 发起的投票",
+    "ru": "Опрос от {name}",
+    "ja": "{name} の投票",
+    "ko": "{name}님의 투표",
+    "hi": "{name} का पोल"
+  },
+  "poll.changeEnd": {
+    "pt-BR": "Clique para alterar data e horário de encerramento",
+    "en": "Click to change when voting closes",
+    "es": "Haz clic para cambiar cuándo se cierra",
+    "de": "Klicken, um das Ende zu ändern",
+    "zh-CN": "点击修改截止时间",
+    "ru": "Нажмите, чтобы изменить время окончания",
+    "ja": "クリックして締め切り日時を変更",
+    "ko": "클릭해서 마감 시간 바꾸기",
+    "hi": "बंद होने का समय बदलने के लिए क्लिक करें"
+  },
+  "poll.close": {
+    "pt-BR": "Encerrar",
+    "en": "Close",
+    "es": "Cerrar",
+    "de": "Beenden",
+    "zh-CN": "结束",
+    "ru": "Завершить",
+    "ja": "締め切る",
+    "ko": "마감",
+    "hi": "बंद करें"
+  },
+  "poll.closeIn": {
+    "pt-BR": "Encerrar votação em",
+    "en": "Close voting in",
+    "es": "Cerrar la votación en",
+    "de": "Abstimmung endet in",
+    "zh-CN": "投票截止于",
+    "ru": "Завершить голосование через",
+    "ja": "投票の締め切り",
+    "ko": "투표 마감",
+    "hi": "वोटिंग बंद होगी"
+  },
+  "poll.closeVoting": {
+    "pt-BR": "Encerrar votação",
+    "en": "Close voting",
+    "es": "Cerrar la votación",
+    "de": "Abstimmung beenden",
+    "zh-CN": "结束投票",
+    "ru": "Завершить голосование",
+    "ja": "投票を締め切る",
+    "ko": "투표 마감",
+    "hi": "वोटिंग बंद करें"
+  },
+  "poll.closed": {
+    "pt-BR": "Encerrada",
+    "en": "Closed",
+    "es": "Cerrada",
+    "de": "Beendet",
+    "zh-CN": "已结束",
+    "ru": "Завершён",
+    "ja": "終了",
+    "ko": "마감",
+    "hi": "बंद"
+  },
+  "poll.commentPlaceholder": {
+    "pt-BR": "Comentar nesta enquete...",
+    "en": "Comment on this poll…",
+    "es": "Comenta en esta encuesta…",
+    "de": "Diese Umfrage kommentieren…",
+    "zh-CN": "评论这个投票…",
+    "ru": "Комментировать опрос…",
+    "ja": "この投票にコメント…",
+    "ko": "이 투표에 댓글 달기…",
+    "hi": "इस पोल पर टिप्पणी करें…"
+  },
+  "poll.commentsOff": {
+    "pt-BR": "Comentários desabilitados",
+    "en": "Comments turned off",
+    "es": "Comentarios desactivados",
+    "de": "Kommentare deaktiviert",
+    "zh-CN": "评论已关闭",
+    "ru": "Комментарии отключены",
+    "ja": "コメントはオフです",
+    "ko": "댓글 꺼짐",
+    "hi": "टिप्पणियाँ बंद"
+  },
+  "poll.comments_few": {
+    "ru": "{count} комментария"
+  },
+  "poll.comments_many": {
+    "ru": "{count} комментариев"
+  },
+  "poll.comments_one": {
+    "pt-BR": "{count} comentário",
+    "en": "{count} comment",
+    "es": "{count} comentario",
+    "de": "{count} Kommentar",
+    "ru": "{count} комментарий",
+    "hi": "{count} टिप्पणी"
+  },
+  "poll.comments_other": {
+    "pt-BR": "{count} comentários",
+    "en": "{count} comments",
+    "es": "{count} comentarios",
+    "de": "{count} Kommentare",
+    "zh-CN": "{count} 条评论",
+    "ru": "{count} комментариев",
+    "ja": "{count} 件のコメント",
+    "ko": "댓글 {count}개",
+    "hi": "{count} टिप्पणियाँ"
+  },
+  "poll.comments_zero": {
+    "pt-BR": "{count} comentários"
+  },
+  "poll.createFirst": {
+    "pt-BR": "Criar a primeira enquete",
+    "en": "Create the first poll",
+    "es": "Crear la primera encuesta",
+    "de": "Erste Umfrage erstellen",
+    "zh-CN": "创建第一个投票",
+    "ru": "Создать первый опрос",
+    "ja": "最初の投票を作成",
+    "ko": "첫 투표 만들기",
+    "hi": "पहला पोल बनाएँ"
+  },
+  "poll.creating": {
+    "pt-BR": "Criando...",
+    "en": "Creating…",
+    "es": "Creando…",
+    "de": "Wird erstellt…",
+    "zh-CN": "正在创建…",
+    "ru": "Создание…",
+    "ja": "作成中…",
+    "ko": "만드는 중…",
+    "hi": "बना रहे हैं…"
+  },
+  "poll.days_few": {
+    "ru": "{count} дня"
+  },
+  "poll.days_many": {
+    "ru": "{count} дней"
+  },
+  "poll.days_one": {
+    "pt-BR": "{count} dia",
+    "en": "{count} day",
+    "es": "{count} día",
+    "de": "{count} Tag",
+    "ru": "{count} день",
+    "hi": "{count} दिन"
+  },
+  "poll.days_other": {
+    "pt-BR": "{count} dias",
+    "en": "{count} days",
+    "es": "{count} días",
+    "de": "{count} Tage",
+    "zh-CN": "{count} 天",
+    "ru": "{count} дней",
+    "ja": "{count} 日",
+    "ko": "{count}일",
+    "hi": "{count} दिन"
+  },
+  "poll.days_zero": {
+    "pt-BR": "{count} dias"
+  },
+  "poll.delete": {
+    "pt-BR": "Excluir enquete",
+    "en": "Delete poll",
+    "es": "Eliminar encuesta",
+    "de": "Umfrage löschen",
+    "zh-CN": "删除投票",
+    "ru": "Удалить опрос",
+    "ja": "投票を削除",
+    "ko": "투표 삭제",
+    "hi": "पोल हटाएँ"
+  },
+  "poll.discussion": {
+    "pt-BR": "Discussão da enquete",
+    "en": "Poll discussion",
+    "es": "Debate de la encuesta",
+    "de": "Diskussion zur Umfrage",
+    "zh-CN": "投票讨论",
+    "ru": "Обсуждение опроса",
+    "ja": "投票のディスカッション",
+    "ko": "투표 토론",
+    "hi": "पोल पर चर्चा"
+  },
+  "poll.discussionCount": {
+    "pt-BR": "Discussão da enquete · {n}",
+    "en": "Poll discussion · {n}",
+    "es": "Debate de la encuesta · {n}",
+    "de": "Diskussion zur Umfrage · {n}",
+    "zh-CN": "投票讨论 · {n}",
+    "ru": "Обсуждение опроса · {n}",
+    "ja": "投票のディスカッション · {n}",
+    "ko": "투표 토론 · {n}",
+    "hi": "पोल पर चर्चा · {n}"
+  },
+  "poll.empty.all": {
+    "pt-BR": "Nenhuma enquete criada ainda.",
+    "en": "No polls yet.",
+    "es": "Aún no hay encuestas.",
+    "de": "Noch keine Umfragen.",
+    "zh-CN": "还没有投票。",
+    "ru": "Опросов пока нет.",
+    "ja": "投票はまだありません。",
+    "ko": "아직 투표가 없어요.",
+    "hi": "अभी कोई पोल नहीं।"
+  },
+  "poll.empty.closed": {
+    "pt-BR": "Nenhuma enquete encerrada.",
+    "en": "No closed polls.",
+    "es": "No hay encuestas cerradas.",
+    "de": "Keine beendeten Umfragen.",
+    "zh-CN": "没有已结束的投票。",
+    "ru": "Нет завершённых опросов.",
+    "ja": "終了した投票はありません。",
+    "ko": "마감된 투표가 없어요.",
+    "hi": "कोई बंद पोल नहीं।"
+  },
+  "poll.empty.open": {
+    "pt-BR": "Nenhuma enquete aberta no momento.",
+    "en": "No open polls right now.",
+    "es": "No hay encuestas abiertas ahora.",
+    "de": "Gerade keine offenen Umfragen.",
+    "zh-CN": "目前没有进行中的投票。",
+    "ru": "Сейчас нет открытых опросов.",
+    "ja": "受付中の投票はありません。",
+    "ko": "지금 진행 중인 투표가 없어요.",
+    "hi": "अभी कोई खुला पोल नहीं।"
+  },
+  "poll.filter.all": {
+    "pt-BR": "Todas",
+    "en": "All",
+    "es": "Todas",
+    "de": "Alle",
+    "zh-CN": "全部",
+    "ru": "Все",
+    "ja": "すべて",
+    "ko": "전체",
+    "hi": "सभी"
+  },
+  "poll.filter.closed": {
+    "pt-BR": "Encerradas",
+    "en": "Closed",
+    "es": "Cerradas",
+    "de": "Beendet",
+    "zh-CN": "已结束",
+    "ru": "Завершённые",
+    "ja": "終了",
+    "ko": "마감",
+    "hi": "बंद"
+  },
+  "poll.filter.open": {
+    "pt-BR": "Abertas",
+    "en": "Open",
+    "es": "Abiertas",
+    "de": "Offen",
+    "zh-CN": "进行中",
+    "ru": "Открытые",
+    "ja": "受付中",
+    "ko": "진행 중",
+    "hi": "खुले"
+  },
+  "poll.filterAria": {
+    "pt-BR": "Filtrar enquetes",
+    "en": "Filter polls",
+    "es": "Filtrar encuestas",
+    "de": "Umfragen filtern",
+    "zh-CN": "筛选投票",
+    "ru": "Фильтр опросов",
+    "ja": "投票を絞り込む",
+    "ko": "투표 필터",
+    "hi": "पोल फ़िल्टर करें"
+  },
+  "poll.hours_few": {
+    "ru": "{count} часа"
+  },
+  "poll.hours_many": {
+    "ru": "{count} часов"
+  },
+  "poll.hours_one": {
+    "pt-BR": "{count} hora",
+    "en": "{count} hour",
+    "es": "{count} hora",
+    "de": "{count} Stunde",
+    "ru": "{count} час",
+    "hi": "{count} घंटा"
+  },
+  "poll.hours_other": {
+    "pt-BR": "{count} horas",
+    "en": "{count} hours",
+    "es": "{count} horas",
+    "de": "{count} Stunden",
+    "zh-CN": "{count} 小时",
+    "ru": "{count} часов",
+    "ja": "{count} 時間",
+    "ko": "{count}시간",
+    "hi": "{count} घंटे"
+  },
+  "poll.hours_zero": {
+    "pt-BR": "{count} horas"
+  },
+  "poll.loadFailed": {
+    "pt-BR": "Não foi possível carregar as enquetes. Tente novamente em instantes.",
+    "en": "Couldn't load the polls. Try again in a moment.",
+    "es": "No se pudieron cargar las encuestas. Inténtalo de nuevo en un momento.",
+    "de": "Die Umfragen konnten nicht geladen werden. Versuch es gleich noch einmal.",
+    "zh-CN": "无法加载投票。请稍后再试。",
+    "ru": "Не удалось загрузить опросы. Попробуйте чуть позже.",
+    "ja": "投票を読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "ko": "투표를 불러오지 못했어요. 잠시 후 다시 해 보세요.",
+    "hi": "पोल लोड नहीं हो सके। थोड़ी देर में फिर कोशिश करें।"
+  },
+  "poll.loading": {
+    "pt-BR": "Carregando enquete...",
+    "en": "Loading poll…",
+    "es": "Cargando encuesta…",
+    "de": "Umfrage wird geladen…",
+    "zh-CN": "正在加载投票…",
+    "ru": "Загрузка опроса…",
+    "ja": "投票を読み込み中…",
+    "ko": "투표 불러오는 중…",
+    "hi": "पोल लोड हो रहा है…"
+  },
+  "poll.loadingList": {
+    "pt-BR": "Carregando enquetes...",
+    "en": "Loading polls…",
+    "es": "Cargando encuestas…",
+    "de": "Umfragen werden geladen…",
+    "zh-CN": "正在加载投票…",
+    "ru": "Загрузка опросов…",
+    "ja": "投票を読み込み中…",
+    "ko": "투표 불러오는 중…",
+    "hi": "पोल लोड हो रहे हैं…"
+  },
+  "poll.minOptions": {
+    "pt-BR": "A enquete precisa de no mínimo 2 opções.",
+    "en": "A poll needs at least 2 options.",
+    "es": "La encuesta necesita al menos 2 opciones.",
+    "de": "Eine Umfrage braucht mindestens 2 Optionen.",
+    "zh-CN": "投票至少需要 2 个选项。",
+    "ru": "В опросе должно быть не меньше 2 вариантов.",
+    "ja": "投票には 2 つ以上の選択肢が必要です。",
+    "ko": "투표에는 선택지가 2개 이상 필요해요.",
+    "hi": "पोल में कम से कम 2 विकल्प चाहिए।"
+  },
+  "poll.months_few": {
+    "ru": "{count} месяца"
+  },
+  "poll.months_many": {
+    "ru": "{count} месяцев"
+  },
+  "poll.months_one": {
+    "pt-BR": "{count} mês",
+    "en": "{count} month",
+    "es": "{count} mes",
+    "de": "{count} Monat",
+    "ru": "{count} месяц",
+    "hi": "{count} महीना"
+  },
+  "poll.months_other": {
+    "pt-BR": "{count} meses",
+    "en": "{count} months",
+    "es": "{count} meses",
+    "de": "{count} Monate",
+    "zh-CN": "{count} 个月",
+    "ru": "{count} месяцев",
+    "ja": "{count} か月",
+    "ko": "{count}개월",
+    "hi": "{count} महीने"
+  },
+  "poll.months_zero": {
+    "pt-BR": "{count} meses"
+  },
+  "poll.multiple": {
+    "pt-BR": "Permitir votar em mais de uma opção",
+    "en": "Allow voting for more than one option",
+    "es": "Permitir votar más de una opción",
+    "de": "Mehrere Optionen wählbar",
+    "zh-CN": "允许多选",
+    "ru": "Разрешить несколько вариантов",
+    "ja": "複数の選択肢への投票を許可",
+    "ko": "여러 선택지에 투표 허용",
+    "hi": "एक से ज़्यादा विकल्प पर वोट करने दें"
+  },
+  "poll.needOptions": {
+    "pt-BR": "Adicione pelo menos 2 opções válidas para votação.",
+    "en": "Add at least 2 options to vote on.",
+    "es": "Añade al menos 2 opciones válidas.",
+    "de": "Füge mindestens 2 Optionen hinzu.",
+    "zh-CN": "请至少添加 2 个有效选项。",
+    "ru": "Добавьте хотя бы 2 варианта для голосования.",
+    "ja": "投票の選択肢を 2 つ以上追加してください。",
+    "ko": "투표할 선택지를 2개 이상 추가하세요.",
+    "hi": "वोट के लिए कम से कम 2 विकल्प जोड़ें।"
+  },
+  "poll.needTitle": {
+    "pt-BR": "Por favor, informe o título da enquete.",
+    "en": "Give the poll a title.",
+    "es": "Ponle un título a la encuesta.",
+    "de": "Gib der Umfrage einen Titel.",
+    "zh-CN": "请填写投票标题。",
+    "ru": "Укажите название опроса.",
+    "ja": "投票のタイトルを入力してください。",
+    "ko": "투표 제목을 입력하세요.",
+    "hi": "पोल का शीर्षक दें।"
+  },
+  "poll.new": {
+    "pt-BR": "Nova enquete",
+    "en": "New poll",
+    "es": "Nueva encuesta",
+    "de": "Neue Umfrage",
+    "zh-CN": "新投票",
+    "ru": "Новый опрос",
+    "ja": "新しい投票",
+    "ko": "새 투표",
+    "hi": "नया पोल"
+  },
+  "poll.noComments": {
+    "pt-BR": "Nenhum comentário ainda. Inicie a discussão sobre esta enquete!",
+    "en": "No comments yet. Start the discussion!",
+    "es": "Aún no hay comentarios. ¡Empieza el debate!",
+    "de": "Noch keine Kommentare. Starte die Diskussion!",
+    "zh-CN": "还没有评论。来开始讨论吧！",
+    "ru": "Комментариев пока нет. Начните обсуждение!",
+    "ja": "まだコメントはありません。話し合いを始めましょう！",
+    "ko": "아직 댓글이 없어요. 토론을 시작해 보세요!",
+    "hi": "अभी कोई टिप्पणी नहीं। चर्चा शुरू करें!"
+  },
+  "poll.noDeadline": {
+    "pt-BR": "Sem prazo",
+    "en": "No deadline",
+    "es": "Sin plazo",
+    "de": "Ohne Frist",
+    "zh-CN": "无截止时间",
+    "ru": "Без срока",
+    "ja": "期限なし",
+    "ko": "기한 없음",
+    "hi": "कोई समय-सीमा नहीं"
+  },
+  "poll.open": {
+    "pt-BR": "Aberta",
+    "en": "Open",
+    "es": "Abierta",
+    "de": "Offen",
+    "zh-CN": "进行中",
+    "ru": "Открыт",
+    "ja": "受付中",
+    "ko": "진행 중",
+    "hi": "खुला"
+  },
+  "poll.openPicker": {
+    "pt-BR": "Abrir seletor de data e hora",
+    "en": "Open the date and time picker",
+    "es": "Abrir selector de fecha y hora",
+    "de": "Datums- und Zeitauswahl öffnen",
+    "zh-CN": "打开日期时间选择器",
+    "ru": "Открыть выбор даты и времени",
+    "ja": "日時の選択を開く",
+    "ko": "날짜·시간 선택 열기",
+    "hi": "तारीख़ और समय चुनने वाला खोलें"
+  },
+  "poll.openPoll": {
+    "pt-BR": "Abrir enquete",
+    "en": "Open poll",
+    "es": "Abrir encuesta",
+    "de": "Umfrage öffnen",
+    "zh-CN": "打开投票",
+    "ru": "Открыть опрос",
+    "ja": "投票を開く",
+    "ko": "투표 열기",
+    "hi": "पोल खोलें"
+  },
+  "poll.optionPlaceholder": {
+    "pt-BR": "Opção {n} (ex: {example})",
+    "en": "Option {n} (e.g. {example})",
+    "es": "Opción {n} (ej.: {example})",
+    "de": "Option {n} (z. B. {example})",
+    "zh-CN": "选项 {n}（例如：{example}）",
+    "ru": "Вариант {n} (например: {example})",
+    "ja": "選択肢 {n}（例: {example}）",
+    "ko": "선택지 {n} (예: {example})",
+    "hi": "विकल्प {n} (जैसे: {example})"
+  },
+  "poll.optionsHint": {
+    "pt-BR": "Digite ou use o relógio para escolher data/hora",
+    "en": "Type, or use the clock to pick a date and time",
+    "es": "Escribe o usa el reloj para elegir fecha y hora",
+    "de": "Tippe oder nutze die Uhr für Datum und Uhrzeit",
+    "zh-CN": "输入，或用时钟选择日期和时间",
+    "ru": "Введите или выберите дату и время по часам",
+    "ja": "入力するか時計で日時を選択",
+    "ko": "입력하거나 시계로 날짜와 시간을 고르세요",
+    "hi": "लिखें या घड़ी से तारीख़ और समय चुनें"
+  },
+  "poll.optionsHintShort": {
+    "pt-BR": "um horário, um lugar, um jogo…",
+    "en": "a time, a place, a game…",
+    "es": "una hora, un lugar, un juego…",
+    "de": "eine Zeit, ein Ort, ein Spiel…",
+    "zh-CN": "时间、地点、游戏…",
+    "ru": "время, место, игра…",
+    "ja": "時間、場所、ゲーム…",
+    "ko": "시간, 장소, 게임…",
+    "hi": "समय, जगह, गेम…"
+  },
+  "poll.optionsLabel": {
+    "pt-BR": "Opções para votação",
+    "en": "Options to vote on",
+    "es": "Opciones para votar",
+    "de": "Optionen zur Abstimmung",
+    "zh-CN": "投票选项",
+    "ru": "Варианты ответа",
+    "ja": "投票の選択肢",
+    "ko": "투표 선택지",
+    "hi": "वोट के विकल्प"
+  },
+  "poll.options_few": {
+    "ru": "{count} варианта"
+  },
+  "poll.options_many": {
+    "ru": "{count} вариантов"
+  },
+  "poll.options_one": {
+    "pt-BR": "{count} opção",
+    "en": "{count} option",
+    "es": "{count} opción",
+    "de": "{count} Option",
+    "ru": "{count} вариант",
+    "hi": "{count} विकल्प"
+  },
+  "poll.options_other": {
+    "pt-BR": "{count} opções",
+    "en": "{count} options",
+    "es": "{count} opciones",
+    "de": "{count} Optionen",
+    "zh-CN": "{count} 个选项",
+    "ru": "{count} вариантов",
+    "ja": "{count} 個の選択肢",
+    "ko": "선택지 {count}개",
+    "hi": "{count} विकल्प"
+  },
+  "poll.options_zero": {
+    "pt-BR": "{count} opções"
+  },
+  "poll.pickDate": {
+    "pt-BR": "Selecione uma data",
+    "en": "Pick a date",
+    "es": "Elige una fecha",
+    "de": "Datum wählen",
+    "zh-CN": "选择日期",
+    "ru": "Выберите дату",
+    "ja": "日付を選択",
+    "ko": "날짜 선택",
+    "hi": "तारीख़ चुनें"
+  },
+  "poll.pickOptionDate": {
+    "pt-BR": "Escolher data e horário para esta opção",
+    "en": "Pick a date and time for this option",
+    "es": "Elegir fecha y hora para esta opción",
+    "de": "Datum und Uhrzeit für diese Option wählen",
+    "zh-CN": "为此选项选择日期和时间",
+    "ru": "Выбрать дату и время для варианта",
+    "ja": "この選択肢の日時を選ぶ",
+    "ko": "이 선택지의 날짜와 시간 고르기",
+    "hi": "इस विकल्प के लिए तारीख़ और समय चुनें"
+  },
+  "poll.removeOption": {
+    "pt-BR": "Remover opção",
+    "en": "Remove option",
+    "es": "Quitar opción",
+    "de": "Option entfernen",
+    "zh-CN": "移除选项",
+    "ru": "Удалить вариант",
+    "ja": "選択肢を削除",
+    "ko": "선택지 삭제",
+    "hi": "विकल्प हटाएँ"
+  },
+  "poll.reopen": {
+    "pt-BR": "Reabrir",
+    "en": "Reopen",
+    "es": "Reabrir",
+    "de": "Wieder öffnen",
+    "zh-CN": "重新开启",
+    "ru": "Открыть снова",
+    "ja": "再開",
+    "ko": "다시 열기",
+    "hi": "फिर खोलें"
+  },
+  "poll.sampleTitle": {
+    "pt-BR": "Qual horário vamos fazer a raid?",
+    "en": "What time should we do the raid?",
+    "es": "¿A qué hora hacemos la raid?",
+    "de": "Wann machen wir den Raid?",
+    "zh-CN": "我们几点打团？",
+    "ru": "Во сколько идём в рейд?",
+    "ja": "レイドは何時にする？",
+    "ko": "레이드 몇 시에 할까요?",
+    "hi": "रेड किस समय करें?"
+  },
+  "poll.saturday": {
+    "pt-BR": "Sábado",
+    "en": "Saturday",
+    "es": "Sábado",
+    "de": "Samstag",
+    "zh-CN": "周六",
+    "ru": "Суббота",
+    "ja": "土曜日",
+    "ko": "토요일",
+    "hi": "शनिवार"
+  },
+  "poll.sendComment": {
+    "pt-BR": "Enviar comentário",
+    "en": "Send comment",
+    "es": "Enviar comentario",
+    "de": "Kommentar senden",
+    "zh-CN": "发送评论",
+    "ru": "Отправить комментарий",
+    "ja": "コメントを送信",
+    "ko": "댓글 보내기",
+    "hi": "टिप्पणी भेजें"
+  },
+  "poll.settings": {
+    "pt-BR": "Configurações",
+    "en": "Settings",
+    "es": "Ajustes",
+    "de": "Einstellungen",
+    "zh-CN": "设置",
+    "ru": "Настройки",
+    "ja": "設定",
+    "ko": "설정",
+    "hi": "सेटिंग्स"
+  },
+  "poll.stay": {
+    "pt-BR": "Os comentários ficam nesta discussão, não no chat.",
+    "en": "Comments stay in this discussion, not in the chat.",
+    "es": "Los comentarios se quedan en este debate, no en el chat.",
+    "de": "Kommentare bleiben in dieser Diskussion, nicht im Chat.",
+    "zh-CN": "评论只留在此讨论中，不会进入聊天。",
+    "ru": "Комментарии остаются в обсуждении, а не в чате.",
+    "ja": "コメントはこのディスカッション内にとどまり、チャットには出ません。",
+    "ko": "댓글은 채팅이 아니라 이 토론에 남아요.",
+    "hi": "टिप्पणियाँ इस चर्चा में रहती हैं, चैट में नहीं।"
+  },
+  "poll.stayIn": {
+    "pt-BR": "Os comentários ficam nesta discussão, não em {channel}.",
+    "en": "Comments stay in this discussion, not in {channel}.",
+    "es": "Los comentarios se quedan en este debate, no en {channel}.",
+    "de": "Kommentare bleiben in dieser Diskussion, nicht in {channel}.",
+    "zh-CN": "评论只留在此讨论中，不会进入 {channel}。",
+    "ru": "Комментарии остаются в обсуждении, а не в {channel}.",
+    "ja": "コメントはこのディスカッション内にとどまり、{channel} には出ません。",
+    "ko": "댓글은 {channel}이 아니라 이 토론에 남아요.",
+    "hi": "टिप्पणियाँ इस चर्चा में रहती हैं, {channel} में नहीं।"
+  },
+  "poll.suggest": {
+    "pt-BR": "Sugerir outro horário",
+    "en": "Suggest another time",
+    "es": "Sugerir otro horario",
+    "de": "Andere Zeit vorschlagen",
+    "zh-CN": "建议其他时间",
+    "ru": "Предложить другое время",
+    "ja": "別の時間を提案",
+    "ko": "다른 시간 제안",
+    "hi": "दूसरा समय सुझाएँ"
+  },
+  "poll.suggestPlaceholder": {
+    "pt-BR": "Digite sua sugestão de horário ou opção...",
+    "en": "Type your suggested time or option…",
+    "es": "Escribe tu sugerencia de horario u opción…",
+    "de": "Gib deinen Vorschlag für Zeit oder Option ein…",
+    "zh-CN": "输入你建议的时间或选项…",
+    "ru": "Введите своё время или вариант…",
+    "ja": "提案する時間や選択肢を入力…",
+    "ko": "제안할 시간이나 선택지를 입력하세요…",
+    "hi": "अपना सुझाया समय या विकल्प लिखें…"
+  },
+  "poll.sunday": {
+    "pt-BR": "Domingo",
+    "en": "Sunday",
+    "es": "Domingo",
+    "de": "Sonntag",
+    "zh-CN": "周日",
+    "ru": "Воскресенье",
+    "ja": "日曜日",
+    "ko": "일요일",
+    "hi": "रविवार"
+  },
+  "poll.titleLabel": {
+    "pt-BR": "Título da enquete",
+    "en": "Poll title",
+    "es": "Título de la encuesta",
+    "de": "Titel der Umfrage",
+    "zh-CN": "投票标题",
+    "ru": "Название опроса",
+    "ja": "投票のタイトル",
+    "ko": "투표 제목",
+    "hi": "पोल का शीर्षक"
+  },
+  "poll.titlePlaceholder": {
+    "pt-BR": "Ex: {example}",
+    "en": "E.g. {example}",
+    "es": "Ej.: {example}",
+    "de": "Z. B. {example}",
+    "zh-CN": "例如：{example}",
+    "ru": "Например: {example}",
+    "ja": "例: {example}",
+    "ko": "예: {example}",
+    "hi": "जैसे: {example}"
+  },
+  "poll.titled": {
+    "pt-BR": "Enquete: {title}",
+    "en": "Poll: {title}",
+    "es": "Encuesta: {title}",
+    "de": "Umfrage: {title}",
+    "zh-CN": "投票：{title}",
+    "ru": "Опрос: {title}",
+    "ja": "投票: {title}",
+    "ko": "투표: {title}",
+    "hi": "पोल: {title}"
+  },
+  "poll.today": {
+    "pt-BR": "Hoje",
+    "en": "Today",
+    "es": "Hoy",
+    "de": "Heute",
+    "zh-CN": "今天",
+    "ru": "Сегодня",
+    "ja": "今日",
+    "ko": "오늘",
+    "hi": "आज"
+  },
+  "poll.tomorrow": {
+    "pt-BR": "Amanhã",
+    "en": "Tomorrow",
+    "es": "Mañana",
+    "de": "Morgen",
+    "zh-CN": "明天",
+    "ru": "Завтра",
+    "ja": "明日",
+    "ko": "내일",
+    "hi": "कल"
+  },
+  "poll.unavailable": {
+    "pt-BR": "Enquete indisponível ou removida.",
+    "en": "Poll unavailable or removed.",
+    "es": "Encuesta no disponible o eliminada.",
+    "de": "Umfrage nicht verfügbar oder entfernt.",
+    "zh-CN": "投票不可用或已删除。",
+    "ru": "Опрос недоступен или удалён.",
+    "ja": "投票は利用できないか削除されました。",
+    "ko": "투표를 볼 수 없거나 삭제됐어요.",
+    "hi": "पोल उपलब्ध नहीं या हटाया गया।"
+  },
+  "poll.unavailableTitle": {
+    "pt-BR": "Enquete indisponível: {title}",
+    "en": "Poll unavailable: {title}",
+    "es": "Encuesta no disponible: {title}",
+    "de": "Umfrage nicht verfügbar: {title}",
+    "zh-CN": "投票不可用：{title}",
+    "ru": "Опрос недоступен: {title}",
+    "ja": "投票は利用できません: {title}",
+    "ko": "투표를 볼 수 없음: {title}",
+    "hi": "पोल उपलब्ध नहीं: {title}"
+  },
+  "poll.voted_few": {
+    "ru": "проголосовали {count} участника"
+  },
+  "poll.voted_many": {
+    "ru": "проголосовали {count} участников"
+  },
+  "poll.voted_one": {
+    "pt-BR": "{count} participante votou",
+    "en": "{count} person voted",
+    "es": "{count} persona votó",
+    "de": "{count} Person hat abgestimmt",
+    "ru": "проголосовал {count} участник",
+    "hi": "{count} व्यक्ति ने वोट दिया"
+  },
+  "poll.voted_other": {
+    "pt-BR": "{count} participantes votaram",
+    "en": "{count} people voted",
+    "es": "{count} personas votaron",
+    "de": "{count} Personen haben abgestimmt",
+    "zh-CN": "{count} 人已投票",
+    "ru": "проголосовали {count} участников",
+    "ja": "{count} 人が投票",
+    "ko": "{count}명이 투표함",
+    "hi": "{count} लोगों ने वोट दिया"
+  },
+  "poll.voted_zero": {
+    "pt-BR": "{count} participantes votaram"
+  },
+  "poll.votes_few": {
+    "ru": "{count} голоса"
+  },
+  "poll.votes_many": {
+    "ru": "{count} голосов"
+  },
+  "poll.votes_one": {
+    "pt-BR": "{count} voto",
+    "en": "{count} vote",
+    "es": "{count} voto",
+    "de": "{count} Stimme",
+    "ru": "{count} голос",
+    "hi": "{count} वोट"
+  },
+  "poll.votes_other": {
+    "pt-BR": "{count} votos",
+    "en": "{count} votes",
+    "es": "{count} votos",
+    "de": "{count} Stimmen",
+    "zh-CN": "{count} 票",
+    "ru": "{count} голосов",
+    "ja": "{count} 票",
+    "ko": "{count}표",
+    "hi": "{count} वोट"
+  },
+  "poll.votes_zero": {
+    "pt-BR": "{count} votos"
+  },
+  "poll.yourSuggestion": {
+    "pt-BR": "Sua sugestão…",
+    "en": "Your suggestion…",
+    "es": "Tu sugerencia…",
+    "de": "Dein Vorschlag…",
+    "zh-CN": "你的建议…",
+    "ru": "Ваше предложение…",
+    "ja": "あなたの提案…",
+    "ko": "내 제안…",
+    "hi": "आपका सुझाव…"
+  },
+  "poll.calendarHint": {
+    "pt-BR": "Quando a enquete fechar, o horário mais votado entra na agenda de quem votou nele (e na sua).",
+    "en": "When the poll closes, the most voted time goes into the calendar of everyone who voted for it (and yours).",
+    "es": "Cuando cierre la encuesta, el horario más votado entra en la agenda de quienes lo votaron (y en la tuya).",
+    "de": "Wenn die Umfrage endet, kommt die Zeit mit den meisten Stimmen in den Kalender aller, die dafür gestimmt haben (und in deinen).",
+    "zh-CN": "投票结束时，得票最多的时间会进入投给它的人（以及你）的日程。",
+    "ru": "Когда опрос закроется, время с наибольшим числом голосов попадёт в календарь проголосовавших за него (и в ваш).",
+    "ja": "投票が終わると、最も票を集めた日時がその日時に投票した人（とあなた）のカレンダーに入ります。",
+    "ko": "투표가 끝나면 가장 많이 득표한 시간이 그 시간에 투표한 사람(그리고 나)의 캘린더에 들어갑니다.",
+    "hi": "पोल बंद होने पर सबसे ज़्यादा वोट वाला समय उसे वोट देने वालों (और आपके) कैलेंडर में आ जाएगा।"
+  },
+  "poll.closesAfterFirst": {
+    "pt-BR": "A enquete fecha depois da primeira data ({when}).",
+    "en": "The poll closes after the first date ({when}).",
+    "es": "La encuesta cierra después de la primera fecha ({when}).",
+    "de": "Die Umfrage endet nach dem ersten Termin ({when}).",
+    "zh-CN": "投票在第一个日期（{when}）之后才结束。",
+    "ru": "Опрос закроется после первой даты ({when}).",
+    "ja": "投票は最初の日時（{when}）より後に終わります。",
+    "ko": "투표가 첫 날짜({when}) 이후에 끝납니다.",
+    "hi": "पोल पहली तारीख़ ({when}) के बाद बंद होगा।"
+  },
+  "poll.closeBeforeFirst": {
+    "pt-BR": "Fechar 1 h antes",
+    "en": "Close 1 h before",
+    "es": "Cerrar 1 h antes",
+    "de": "1 Std. vorher beenden",
+    "zh-CN": "提前 1 小时结束",
+    "ru": "Закрыть за 1 ч",
+    "ja": "1 時間前に締め切る",
+    "ko": "1시간 전에 마감",
+    "hi": "1 घंटा पहले बंद करें"
+  },
+  "poll.moment": {
+    "pt-BR": "Data e horário",
+    "en": "Date and time",
+    "es": "Fecha y hora",
+    "de": "Datum und Uhrzeit",
+    "zh-CN": "日期和时间",
+    "ru": "Дата и время",
+    "ja": "日時",
+    "ko": "날짜와 시간",
+    "hi": "तारीख़ और समय"
+  },
+  "poll.momentWon": {
+    "pt-BR": "Horário mais votado",
+    "en": "Most voted time",
+    "es": "Horario más votado",
+    "de": "Zeit mit den meisten Stimmen",
+    "zh-CN": "得票最多的时间",
+    "ru": "Время с наибольшим числом голосов",
+    "ja": "最多得票の日時",
+    "ko": "가장 많이 득표한 시간",
+    "hi": "सबसे ज़्यादा वोट वाला समय"
+  },
+  "poll.scheduled": {
+    "pt-BR": "Marcado: {when}",
+    "en": "Scheduled: {when}",
+    "es": "Programado: {when}",
+    "de": "Geplant: {when}",
+    "zh-CN": "已安排：{when}",
+    "ru": "Назначено: {when}",
+    "ja": "決定：{when}",
+    "ko": "확정: {when}",
+    "hi": "तय: {when}"
+  },
+  "poll.scheduledHint": {
+    "pt-BR": "Na agenda de quem votou nesse horário",
+    "en": "In the calendar of everyone who voted for this time",
+    "es": "En la agenda de quienes votaron este horario",
+    "de": "Im Kalender aller, die für diese Zeit gestimmt haben",
+    "zh-CN": "已加入投给这个时间的人的日程",
+    "ru": "В календаре тех, кто голосовал за это время",
+    "ja": "この日時に投票した人のカレンダーに追加済み",
+    "ko": "이 시간에 투표한 사람의 캘린더에 추가됨",
+    "hi": "इस समय को वोट देने वालों के कैलेंडर में"
+  },
+  "poll.seeInCalendar": {
+    "pt-BR": "Ver na agenda",
+    "en": "See in calendar",
+    "es": "Ver en la agenda",
+    "de": "Im Kalender",
+    "zh-CN": "在日程中查看",
+    "ru": "В календарь",
+    "ja": "カレンダーで見る",
+    "ko": "캘린더에서 보기",
+    "hi": "कैलेंडर में देखें"
+  }
+}

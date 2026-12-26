@@ -1,0 +1,68 @@
+{
+  "about": "A person's account key (docs/e2ee.md §15). Read by desktop-native/crates/dissonance-e2ee (tests/vectors.rs), which is also the web's implementation through WebAssembly. accountKey: the Ed25519 (RFC 8032) key whose 32-byte seed is HKDF-SHA256(salt 'dissonance-e2ee backup v1', ikm the backup's root key, info 'account', 32 bytes); public is its public key. devices: each signature is Ed25519 by the account key over 'dissonance-e2ee device v1', a zero byte, then for the account id, the device id (UTF-8) and the device's signing key, each: its length (2 bytes, big endian) then its bytes; statement is those bytes. refused: must not check (strict Ed25519 verification). fingerprint: a person's part of a safety number when they have an account key: the construction of design/e2ee/safety.json with version 1 instead of 0 in the input and the account public key as the only key; digits as there. Bytes are base64.",
+  "devices": [
+    {
+      "device": "6f1e2d3c-0001-4a5b-8c7d-9e0f1a2b3c4d",
+      "signature": "GpsJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "statement": "ZGlzc29uYW5jZS1lMmVlIGRldmljZSB2MQAAJDRhYzZiOTI1LWZmNTktNGQ4NC04Y2MzLWY4MmFiOGJiZjNkNQAkNmYxZTJkM2MtMDAwMS00YTViLThjN2QtOWUwZjFhMmIzYzRkACAHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw==",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    },
+    {
+      "device": "laptop",
+      "signature": "S92OdhUAUzmO3fY5c/OUC4KmFyj0tEdqtX+CGULfp6IKjHBOBJDm8d0DY4imK0pA/Ic0OmpF0MZkOBI9J+TXBw==",
+      "signingKey": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "statement": "ZGlzc29uYW5jZS1lMmVlIGRldmljZSB2MQAAJDRhYzZiOTI1LWZmNTktNGQ4NC04Y2MzLWY4MmFiOGJiZjNkNQAGbGFwdG9wACAAAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHw==",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    }
+  ],
+  "fingerprint": {
+    "digits": "329661851044751201672272380295",
+    "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+    "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+  },
+  "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+  "refused": [
+    {
+      "device": "laptop",
+      "name": "another device id",
+      "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+      "signature": "GpsJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    },
+    {
+      "device": "6f1e2d3c-0001-4a5b-8c7d-9e0f1a2b3c4d",
+      "name": "another account id",
+      "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+      "signature": "GpsJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "user": "someone-else"
+    },
+    {
+      "device": "6f1e2d3c-0001-4a5b-8c7d-9e0f1a2b3c4d",
+      "name": "another signing key",
+      "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+      "signature": "GpsJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg=",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    },
+    {
+      "device": "6f1e2d3c-0001-4a5b-8c7d-9e0f1a2b3c4d",
+      "name": "another account key",
+      "public": "jyTGCTp1egvFqgMC3Q9MJMcLxzcACoaVHD3+FsgTIXY=",
+      "signature": "GpsJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    },
+    {
+      "device": "6f1e2d3c-0001-4a5b-8c7d-9e0f1a2b3c4d",
+      "name": "a bit changed",
+      "public": "E94FhE/7BUKzzyrMD/M2Hu6mLm8/XU2E9JOJyM85pfg=",
+      "signature": "G5sJnOT4USlq4pWwyPB5+k4MLNLhalKuiK/oZJlBrIxeSAnL0AU7ABLpzJNQPIWGvjyEhlw/nHEURhnMmhv7Bw==",
+      "signingKey": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "user": "4ac6b925-ff59-4d84-8cc3-f82ab8bbf3d5"
+    }
+  ],
+  "root": "yMfGxcTDwsHAv769vLu6ubi3trW0s7KxsK+urayrqqk="
+}

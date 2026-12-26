@@ -1,0 +1,1261 @@
+{
+  "calendar.title": {
+    "pt-BR": "Agenda",
+    "en": "Calendar",
+    "es": "Agenda",
+    "de": "Kalender",
+    "zh-CN": "日程",
+    "ru": "Календарь",
+    "ja": "カレンダー",
+    "ko": "캘린더",
+    "hi": "कैलेंडर"
+  },
+  "calendar.error.decline": {
+    "pt-BR": "Não deu para tirar o evento da agenda. Tente de novo.",
+    "en": "Couldn't take the event out of your calendar. Try again.",
+    "es": "No se pudo quitar el evento de la agenda. Inténtalo de nuevo.",
+    "de": "Der Termin konnte nicht aus dem Kalender entfernt werden. Versuch es noch einmal.",
+    "zh-CN": "无法从日程中移除该活动，请重试。",
+    "ru": "Не удалось убрать событие из календаря. Попробуйте ещё раз.",
+    "ja": "カレンダーから予定を外せませんでした。もう一度お試しください。",
+    "ko": "캘린더에서 일정을 빼지 못했습니다. 다시 시도해 주세요.",
+    "hi": "इवेंट कैलेंडर से नहीं हटा। फिर से कोशिश करें।"
+  },
+  "calendar.error.attend": {
+    "pt-BR": "Não deu para colocar o evento de volta na agenda.",
+    "en": "Couldn't put the event back in your calendar.",
+    "es": "No se pudo volver a poner el evento en la agenda.",
+    "de": "Der Termin konnte nicht zurück in den Kalender.",
+    "zh-CN": "无法把该活动放回日程。",
+    "ru": "Не удалось вернуть событие в календарь.",
+    "ja": "予定をカレンダーに戻せませんでした。",
+    "ko": "일정을 캘린더에 다시 넣지 못했습니다.",
+    "hi": "इवेंट वापस कैलेंडर में नहीं जुड़ा।"
+  },
+  "calendar.error.cancel": {
+    "pt-BR": "Não deu para cancelar o evento. Tente de novo.",
+    "en": "Couldn't cancel the event. Try again.",
+    "es": "No se pudo cancelar el evento. Inténtalo de nuevo.",
+    "de": "Der Termin konnte nicht abgesagt werden. Versuch es noch einmal.",
+    "zh-CN": "无法取消该活动，请重试。",
+    "ru": "Не удалось отменить событие. Попробуйте ещё раз.",
+    "ja": "予定をキャンセルできませんでした。もう一度お試しください。",
+    "ko": "일정을 취소하지 못했습니다. 다시 시도해 주세요.",
+    "hi": "इवेंट रद्द नहीं हुआ। फिर से कोशिश करें।"
+  },
+  "calendar.notice.see": {
+    "pt-BR": "Ver na agenda",
+    "en": "See in calendar",
+    "es": "Ver en la agenda",
+    "de": "Im Kalender ansehen",
+    "zh-CN": "在日程中查看",
+    "ru": "Открыть в календаре",
+    "ja": "カレンダーで見る",
+    "ko": "캘린더에서 보기",
+    "hi": "कैलेंडर में देखें"
+  },
+  "calendar.notice.added": {
+    "pt-BR": "Na sua agenda: {title}",
+    "en": "In your calendar: {title}",
+    "es": "En tu agenda: {title}",
+    "de": "In deinem Kalender: {title}",
+    "zh-CN": "已加入日程：{title}",
+    "ru": "В вашем календаре: {title}",
+    "ja": "カレンダーに追加：{title}",
+    "ko": "캘린더에 추가됨: {title}",
+    "hi": "आपके कैलेंडर में: {title}"
+  },
+  "calendar.notice.declined": {
+    "pt-BR": "{name} não vai mais",
+    "en": "{name} can't make it anymore",
+    "es": "{name} ya no puede ir",
+    "de": "{name} kann nicht mehr kommen",
+    "zh-CN": "{name} 去不了了",
+    "ru": "{name} больше не сможет прийти",
+    "ja": "{name} さんは参加できなくなりました",
+    "ko": "{name}님이 참석할 수 없게 되었습니다",
+    "hi": "{name} अब नहीं आ पाएंगे"
+  },
+  "calendar.notice.back": {
+    "pt-BR": "{name} vai de novo",
+    "en": "{name} is coming after all",
+    "es": "{name} vuelve a ir",
+    "de": "{name} kommt doch",
+    "zh-CN": "{name} 又能去了",
+    "ru": "{name} всё-таки придёт",
+    "ja": "{name} さんはやっぱり参加します",
+    "ko": "{name}님이 다시 참석합니다",
+    "hi": "{name} फिर से आ रहे हैं"
+  },
+  "calendar.notice.canceled": {
+    "pt-BR": "{name} cancelou {title}",
+    "en": "{name} canceled {title}",
+    "es": "{name} canceló {title}",
+    "de": "{name} hat {title} abgesagt",
+    "zh-CN": "{name} 取消了 {title}",
+    "ru": "{name} отменил(а) {title}",
+    "ja": "{name} さんが {title} をキャンセルしました",
+    "ko": "{name}님이 {title}을(를) 취소했습니다",
+    "hi": "{name} ने {title} रद्द किया"
+  },
+  "calendar.notice.tomorrow": {
+    "pt-BR": "Amanhã: {title}",
+    "en": "Tomorrow: {title}",
+    "es": "Mañana: {title}",
+    "de": "Morgen: {title}",
+    "zh-CN": "明天：{title}",
+    "ru": "Завтра: {title}",
+    "ja": "明日：{title}",
+    "ko": "내일: {title}",
+    "hi": "कल: {title}"
+  },
+  "calendar.notice.soon": {
+    "pt-BR": "Começa em 15 min: {title}",
+    "en": "Starts in 15 min: {title}",
+    "es": "Empieza en 15 min: {title}",
+    "de": "Beginnt in 15 Min.: {title}",
+    "zh-CN": "15 分钟后开始：{title}",
+    "ru": "Начнётся через 15 мин: {title}",
+    "ja": "15 分後に開始：{title}",
+    "ko": "15분 후 시작: {title}",
+    "hi": "15 मिनट में शुरू: {title}"
+  },
+  "calendar.someChannel": {
+    "pt-BR": "Num canal de servidor",
+    "en": "In a server channel",
+    "es": "En un canal de servidor",
+    "de": "In einem Serverkanal",
+    "zh-CN": "在服务器频道中",
+    "ru": "В канале сервера",
+    "ja": "サーバーのチャンネル",
+    "ko": "서버 채널",
+    "hi": "सर्वर के एक चैनल में"
+  },
+  "calendar.someConversation": {
+    "pt-BR": "Numa conversa",
+    "en": "In a conversation",
+    "es": "En una conversación",
+    "de": "In einer Unterhaltung",
+    "zh-CN": "在一个对话中",
+    "ru": "В переписке",
+    "ja": "会話の中",
+    "ko": "대화에서",
+    "hi": "एक बातचीत में"
+  },
+  "calendar.inConversation": {
+    "pt-BR": "Conversa com {name}",
+    "en": "Conversation with {name}",
+    "es": "Conversación con {name}",
+    "de": "Unterhaltung mit {name}",
+    "zh-CN": "与 {name} 的对话",
+    "ru": "Переписка с {name}",
+    "ja": "{name} との会話",
+    "ko": "{name}님과의 대화",
+    "hi": "{name} के साथ बातचीत"
+  },
+  "calendar.declined": {
+    "pt-BR": "{title} saiu da sua agenda",
+    "en": "{title} is out of your calendar",
+    "es": "{title} salió de tu agenda",
+    "de": "{title} ist aus deinem Kalender raus",
+    "zh-CN": "{title} 已从日程中移除",
+    "ru": "{title} убрано из вашего календаря",
+    "ja": "{title} をカレンダーから外しました",
+    "ko": "{title}을(를) 캘린더에서 뺐습니다",
+    "hi": "{title} आपके कैलेंडर से हट गया"
+  },
+  "calendar.declinedHint": {
+    "pt-BR": "Avisamos {name} que você não vai.",
+    "en": "We told {name} you won't make it.",
+    "es": "Le avisamos a {name} que no vas.",
+    "de": "Wir haben {name} gesagt, dass du nicht kommst.",
+    "zh-CN": "已告知 {name} 你不去了。",
+    "ru": "Мы сообщили {name}, что вы не придёте.",
+    "ja": "{name} さんに不参加を伝えました。",
+    "ko": "{name}님에게 불참을 알렸습니다.",
+    "hi": "हमने {name} को बता दिया कि आप नहीं आएंगे।"
+  },
+  "calendar.undo": {
+    "pt-BR": "Desfazer",
+    "en": "Undo",
+    "es": "Deshacer",
+    "de": "Rückgängig",
+    "zh-CN": "撤销",
+    "ru": "Отменить",
+    "ja": "元に戻す",
+    "ko": "실행 취소",
+    "hi": "पूर्ववत करें"
+  },
+  "calendar.happening": {
+    "pt-BR": "Acontecendo agora",
+    "en": "Happening now",
+    "es": "Ahora mismo",
+    "de": "Läuft gerade",
+    "zh-CN": "正在进行",
+    "ru": "Идёт сейчас",
+    "ja": "開催中",
+    "ko": "진행 중",
+    "hi": "अभी चल रहा है"
+  },
+  "calendar.yours": {
+    "pt-BR": "Sua enquete",
+    "en": "Your poll",
+    "es": "Tu encuesta",
+    "de": "Deine Umfrage",
+    "zh-CN": "你的投票",
+    "ru": "Ваш опрос",
+    "ja": "あなたの投票",
+    "ko": "내 투표",
+    "hi": "आपका पोल"
+  },
+  "calendar.notGoing": {
+    "pt-BR": "Não vão mais: {names}",
+    "en": "Not going anymore: {names}",
+    "es": "Ya no van: {names}",
+    "de": "Kommen nicht mehr: {names}",
+    "zh-CN": "不去了：{names}",
+    "ru": "Больше не идут: {names}",
+    "ja": "不参加：{names}",
+    "ko": "불참: {names}",
+    "hi": "अब नहीं आ रहे: {names}"
+  },
+  "calendar.openPoll": {
+    "pt-BR": "Abrir enquete",
+    "en": "Open poll",
+    "es": "Abrir encuesta",
+    "de": "Umfrage öffnen",
+    "zh-CN": "打开投票",
+    "ru": "Открыть опрос",
+    "ja": "投票を開く",
+    "ko": "투표 열기",
+    "hi": "पोल खोलें"
+  },
+  "calendar.decline": {
+    "pt-BR": "Não vou mais",
+    "en": "I can't make it",
+    "es": "Ya no voy",
+    "de": "Ich kann nicht",
+    "zh-CN": "我去不了",
+    "ru": "Я не смогу",
+    "ja": "参加できない",
+    "ko": "참석 불가",
+    "hi": "मैं नहीं आ पाऊंगा"
+  },
+  "calendar.cancel": {
+    "pt-BR": "Cancelar evento",
+    "en": "Cancel event",
+    "es": "Cancelar evento",
+    "de": "Termin absagen",
+    "zh-CN": "取消活动",
+    "ru": "Отменить событие",
+    "ja": "予定をキャンセル",
+    "ko": "일정 취소",
+    "hi": "इवेंट रद्द करें"
+  },
+  "calendar.cancelYes": {
+    "pt-BR": "Cancelar para todos",
+    "en": "Cancel for everyone",
+    "es": "Cancelar para todos",
+    "de": "Für alle absagen",
+    "zh-CN": "为所有人取消",
+    "ru": "Отменить для всех",
+    "ja": "全員分キャンセル",
+    "ko": "모두에게 취소",
+    "hi": "सभी के लिए रद्द करें"
+  },
+  "calendar.month": {
+    "pt-BR": "Mês",
+    "en": "Month",
+    "es": "Mes",
+    "de": "Monat",
+    "zh-CN": "月份",
+    "ru": "Месяц",
+    "ja": "月",
+    "ko": "월",
+    "hi": "महीना"
+  },
+  "calendar.today": {
+    "pt-BR": "Hoje",
+    "en": "Today",
+    "es": "Hoy",
+    "de": "Heute",
+    "zh-CN": "今天",
+    "ru": "Сегодня",
+    "ja": "今日",
+    "ko": "오늘",
+    "hi": "आज"
+  },
+  "calendar.todayLabel": {
+    "pt-BR": "Hoje",
+    "en": "Today",
+    "es": "Hoy",
+    "de": "Heute",
+    "zh-CN": "今天",
+    "ru": "Сегодня",
+    "ja": "今日",
+    "ko": "오늘",
+    "hi": "आज"
+  },
+  "calendar.tomorrowLabel": {
+    "pt-BR": "Amanhã",
+    "en": "Tomorrow",
+    "es": "Mañana",
+    "de": "Morgen",
+    "zh-CN": "明天",
+    "ru": "Завтра",
+    "ja": "明日",
+    "ko": "내일",
+    "hi": "कल"
+  },
+  "calendar.prevMonth": {
+    "pt-BR": "Mês anterior",
+    "en": "Previous month",
+    "es": "Mes anterior",
+    "de": "Vorheriger Monat",
+    "zh-CN": "上个月",
+    "ru": "Предыдущий месяц",
+    "ja": "前の月",
+    "ko": "이전 달",
+    "hi": "पिछला महीना"
+  },
+  "calendar.nextMonth": {
+    "pt-BR": "Próximo mês",
+    "en": "Next month",
+    "es": "Mes siguiente",
+    "de": "Nächster Monat",
+    "zh-CN": "下个月",
+    "ru": "Следующий месяц",
+    "ja": "次の月",
+    "ko": "다음 달",
+    "hi": "अगला महीना"
+  },
+  "calendar.how.title": {
+    "pt-BR": "Como funciona",
+    "en": "How it works",
+    "es": "Cómo funciona",
+    "de": "So funktioniert's",
+    "zh-CN": "使用说明",
+    "ru": "Как это работает",
+    "ja": "使い方",
+    "ko": "이용 방법",
+    "hi": "यह कैसे काम करता है"
+  },
+  "calendar.how.create": {
+    "pt-BR": "Clique duas vezes num dia, ou em “Novo evento”, para marcar algo.",
+    "en": "Double-click a day, or use “New event”, to set something up.",
+    "es": "Haz doble clic en un día, o usa “Nuevo evento”, para programar algo.",
+    "de": "Doppelklicke auf einen Tag oder nutze „Neuer Termin“, um etwas zu planen.",
+    "zh-CN": "双击某一天，或点击“新建活动”，即可安排活动。",
+    "ru": "Дважды щёлкните по дню или нажмите «Новое событие», чтобы что-то запланировать.",
+    "ja": "日付をダブルクリックするか「新しい予定」から予定を作成できます。",
+    "ko": "날짜를 두 번 클릭하거나 “새 일정”을 눌러 일정을 만드세요.",
+    "hi": "कुछ तय करने के लिए किसी दिन पर डबल-क्लिक करें या “नया इवेंट” इस्तेमाल करें।"
+  },
+  "calendar.how.invite": {
+    "pt-BR": "Convide amigos, pessoas dos seus servidores ou um servidor inteiro. Cada um aceita ou recusa.",
+    "en": "Invite friends, people from your servers, or a whole server. Each one accepts or declines.",
+    "es": "Invita a amigos, personas de tus servidores o a un servidor entero. Cada uno acepta o rechaza.",
+    "de": "Lade Freunde, Leute von deinen Servern oder einen ganzen Server ein. Alle nehmen an oder lehnen ab.",
+    "zh-CN": "邀请好友、服务器成员或整个服务器。每个人都可以接受或拒绝。",
+    "ru": "Приглашайте друзей, участников своих серверов или весь сервер. Каждый примет или отклонит приглашение.",
+    "ja": "フレンド、サーバーのメンバー、またはサーバー全体を招待できます。招待された人は参加か辞退を選べます。",
+    "ko": "친구, 서버 사람들 또는 서버 전체를 초대하세요. 각자 수락하거나 거절할 수 있어요.",
+    "hi": "दोस्तों, अपने सर्वर के लोगों या पूरे सर्वर को आमंत्रित करें। हर कोई स्वीकार या अस्वीकार करता है।"
+  },
+  "calendar.how.polls": {
+    "pt-BR": "Quando uma enquete com datas termina, o horário mais votado entra na agenda de quem votou nele.",
+    "en": "When a date poll ends, its most voted time goes into the calendar of those who voted for it.",
+    "es": "Cuando termina una encuesta con fechas, el horario más votado entra en la agenda de quienes lo votaron.",
+    "de": "Wenn eine Umfrage mit Terminen endet, kommt die meistgewählte Zeit in den Kalender derer, die dafür gestimmt haben.",
+    "zh-CN": "带日期的投票结束后，得票最多的时间会加入投票者的日程。",
+    "ru": "Когда заканчивается опрос с датами, самое популярное время попадает в календарь проголосовавших за него.",
+    "ja": "日付付きの投票が終わると、最多得票の日時が投票した人の予定に入ります。",
+    "ko": "날짜 투표가 끝나면 가장 많이 받은 시간이 그 시간에 투표한 사람의 일정에 들어가요.",
+    "hi": "तारीखों वाला पोल खत्म होने पर सबसे ज़्यादा वोट वाला समय उन लोगों के कैलेंडर में जुड़ता है जिन्होंने उसे वोट दिया।"
+  },
+  "calendar.how.remind": {
+    "pt-BR": "Você recebe um aviso um dia antes e 15 minutos antes.",
+    "en": "You get a reminder a day before and 15 minutes before.",
+    "es": "Recibes un aviso un día antes y 15 minutos antes.",
+    "de": "Du wirst einen Tag und 15 Minuten vorher erinnert.",
+    "zh-CN": "你会在前一天和开始前 15 分钟收到提醒。",
+    "ru": "Напоминание придёт за день и за 15 минут.",
+    "ja": "前日と 15 分前に通知が届きます。",
+    "ko": "하루 전과 15분 전에 알림을 받아요.",
+    "hi": "आपको एक दिन पहले और 15 मिनट पहले याद दिलाया जाता है।"
+  },
+  "calendar.allUpcoming": {
+    "pt-BR": "Ver todos os próximos",
+    "en": "See everything ahead",
+    "es": "Ver todos los próximos",
+    "de": "Alle kommenden ansehen",
+    "zh-CN": "查看所有即将到来的",
+    "ru": "Показать все предстоящие",
+    "ja": "今後の予定をすべて見る",
+    "ko": "다가오는 일정 모두 보기",
+    "hi": "आगे के सभी देखें"
+  },
+  "calendar.tabUpcoming": {
+    "pt-BR": "Próximos",
+    "en": "Upcoming",
+    "es": "Próximos",
+    "de": "Anstehend",
+    "zh-CN": "即将到来",
+    "ru": "Предстоящие",
+    "ja": "今後",
+    "ko": "다가오는 일정",
+    "hi": "आगामी"
+  },
+  "calendar.tabPast": {
+    "pt-BR": "Anteriores",
+    "en": "Past",
+    "es": "Anteriores",
+    "de": "Vergangen",
+    "zh-CN": "过去",
+    "ru": "Прошедшие",
+    "ja": "過去",
+    "ko": "지난 일정",
+    "hi": "पिछले"
+  },
+  "calendar.nothingPast": {
+    "pt-BR": "Nenhum evento anterior ainda.",
+    "en": "No past events yet.",
+    "es": "Todavía no hay eventos anteriores.",
+    "de": "Noch keine vergangenen Termine.",
+    "zh-CN": "还没有过去的活动。",
+    "ru": "Прошедших событий пока нет.",
+    "ja": "過去の予定はまだありません。",
+    "ko": "아직 지난 일정이 없어요.",
+    "hi": "अभी कोई पिछला इवेंट नहीं है।"
+  },
+  "calendar.startsIn": {
+    "pt-BR": "Começa {when}",
+    "en": "Starts {when}",
+    "es": "Empieza {when}",
+    "de": "Beginnt {when}",
+    "zh-CN": "{when}开始",
+    "ru": "Начало {when}",
+    "ja": "{when}に開始",
+    "ko": "{when} 시작",
+    "hi": "{when} शुरू"
+  },
+  "calendar.emptyDay": {
+    "pt-BR": "Nada marcado para este dia.",
+    "en": "Nothing scheduled this day.",
+    "es": "Nada programado para este día.",
+    "de": "An diesem Tag ist nichts geplant.",
+    "zh-CN": "这一天没有安排。",
+    "ru": "На этот день ничего не запланировано.",
+    "ja": "この日の予定はありません。",
+    "ko": "이 날은 일정이 없습니다.",
+    "hi": "इस दिन कुछ तय नहीं है।"
+  },
+  "calendar.emptyTitle": {
+    "pt-BR": "Sua agenda está vazia",
+    "en": "Your calendar is empty",
+    "es": "Tu agenda está vacía",
+    "de": "Dein Kalender ist leer",
+    "zh-CN": "你的日程是空的",
+    "ru": "Ваш календарь пуст",
+    "ja": "カレンダーは空です",
+    "ko": "캘린더가 비어 있습니다",
+    "hi": "आपका कैलेंडर खाली है"
+  },
+  "calendar.emptyBody": {
+    "pt-BR": "Crie um evento e convide sua turma, ou faça uma enquete com datas (o relógio ao lado de cada opção). Quando ela terminar, o horário mais votado aparece aqui.",
+    "en": "Create an event and invite your crew, or make a date poll (the clock beside each option). When it ends, the most voted time shows up here.",
+    "es": "Crea un evento e invita a tu grupo, o haz una encuesta con fechas (el reloj junto a cada opción). Cuando termine, el horario más votado aparece aquí.",
+    "de": "Erstelle einen Termin und lade deine Leute ein, oder starte eine Umfrage mit Terminen (die Uhr neben jeder Option). Wenn sie endet, erscheint hier die meistgewählte Zeit.",
+    "zh-CN": "创建一个活动并邀请你的伙伴，或发起带日期的投票（每个选项旁的时钟）。投票结束后，得票最多的时间会显示在这里。",
+    "ru": "Создайте событие и пригласите друзей или сделайте опрос с датами (часы рядом с каждым вариантом). Когда он закончится, самое популярное время появится здесь.",
+    "ja": "予定を作成して仲間を招待するか、日付付きの投票（各選択肢の横の時計）を作りましょう。投票が終わると、最多得票の日時がここに表示されます。",
+    "ko": "일정을 만들어 친구들을 초대하거나 날짜 투표(각 선택지 옆의 시계)를 만들어 보세요. 투표가 끝나면 가장 많이 받은 시간이 여기에 나타나요.",
+    "hi": "एक इवेंट बनाकर अपनी टोली को न्योता दें, या तारीखों वाला पोल बनाएं (हर विकल्प के पास की घड़ी)। पोल खत्म होने पर सबसे ज़्यादा वोट वाला समय यहां दिखेगा।"
+  },
+  "calendar.next": {
+    "pt-BR": "Próximo",
+    "en": "Next up",
+    "es": "Próximo",
+    "de": "Als Nächstes",
+    "zh-CN": "下一个",
+    "ru": "Ближайшее",
+    "ja": "次の予定",
+    "ko": "다음 일정",
+    "hi": "अगला"
+  },
+  "calendar.nothingAhead": {
+    "pt-BR": "Nada pela frente por enquanto.",
+    "en": "Nothing ahead for now.",
+    "es": "Nada por delante por ahora.",
+    "de": "Vorerst steht nichts an.",
+    "zh-CN": "暂时没有即将到来的安排。",
+    "ru": "Пока ничего не запланировано.",
+    "ja": "今のところ予定はありません。",
+    "ko": "아직 예정된 일정이 없습니다.",
+    "hi": "फ़िलहाल आगे कुछ नहीं है।"
+  },
+  "calendar.going_one": {
+    "pt-BR": "{count} vai",
+    "en": "{count} going",
+    "es": "va {count}",
+    "de": "{count} kommt",
+    "ru": "{count} идёт",
+    "hi": "{count} जा रहा है"
+  },
+  "calendar.going_other": {
+    "pt-BR": "{count} vão",
+    "en": "{count} going",
+    "es": "van {count}",
+    "de": "{count} kommen",
+    "zh-CN": "{count} 人参加",
+    "ru": "{count} идут",
+    "ja": "{count} 人参加",
+    "ko": "{count}명 참석",
+    "hi": "{count} जा रहे हैं"
+  },
+  "calendar.going_few": {
+    "ru": "{count} идут"
+  },
+  "calendar.going_many": {
+    "ru": "{count} идут"
+  },
+  "calendar.cancelConfirm_one": {
+    "pt-BR": "Avisar {count} pessoa?",
+    "en": "Tell {count} person?",
+    "es": "¿Avisar a {count} persona?",
+    "de": "{count} Person benachrichtigen?",
+    "ru": "Сообщить {count} человеку?",
+    "hi": "{count} व्यक्ति को बताएं?"
+  },
+  "calendar.cancelConfirm_other": {
+    "pt-BR": "Avisar {count} pessoas?",
+    "en": "Tell {count} people?",
+    "es": "¿Avisar a {count} personas?",
+    "de": "{count} Personen benachrichtigen?",
+    "zh-CN": "通知 {count} 人？",
+    "ru": "Сообщить {count} людям?",
+    "ja": "{count} 人に知らせますか？",
+    "ko": "{count}명에게 알릴까요?",
+    "hi": "{count} लोगों को बताएं?"
+  },
+  "calendar.cancelConfirm_few": {
+    "ru": "Сообщить {count} людям?"
+  },
+  "calendar.cancelConfirm_many": {
+    "ru": "Сообщить {count} людям?"
+  },
+  "calendar.eventsCount_one": {
+    "pt-BR": "{count} evento",
+    "en": "{count} event",
+    "es": "{count} evento",
+    "de": "{count} Termin",
+    "ru": "{count} событие",
+    "hi": "{count} इवेंट"
+  },
+  "calendar.eventsCount_other": {
+    "pt-BR": "{count} eventos",
+    "en": "{count} events",
+    "es": "{count} eventos",
+    "de": "{count} Termine",
+    "zh-CN": "{count} 个活动",
+    "ru": "{count} событий",
+    "ja": "{count} 件の予定",
+    "ko": "일정 {count}개",
+    "hi": "{count} इवेंट"
+  },
+  "calendar.eventsCount_few": {
+    "ru": "{count} события"
+  },
+  "calendar.eventsCount_many": {
+    "ru": "{count} событий"
+  },
+  "calendar.upcomingCount_one": {
+    "pt-BR": "{count} pela frente",
+    "en": "{count} ahead",
+    "es": "{count} por delante",
+    "de": "{count} anstehend",
+    "ru": "{count} предстоит",
+    "hi": "{count} आगे"
+  },
+  "calendar.upcomingCount_other": {
+    "pt-BR": "{count} pela frente",
+    "en": "{count} ahead",
+    "es": "{count} por delante",
+    "de": "{count} anstehend",
+    "zh-CN": "即将到来 {count} 个",
+    "ru": "{count} предстоит",
+    "ja": "今後 {count} 件",
+    "ko": "예정 {count}개",
+    "hi": "{count} आगे"
+  },
+  "calendar.upcomingCount_few": {
+    "ru": "{count} предстоят"
+  },
+  "calendar.upcomingCount_many": {
+    "ru": "{count} предстоит"
+  },
+  "calendar.past_one": {
+    "pt-BR": "{count} anterior",
+    "en": "{count} earlier",
+    "es": "{count} anterior",
+    "de": "{count} früherer",
+    "ru": "{count} прошедшее",
+    "hi": "{count} पिछला"
+  },
+  "calendar.past_other": {
+    "pt-BR": "{count} anteriores",
+    "en": "{count} earlier",
+    "es": "{count} anteriores",
+    "de": "{count} frühere",
+    "zh-CN": "{count} 个过去的",
+    "ru": "{count} прошедших",
+    "ja": "過去 {count} 件",
+    "ko": "지난 일정 {count}개",
+    "hi": "{count} पिछले"
+  },
+  "calendar.past_few": {
+    "ru": "{count} прошедших"
+  },
+  "calendar.past_many": {
+    "ru": "{count} прошедших"
+  },
+  "calendar.rel.minutes": {
+    "pt-BR": "em {n} min",
+    "en": "in {n} min",
+    "es": "en {n} min",
+    "de": "in {n} Min.",
+    "zh-CN": "{n} 分钟后",
+    "ru": "через {n} мин",
+    "ja": "{n} 分後",
+    "ko": "{n}분 후",
+    "hi": "{n} मिनट में"
+  },
+  "calendar.rel.hours": {
+    "pt-BR": "em {n} h",
+    "en": "in {n} h",
+    "es": "en {n} h",
+    "de": "in {n} Std.",
+    "zh-CN": "{n} 小时后",
+    "ru": "через {n} ч",
+    "ja": "{n} 時間後",
+    "ko": "{n}시간 후",
+    "hi": "{n} घंटे में"
+  },
+  "calendar.rel.tomorrow": {
+    "pt-BR": "amanhã",
+    "en": "tomorrow",
+    "es": "mañana",
+    "de": "morgen",
+    "zh-CN": "明天",
+    "ru": "завтра",
+    "ja": "明日",
+    "ko": "내일",
+    "hi": "कल"
+  },
+  "calendar.rel.earlierToday": {
+    "pt-BR": "hoje mais cedo",
+    "en": "earlier today",
+    "es": "hoy más temprano",
+    "de": "heute früher",
+    "zh-CN": "今天早些时候",
+    "ru": "сегодня раньше",
+    "ja": "今日の早い時間",
+    "ko": "오늘 이른 시간",
+    "hi": "आज पहले"
+  },
+  "calendar.rel.days_one": {
+    "pt-BR": "em {count} dia",
+    "en": "in {count} day",
+    "es": "en {count} día",
+    "de": "in {count} Tag",
+    "ru": "через {count} день",
+    "hi": "{count} दिन में"
+  },
+  "calendar.rel.days_other": {
+    "pt-BR": "em {count} dias",
+    "en": "in {count} days",
+    "es": "en {count} días",
+    "de": "in {count} Tagen",
+    "zh-CN": "{count} 天后",
+    "ru": "через {count} дней",
+    "ja": "{count} 日後",
+    "ko": "{count}일 후",
+    "hi": "{count} दिन में"
+  },
+  "calendar.rel.days_few": {
+    "ru": "через {count} дня"
+  },
+  "calendar.rel.days_many": {
+    "ru": "через {count} дней"
+  },
+  "calendar.rel.daysAgo_one": {
+    "pt-BR": "há {count} dia",
+    "en": "{count} day ago",
+    "es": "hace {count} día",
+    "de": "vor {count} Tag",
+    "ru": "{count} день назад",
+    "hi": "{count} दिन पहले"
+  },
+  "calendar.rel.daysAgo_other": {
+    "pt-BR": "há {count} dias",
+    "en": "{count} days ago",
+    "es": "hace {count} días",
+    "de": "vor {count} Tagen",
+    "zh-CN": "{count} 天前",
+    "ru": "{count} дней назад",
+    "ja": "{count} 日前",
+    "ko": "{count}일 전",
+    "hi": "{count} दिन पहले"
+  },
+  "calendar.rel.daysAgo_few": {
+    "ru": "{count} дня назад"
+  },
+  "calendar.rel.daysAgo_many": {
+    "ru": "{count} дней назад"
+  },
+  "calendar.rel.weeks_one": {
+    "pt-BR": "em {count} semana",
+    "en": "in {count} week",
+    "es": "en {count} semana",
+    "de": "in {count} Woche",
+    "ru": "через {count} неделю",
+    "hi": "{count} हफ़्ते में"
+  },
+  "calendar.rel.weeks_other": {
+    "pt-BR": "em {count} semanas",
+    "en": "in {count} weeks",
+    "es": "en {count} semanas",
+    "de": "in {count} Wochen",
+    "zh-CN": "{count} 周后",
+    "ru": "через {count} недель",
+    "ja": "{count} 週間後",
+    "ko": "{count}주 후",
+    "hi": "{count} हफ़्ते में"
+  },
+  "calendar.rel.weeks_few": {
+    "ru": "через {count} недели"
+  },
+  "calendar.rel.weeks_many": {
+    "ru": "через {count} недель"
+  },
+  "calendar.rel.weeksAgo_one": {
+    "pt-BR": "há {count} semana",
+    "en": "{count} week ago",
+    "es": "hace {count} semana",
+    "de": "vor {count} Woche",
+    "ru": "{count} неделю назад",
+    "hi": "{count} हफ़्ते पहले"
+  },
+  "calendar.rel.weeksAgo_other": {
+    "pt-BR": "há {count} semanas",
+    "en": "{count} weeks ago",
+    "es": "hace {count} semanas",
+    "de": "vor {count} Wochen",
+    "zh-CN": "{count} 周前",
+    "ja": "{count} 週間前",
+    "ko": "{count}주 전",
+    "ru": "{count} недель назад",
+    "hi": "{count} हफ़्ते पहले"
+  },
+  "calendar.rel.weeksAgo_few": {
+    "ru": "{count} недели назад"
+  },
+  "calendar.rel.weeksAgo_many": {
+    "ru": "{count} недель назад"
+  },
+  "calendar.new": {
+    "pt-BR": "Novo evento",
+    "en": "New event",
+    "es": "Nuevo evento",
+    "de": "Neuer Termin",
+    "zh-CN": "新建活动",
+    "ru": "Новое событие",
+    "ja": "新しい予定",
+    "ko": "새 일정",
+    "hi": "नया इवेंट"
+  },
+  "calendar.newOnDay": {
+    "pt-BR": "Novo evento neste dia",
+    "en": "New event on this day",
+    "es": "Nuevo evento este día",
+    "de": "Neuer Termin an diesem Tag",
+    "zh-CN": "在这一天新建活动",
+    "ru": "Новое событие в этот день",
+    "ja": "この日に予定を追加",
+    "ko": "이 날에 새 일정",
+    "hi": "इस दिन नया इवेंट"
+  },
+  "calendar.form.heading": {
+    "pt-BR": "Novo evento",
+    "en": "New event",
+    "es": "Nuevo evento",
+    "de": "Neuer Termin",
+    "zh-CN": "新建活动",
+    "ru": "Новое событие",
+    "ja": "新しい予定",
+    "ko": "새 일정",
+    "hi": "नया इवेंट"
+  },
+  "calendar.form.title": {
+    "pt-BR": "Nome",
+    "en": "Name",
+    "es": "Nombre",
+    "de": "Name",
+    "zh-CN": "名称",
+    "ru": "Название",
+    "ja": "名前",
+    "ko": "이름",
+    "hi": "नाम"
+  },
+  "calendar.form.titlePlaceholder": {
+    "pt-BR": "Ex.: Jogatina de sexta",
+    "en": "E.g. Friday game night",
+    "es": "Ej.: Noche de juegos del viernes",
+    "de": "z. B. Spieleabend am Freitag",
+    "zh-CN": "例如：周五游戏夜",
+    "ru": "Напр.: игровой вечер в пятницу",
+    "ja": "例：金曜のゲーム会",
+    "ko": "예: 금요일 게임의 밤",
+    "hi": "जैसे: शुक्रवार की गेम नाइट"
+  },
+  "calendar.form.date": {
+    "pt-BR": "Dia",
+    "en": "Day",
+    "es": "Día",
+    "de": "Tag",
+    "zh-CN": "日期",
+    "ru": "День",
+    "ja": "日付",
+    "ko": "날짜",
+    "hi": "दिन"
+  },
+  "calendar.form.time": {
+    "pt-BR": "Hora",
+    "en": "Time",
+    "es": "Hora",
+    "de": "Uhrzeit",
+    "zh-CN": "时间",
+    "ru": "Время",
+    "ja": "時刻",
+    "ko": "시간",
+    "hi": "समय"
+  },
+  "calendar.form.description": {
+    "pt-BR": "Descrição",
+    "en": "Description",
+    "es": "Descripción",
+    "de": "Beschreibung",
+    "zh-CN": "描述",
+    "ru": "Описание",
+    "ja": "説明",
+    "ko": "설명",
+    "hi": "विवरण"
+  },
+  "calendar.form.descriptionPlaceholder": {
+    "pt-BR": "Opcional: o que vai rolar, em qual sala, o que levar…",
+    "en": "Optional: what's happening, which room, what to bring…",
+    "es": "Opcional: qué va a pasar, en qué sala, qué llevar…",
+    "de": "Optional: was geplant ist, in welchem Raum, was mitzubringen ist …",
+    "zh-CN": "可选：要做什么、在哪个房间、需要带什么……",
+    "ru": "Необязательно: что будет, в какой комнате, что взять с собой…",
+    "ja": "任意：何をするか、どの部屋か、持ち物など…",
+    "ko": "선택: 무엇을 하는지, 어느 방인지, 무엇을 가져올지…",
+    "hi": "वैकल्पिक: क्या होगा, किस रूम में, क्या लाना है…"
+  },
+  "calendar.form.invite": {
+    "pt-BR": "Convidar",
+    "en": "Invite",
+    "es": "Invitar",
+    "de": "Einladen",
+    "zh-CN": "邀请",
+    "ru": "Пригласить",
+    "ja": "招待",
+    "ko": "초대",
+    "hi": "आमंत्रित करें"
+  },
+  "calendar.form.inviteHint": {
+    "pt-BR": "Seus amigos e as pessoas dos seus servidores. Cada uma recebe um convite e pode aceitar ou recusar.",
+    "en": "Your friends and the people in your servers. Each one gets an invite and can accept or decline it.",
+    "es": "Tus amigos y las personas de tus servidores. Cada una recibe una invitación y puede aceptarla o rechazarla.",
+    "de": "Deine Freunde und die Leute auf deinen Servern. Alle bekommen eine Einladung und können sie annehmen oder ablehnen.",
+    "zh-CN": "你的好友和你所在服务器的成员。每个人都会收到邀请，可以接受或拒绝。",
+    "ru": "Ваши друзья и участники ваших серверов. Каждый получит приглашение и сможет принять или отклонить его.",
+    "ja": "フレンドと、同じサーバーのメンバーです。それぞれに招待が届き、参加または辞退できます。",
+    "ko": "친구와 내 서버의 사람들이에요. 각자 초대를 받고 수락하거나 거절할 수 있어요.",
+    "hi": "आपके दोस्त और आपके सर्वर के लोग। हर किसी को न्योता मिलेगा, जिसे वे स्वीकार या अस्वीकार कर सकते हैं।"
+  },
+  "calendar.form.invitedCount": {
+    "pt-BR": "Convidados: {n}",
+    "en": "Invited: {n}",
+    "es": "Invitados: {n}",
+    "de": "Eingeladen: {n}",
+    "zh-CN": "已邀请：{n}",
+    "ru": "Приглашено: {n}",
+    "ja": "招待：{n}",
+    "ko": "초대: {n}",
+    "hi": "आमंत्रित: {n}"
+  },
+  "calendar.form.uninvite": {
+    "pt-BR": "Tirar {name} do convite",
+    "en": "Remove {name} from the invite",
+    "es": "Quitar a {name} de la invitación",
+    "de": "{name} wieder ausladen",
+    "zh-CN": "取消邀请 {name}",
+    "ru": "Убрать {name} из приглашения",
+    "ja": "{name} の招待を取り消す",
+    "ko": "{name} 초대 취소",
+    "hi": "{name} को न्योते से हटाएं"
+  },
+  "calendar.form.search": {
+    "pt-BR": "Buscar pelo nome",
+    "en": "Search by name",
+    "es": "Buscar por nombre",
+    "de": "Nach Namen suchen",
+    "zh-CN": "按名称搜索",
+    "ru": "Поиск по имени",
+    "ja": "名前で検索",
+    "ko": "이름으로 검색",
+    "hi": "नाम से खोजें"
+  },
+  "calendar.form.noneFound": {
+    "pt-BR": "Ninguém com esse nome entre seus amigos e servidores.",
+    "en": "No one by that name among your friends and servers.",
+    "es": "Nadie con ese nombre entre tus amigos y servidores.",
+    "de": "Niemand mit diesem Namen unter deinen Freunden und Servern.",
+    "zh-CN": "在你的好友和服务器中没有找到这个名字。",
+    "ru": "Среди ваших друзей и серверов нет никого с таким именем.",
+    "ja": "フレンドとサーバーにその名前の人はいません。",
+    "ko": "친구와 서버에 그 이름을 가진 사람이 없어요.",
+    "hi": "आपके दोस्तों और सर्वर में इस नाम का कोई नहीं है।"
+  },
+  "calendar.form.nobody": {
+    "pt-BR": "Você ainda não tem amigos nem pessoas em servidores para convidar.",
+    "en": "You don't have friends or people in servers to invite yet.",
+    "es": "Todavía no tienes amigos ni personas en servidores a quienes invitar.",
+    "de": "Du hast noch keine Freunde oder Leute auf Servern, die du einladen kannst.",
+    "zh-CN": "你还没有可以邀请的好友或服务器成员。",
+    "ru": "Пока некого пригласить: нет друзей и участников серверов.",
+    "ja": "招待できるフレンドやサーバーのメンバーがまだいません。",
+    "ko": "아직 초대할 친구나 서버 멤버가 없어요.",
+    "hi": "अभी आपके पास न्योता देने के लिए दोस्त या सर्वर के लोग नहीं हैं।"
+  },
+  "calendar.form.friend": {
+    "pt-BR": "Amigo",
+    "en": "Friend",
+    "es": "Amigo",
+    "de": "Freund",
+    "zh-CN": "好友",
+    "ru": "Друг",
+    "ja": "フレンド",
+    "ko": "친구",
+    "hi": "दोस्त"
+  },
+  "calendar.form.create": {
+    "pt-BR": "Criar evento",
+    "en": "Create event",
+    "es": "Crear evento",
+    "de": "Termin erstellen",
+    "zh-CN": "创建活动",
+    "ru": "Создать событие",
+    "ja": "予定を作成",
+    "ko": "일정 만들기",
+    "hi": "इवेंट बनाएं"
+  },
+  "calendar.form.creating": {
+    "pt-BR": "Criando…",
+    "en": "Creating…",
+    "es": "Creando…",
+    "de": "Wird erstellt …",
+    "zh-CN": "正在创建……",
+    "ru": "Создаём…",
+    "ja": "作成中…",
+    "ko": "만드는 중…",
+    "hi": "बन रहा है…"
+  },
+  "calendar.form.needTitle": {
+    "pt-BR": "Dê um nome ao evento.",
+    "en": "Give the event a name.",
+    "es": "Ponle un nombre al evento.",
+    "de": "Gib dem Termin einen Namen.",
+    "zh-CN": "请给活动起个名字。",
+    "ru": "Дайте событию название.",
+    "ja": "予定に名前を付けてください。",
+    "ko": "일정에 이름을 붙여 주세요.",
+    "hi": "इवेंट को एक नाम दें।"
+  },
+  "calendar.form.needFuture": {
+    "pt-BR": "Escolha um dia e uma hora que ainda não passaram.",
+    "en": "Pick a day and time that haven't gone by yet.",
+    "es": "Elige un día y una hora que todavía no hayan pasado.",
+    "de": "Wähle einen Tag und eine Uhrzeit, die noch nicht vorbei sind.",
+    "zh-CN": "请选择一个尚未过去的日期和时间。",
+    "ru": "Выберите день и время, которые ещё не прошли.",
+    "ja": "まだ過ぎていない日時を選んでください。",
+    "ko": "아직 지나지 않은 날짜와 시간을 골라 주세요.",
+    "hi": "ऐसा दिन और समय चुनें जो अभी बीता न हो।"
+  },
+  "calendar.form.tooLong": {
+    "pt-BR": "A descrição pode ter até 1000 caracteres.",
+    "en": "The description can be up to 1000 characters.",
+    "es": "La descripción puede tener hasta 1000 caracteres.",
+    "de": "Die Beschreibung darf höchstens 1000 Zeichen lang sein.",
+    "zh-CN": "描述最多 1000 个字符。",
+    "ru": "Описание может быть не длиннее 1000 символов.",
+    "ja": "説明は 1000 文字までです。",
+    "ko": "설명은 1000자까지 쓸 수 있어요.",
+    "hi": "विवरण में अधिकतम 1000 अक्षर हो सकते हैं।"
+  },
+  "calendar.form.tooMany": {
+    "pt-BR": "Dá para convidar até {max} pessoas.",
+    "en": "You can invite up to {max} people.",
+    "es": "Puedes invitar hasta {max} personas.",
+    "de": "Du kannst bis zu {max} Personen einladen.",
+    "zh-CN": "最多可以邀请 {max} 人。",
+    "ru": "Можно пригласить до {max} человек.",
+    "ja": "招待できるのは {max} 人までです。",
+    "ko": "최대 {max}명까지 초대할 수 있어요.",
+    "hi": "आप अधिकतम {max} लोगों को न्योता दे सकते हैं।"
+  },
+  "calendar.form.notInvitable": {
+    "pt-BR": "Alguém da lista não pode mais ser convidado. Tire e tente de novo.",
+    "en": "Someone on the list can't be invited anymore. Remove them and try again.",
+    "es": "Alguien de la lista ya no puede ser invitado. Quítalo e inténtalo de nuevo.",
+    "de": "Jemand auf der Liste kann nicht mehr eingeladen werden. Entferne die Person und versuche es noch einmal.",
+    "zh-CN": "列表中有人已无法被邀请。请移除后重试。",
+    "ru": "Кого-то из списка больше нельзя пригласить. Уберите его и попробуйте снова.",
+    "ja": "リストの中に招待できなくなった人がいます。外してからもう一度お試しください。",
+    "ko": "목록에 더 이상 초대할 수 없는 사람이 있어요. 빼고 다시 시도해 주세요.",
+    "hi": "सूची में कोई ऐसा है जिसे अब न्योता नहीं दिया जा सकता। उसे हटाकर फिर से कोशिश करें।"
+  },
+  "calendar.error.create": {
+    "pt-BR": "Não deu para criar o evento. Tente de novo.",
+    "en": "Couldn't create the event. Try again.",
+    "es": "No se pudo crear el evento. Inténtalo de nuevo.",
+    "de": "Der Termin konnte nicht erstellt werden. Versuche es noch einmal.",
+    "zh-CN": "无法创建活动，请重试。",
+    "ru": "Не удалось создать событие. Попробуйте снова.",
+    "ja": "予定を作成できませんでした。もう一度お試しください。",
+    "ko": "일정을 만들지 못했어요. 다시 시도해 주세요.",
+    "hi": "इवेंट नहीं बन सका। फिर से कोशिश करें।"
+  },
+  "calendar.error.accept": {
+    "pt-BR": "Não deu para aceitar o convite. Tente de novo.",
+    "en": "Couldn't accept the invite. Try again.",
+    "es": "No se pudo aceptar la invitación. Inténtalo de nuevo.",
+    "de": "Die Einladung konnte nicht angenommen werden. Versuche es noch einmal.",
+    "zh-CN": "无法接受邀请，请重试。",
+    "ru": "Не удалось принять приглашение. Попробуйте снова.",
+    "ja": "招待を承諾できませんでした。もう一度お試しください。",
+    "ko": "초대를 수락하지 못했어요. 다시 시도해 주세요.",
+    "hi": "न्योता स्वीकार नहीं हो सका। फिर से कोशिश करें।"
+  },
+  "calendar.created": {
+    "pt-BR": "{title} está na sua agenda",
+    "en": "{title} is in your calendar",
+    "es": "{title} está en tu agenda",
+    "de": "{title} ist in deinem Kalender",
+    "zh-CN": "{title} 已加入你的日程",
+    "ru": "{title} — в вашем календаре",
+    "ja": "{title} を予定に追加しました",
+    "ko": "{title}이(가) 일정에 추가됐어요",
+    "hi": "{title} आपके कैलेंडर में है"
+  },
+  "calendar.accepted": {
+    "pt-BR": "Você vai: {title}",
+    "en": "You're going: {title}",
+    "es": "Vas a ir: {title}",
+    "de": "Du bist dabei: {title}",
+    "zh-CN": "你会参加：{title}",
+    "ru": "Вы идёте: {title}",
+    "ja": "参加します：{title}",
+    "ko": "참석해요: {title}",
+    "hi": "आप जा रहे हैं: {title}"
+  },
+  "calendar.invite": {
+    "pt-BR": "Convite",
+    "en": "Invite",
+    "es": "Invitación",
+    "de": "Einladung",
+    "zh-CN": "邀请",
+    "ru": "Приглашение",
+    "ja": "招待",
+    "ko": "초대",
+    "hi": "न्योता"
+  },
+  "calendar.accept": {
+    "pt-BR": "Aceitar",
+    "en": "Accept",
+    "es": "Aceptar",
+    "de": "Annehmen",
+    "zh-CN": "接受",
+    "ru": "Принять",
+    "ja": "参加する",
+    "ko": "수락",
+    "hi": "स्वीकार करें"
+  },
+  "calendar.refuse": {
+    "pt-BR": "Recusar",
+    "en": "Decline",
+    "es": "Rechazar",
+    "de": "Ablehnen",
+    "zh-CN": "拒绝",
+    "ru": "Отклонить",
+    "ja": "辞退する",
+    "ko": "거절",
+    "hi": "अस्वीकार करें"
+  },
+  "calendar.waiting": {
+    "pt-BR": "Sem resposta ainda: {names}",
+    "en": "No answer yet: {names}",
+    "es": "Sin respuesta aún: {names}",
+    "de": "Noch keine Antwort: {names}",
+    "zh-CN": "尚未回复：{names}",
+    "ru": "Ещё не ответили: {names}",
+    "ja": "未回答：{names}",
+    "ko": "아직 답하지 않음: {names}",
+    "hi": "अभी जवाब नहीं: {names}"
+  },
+  "calendar.refusedBy": {
+    "pt-BR": "Não vão: {names}",
+    "en": "Not going: {names}",
+    "es": "No van: {names}",
+    "de": "Kommen nicht: {names}",
+    "zh-CN": "不参加：{names}",
+    "ru": "Не придут: {names}",
+    "ja": "不参加：{names}",
+    "ko": "불참: {names}",
+    "hi": "नहीं जा रहे: {names}"
+  },
+  "calendar.yoursEvent": {
+    "pt-BR": "Seu evento",
+    "en": "Your event",
+    "es": "Tu evento",
+    "de": "Dein Termin",
+    "zh-CN": "你的活动",
+    "ru": "Ваше событие",
+    "ja": "あなたの予定",
+    "ko": "내 일정",
+    "hi": "आपका इवेंट"
+  },
+  "calendar.createdBy": {
+    "pt-BR": "Convite de {name}",
+    "en": "Invite from {name}",
+    "es": "Invitación de {name}",
+    "de": "Einladung von {name}",
+    "zh-CN": "来自 {name} 的邀请",
+    "ru": "Приглашение от {name}",
+    "ja": "{name} からの招待",
+    "ko": "{name}님의 초대",
+    "hi": "{name} का न्योता"
+  },
+  "calendar.createdByYou": {
+    "pt-BR": "Criado por você",
+    "en": "Made by you",
+    "es": "Creado por ti",
+    "de": "Von dir erstellt",
+    "zh-CN": "由你创建",
+    "ru": "Создано вами",
+    "ja": "あなたが作成",
+    "ko": "내가 만든 일정",
+    "hi": "आपने बनाया"
+  },
+  "calendar.notice.invited": {
+    "pt-BR": "{name} te convidou: {title}",
+    "en": "{name} invited you: {title}",
+    "es": "{name} te invitó: {title}",
+    "de": "{name} hat dich eingeladen: {title}",
+    "zh-CN": "{name} 邀请了你：{title}",
+    "ru": "{name} приглашает вас: {title}",
+    "ja": "{name} から招待：{title}",
+    "ko": "{name}님이 초대했어요: {title}",
+    "hi": "{name} ने आपको न्योता दिया: {title}"
+  },
+  "calendar.notice.accepted": {
+    "pt-BR": "{name} aceitou o convite",
+    "en": "{name} accepted the invite",
+    "es": "{name} aceptó la invitación",
+    "de": "{name} hat die Einladung angenommen",
+    "zh-CN": "{name} 接受了邀请",
+    "ru": "{name} принял(а) приглашение",
+    "ja": "{name} が招待を承諾しました",
+    "ko": "{name}님이 초대를 수락했어요",
+    "hi": "{name} ने न्योता स्वीकार किया"
+  },
+  "calendar.notice.refused": {
+    "pt-BR": "{name} recusou o convite",
+    "en": "{name} declined the invite",
+    "es": "{name} rechazó la invitación",
+    "de": "{name} hat die Einladung abgelehnt",
+    "zh-CN": "{name} 拒绝了邀请",
+    "ru": "{name} отклонил(а) приглашение",
+    "ja": "{name} が招待を辞退しました",
+    "ko": "{name}님이 초대를 거절했어요",
+    "hi": "{name} ने न्योता अस्वीकार किया"
+  },
+  "calendar.form.when": {
+    "pt-BR": "Quando",
+    "en": "When",
+    "es": "Cuándo",
+    "de": "Wann",
+    "zh-CN": "时间",
+    "ru": "Когда",
+    "ja": "日時",
+    "ko": "언제",
+    "hi": "कब"
+  },
+  "calendar.form.inviteServer": {
+    "pt-BR": "Convidar um servidor inteiro",
+    "en": "Invite a whole server",
+    "es": "Invitar a un servidor entero",
+    "de": "Einen ganzen Server einladen",
+    "zh-CN": "邀请整个服务器",
+    "ru": "Пригласить весь сервер",
+    "ja": "サーバー全体を招待",
+    "ko": "서버 전체 초대",
+    "hi": "पूरे सर्वर को आमंत्रित करें"
+  },
+  "calendar.form.inviteServerHint": {
+    "pt-BR": "Todos do servidor recebem o convite, inclusive quem entrar depois. Aparecem os servidores que você gerencia.",
+    "en": "Everyone in the server gets the invite, including whoever joins later. Servers you manage are listed.",
+    "es": "Todos en el servidor reciben la invitación, incluso quien entre después. Se muestran los servidores que administras.",
+    "de": "Alle im Server erhalten die Einladung, auch wer später beitritt. Angezeigt werden die Server, die du verwaltest.",
+    "zh-CN": "服务器中的每个人都会收到邀请，包括之后加入的人。这里列出你管理的服务器。",
+    "ru": "Приглашение получат все участники сервера, включая тех, кто вступит позже. Показаны серверы, которыми вы управляете.",
+    "ja": "サーバーの全員に招待が届きます（後から参加した人も含む）。あなたが管理するサーバーが表示されます。",
+    "ko": "서버의 모든 사람이 초대를 받으며, 나중에 들어오는 사람도 포함됩니다. 내가 관리하는 서버가 표시됩니다.",
+    "hi": "सर्वर के सभी लोगों को आमंत्रण मिलेगा, बाद में जुड़ने वालों को भी। आपके प्रबंधित सर्वर दिखाए गए हैं।"
+  },
+  "calendar.form.serverMembers": {
+    "pt-BR": "Membros: {n}",
+    "en": "Members: {n}",
+    "es": "Miembros: {n}",
+    "de": "Mitglieder: {n}",
+    "zh-CN": "成员：{n}",
+    "ru": "Участники: {n}",
+    "ja": "メンバー：{n}",
+    "ko": "멤버: {n}",
+    "hi": "सदस्य: {n}"
+  },
+  "calendar.wholeServer": {
+    "pt-BR": "Todos de {name}",
+    "en": "All of {name}",
+    "es": "Todo {name}",
+    "de": "Ganz {name}",
+    "zh-CN": "{name} 全体",
+    "ru": "Весь {name}",
+    "ja": "{name} の全員",
+    "ko": "{name} 전체",
+    "hi": "{name} के सभी"
+  },
+  "calendar.serverWaiting": {
+    "pt-BR": "Ainda sem resposta em {name}: {n}",
+    "en": "No answer yet in {name}: {n}",
+    "es": "Aún sin respuesta en {name}: {n}",
+    "de": "Noch keine Antwort in {name}: {n}",
+    "zh-CN": "{name} 中尚未回复：{n}",
+    "ru": "Ещё не ответили в {name}: {n}",
+    "ja": "{name} で未回答：{n}",
+    "ko": "{name}에서 아직 응답 없음: {n}",
+    "hi": "{name} में अभी तक जवाब नहीं: {n}"
+  }
+}

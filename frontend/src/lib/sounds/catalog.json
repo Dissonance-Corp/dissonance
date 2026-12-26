@@ -1,0 +1,1330 @@
+{
+ "sounds": {
+  "ak-alarmed": {
+   "source": "akx",
+   "seconds": 0.25,
+   "name": "Alarmed"
+  },
+  "ak-calm": {
+   "source": "akx",
+   "seconds": 1.37,
+   "name": "Calm"
+  },
+  "ak-chord": {
+   "source": "akx",
+   "seconds": 0.73,
+   "name": "Chord"
+  },
+  "ak-chord2_rev": {
+   "source": "akx",
+   "seconds": 1.3,
+   "name": "Chord 2 rev"
+  },
+  "ak-cloud": {
+   "source": "akx",
+   "seconds": 0.89,
+   "name": "Cloud"
+  },
+  "ak-doorbell": {
+   "source": "akx",
+   "seconds": 1.67,
+   "name": "Doorbell"
+  },
+  "ak-enharpment": {
+   "source": "akx",
+   "seconds": 2.64,
+   "name": "Enharpment"
+  },
+  "ak-glass": {
+   "source": "akx",
+   "seconds": 0.81,
+   "name": "Glass"
+  },
+  "ak-information_block": {
+   "source": "akx",
+   "seconds": 0.97,
+   "name": "Information block"
+  },
+  "ak-newsflash": {
+   "source": "akx",
+   "seconds": 0.19,
+   "name": "Newsflash"
+  },
+  "ak-newsflash_bright": {
+   "source": "akx",
+   "seconds": 0.21,
+   "name": "Newsflash bright"
+  },
+  "ak-polite": {
+   "source": "akx",
+   "seconds": 0.47,
+   "name": "Polite"
+  },
+  "ak-ponderous": {
+   "source": "akx",
+   "seconds": 1.1,
+   "name": "Ponderous"
+  },
+  "ak-sharp": {
+   "source": "akx",
+   "seconds": 0.15,
+   "name": "Sharp"
+  },
+  "ak-sonar": {
+   "source": "akx",
+   "seconds": 2.11,
+   "name": "Sonar"
+  },
+  "ak-taptap": {
+   "source": "akx",
+   "seconds": 0.24,
+   "name": "Taptap"
+  },
+  "ak-tech": {
+   "source": "akx",
+   "seconds": 0.32,
+   "name": "Tech"
+  },
+  "ak-unphased": {
+   "source": "akx",
+   "seconds": 0.67,
+   "name": "Unphased"
+  },
+  "ak-unstrung": {
+   "source": "akx",
+   "seconds": 0.2,
+   "name": "Unstrung"
+  },
+  "ak-wahsup": {
+   "source": "akx",
+   "seconds": 0.96,
+   "name": "Wahs up"
+  },
+  "ak-whistleronic-down": {
+   "source": "akx",
+   "seconds": 0.48,
+   "name": "Whistleronic down"
+  },
+  "an-ariel": {
+   "source": "android",
+   "seconds": 1.37,
+   "name": "Ariel"
+  },
+  "an-atria": {
+   "source": "android",
+   "seconds": 6.0,
+   "name": "Atria"
+  },
+  "an-carme": {
+   "source": "android",
+   "seconds": 0.69,
+   "name": "Carme"
+  },
+  "an-ceres": {
+   "source": "android",
+   "seconds": 0.78,
+   "name": "Ceres"
+  },
+  "an-chargingstarted": {
+   "source": "android",
+   "seconds": 2.73,
+   "name": "Charging started"
+  },
+  "an-dock": {
+   "source": "android",
+   "seconds": 0.22,
+   "name": "Dock"
+  },
+  "an-effect_tick": {
+   "source": "android",
+   "seconds": 0.09,
+   "name": "Effect tick"
+  },
+  "an-elara": {
+   "source": "android",
+   "seconds": 0.96,
+   "name": "Elara"
+  },
+  "an-europa": {
+   "source": "android",
+   "seconds": 0.6,
+   "name": "Europa"
+  },
+  "an-iapetus": {
+   "source": "android",
+   "seconds": 1.09,
+   "name": "Iapetus"
+  },
+  "an-incallnotification": {
+   "source": "android",
+   "seconds": 0.24,
+   "name": "In call notification"
+  },
+  "an-io": {
+   "source": "android",
+   "seconds": 0.92,
+   "name": "Io"
+  },
+  "an-keypressstandard": {
+   "source": "android",
+   "seconds": 0.11,
+   "name": "Keypress standard"
+  },
+  "an-lock": {
+   "source": "android",
+   "seconds": 0.23,
+   "name": "Lock"
+  },
+  "an-lowbattery": {
+   "source": "android",
+   "seconds": 0.78,
+   "name": "Low battery"
+  },
+  "an-luna": {
+   "source": "android",
+   "seconds": 3.12,
+   "name": "Luna"
+  },
+  "an-nfcfailure": {
+   "source": "android",
+   "seconds": 0.61,
+   "name": "Nfcfailure"
+  },
+  "an-nfcinitiated": {
+   "source": "android",
+   "seconds": 0.8,
+   "name": "Nfcinitiated"
+  },
+  "an-nfcsuccess": {
+   "source": "android",
+   "seconds": 0.98,
+   "name": "Nfcsuccess"
+  },
+  "an-nfctransfercomplete": {
+   "source": "android",
+   "seconds": 0.98,
+   "name": "Nfctransfer complete"
+  },
+  "an-nfctransferinitiated": {
+   "source": "android",
+   "seconds": 0.86,
+   "name": "Nfctransfer initiated"
+  },
+  "an-rhea": {
+   "source": "android",
+   "seconds": 0.52,
+   "name": "Rhea"
+  },
+  "an-salacia": {
+   "source": "android",
+   "seconds": 1.31,
+   "name": "Salacia"
+  },
+  "an-sedna": {
+   "source": "android",
+   "seconds": 6.0,
+   "name": "Sedna"
+  },
+  "an-tethys": {
+   "source": "android",
+   "seconds": 0.93,
+   "name": "Tethys"
+  },
+  "an-titan": {
+   "source": "android",
+   "seconds": 0.91,
+   "name": "Titan"
+  },
+  "an-trusted": {
+   "source": "android",
+   "seconds": 0.08,
+   "name": "Trusted"
+  },
+  "an-undock": {
+   "source": "android",
+   "seconds": 0.2,
+   "name": "Undock"
+  },
+  "an-unlock": {
+   "source": "android",
+   "seconds": 0.19,
+   "name": "Unlock"
+  },
+  "an-videorecord": {
+   "source": "android",
+   "seconds": 0.32,
+   "name": "Video record"
+  },
+  "an-videostop": {
+   "source": "android",
+   "seconds": 0.32,
+   "name": "Video stop"
+  },
+  "an-wirelesschargingstarted": {
+   "source": "android",
+   "seconds": 0.79,
+   "name": "Wireless charging started"
+  },
+  "cel-entrada": {
+   "source": "celesta",
+   "seconds": 0.96
+  },
+  "cel-live_fim": {
+   "source": "celesta",
+   "seconds": 1.18
+  },
+  "cel-live_inicio": {
+   "source": "celesta",
+   "seconds": 1.19
+  },
+  "cel-saida": {
+   "source": "celesta",
+   "seconds": 0.99
+  },
+  "cel-video_desliga": {
+   "source": "celesta",
+   "seconds": 0.88
+  },
+  "cel-video_liga": {
+   "source": "celesta",
+   "seconds": 0.86
+  },
+  "el-audio-volume-change": {
+   "source": "elementary",
+   "seconds": 0.09,
+   "name": "Audio volume change"
+  },
+  "el-bell": {
+   "source": "elementary",
+   "seconds": 0.24,
+   "name": "Bell"
+  },
+  "ke-bong_001": {
+   "source": "kenney",
+   "seconds": 0.12,
+   "name": "Bong 1"
+  },
+  "ke-click_002": {
+   "source": "kenney",
+   "seconds": 0.01,
+   "name": "Click 2"
+  },
+  "ke-click_003": {
+   "source": "kenney",
+   "seconds": 0.01,
+   "name": "Click 3"
+  },
+  "ke-click_005": {
+   "source": "kenney",
+   "seconds": 0.01,
+   "name": "Click 5"
+  },
+  "ke-close_002": {
+   "source": "kenney",
+   "seconds": 0.31,
+   "name": "Close 2"
+  },
+  "ke-confirmation_001": {
+   "source": "kenney",
+   "seconds": 0.29,
+   "name": "Confirmation 1"
+  },
+  "ke-confirmation_002": {
+   "source": "kenney",
+   "seconds": 0.54,
+   "name": "Confirmation 2"
+  },
+  "ke-confirmation_003": {
+   "source": "kenney",
+   "seconds": 0.32,
+   "name": "Confirmation 3"
+  },
+  "ke-confirmation_004": {
+   "source": "kenney",
+   "seconds": 0.49,
+   "name": "Confirmation 4"
+  },
+  "ke-drop_001": {
+   "source": "kenney",
+   "seconds": 0.11,
+   "name": "Drop 1"
+  },
+  "ke-drop_002": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "Drop 2"
+  },
+  "ke-drop_004": {
+   "source": "kenney",
+   "seconds": 0.27,
+   "name": "Drop 4"
+  },
+  "ke-glass_001": {
+   "source": "kenney",
+   "seconds": 0.28,
+   "name": "Glass 1"
+  },
+  "ke-glass_002": {
+   "source": "kenney",
+   "seconds": 0.13,
+   "name": "Glass 2"
+  },
+  "ke-glass_003": {
+   "source": "kenney",
+   "seconds": 0.12,
+   "name": "Glass 3"
+  },
+  "ke-glass_005": {
+   "source": "kenney",
+   "seconds": 0.11,
+   "name": "Glass 5"
+  },
+  "ke-glass_006": {
+   "source": "kenney",
+   "seconds": 0.11,
+   "name": "Glass 6"
+  },
+  "ke-maximize_004": {
+   "source": "kenney",
+   "seconds": 0.41,
+   "name": "Maximize 4"
+  },
+  "ke-maximize_005": {
+   "source": "kenney",
+   "seconds": 0.52,
+   "name": "Maximize 5"
+  },
+  "ke-maximize_006": {
+   "source": "kenney",
+   "seconds": 0.38,
+   "name": "Maximize 6"
+  },
+  "ke-maximize_007": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "Maximize 7"
+  },
+  "ke-maximize_008": {
+   "source": "kenney",
+   "seconds": 0.23,
+   "name": "Maximize 8"
+  },
+  "ke-maximize_009": {
+   "source": "kenney",
+   "seconds": 0.22,
+   "name": "Maximize 9"
+  },
+  "ke-minimize_004": {
+   "source": "kenney",
+   "seconds": 0.42,
+   "name": "Minimize 4"
+  },
+  "ke-minimize_005": {
+   "source": "kenney",
+   "seconds": 0.53,
+   "name": "Minimize 5"
+  },
+  "ke-minimize_006": {
+   "source": "kenney",
+   "seconds": 0.37,
+   "name": "Minimize 6"
+  },
+  "ke-minimize_007": {
+   "source": "kenney",
+   "seconds": 0.18,
+   "name": "Minimize 7"
+  },
+  "ke-minimize_008": {
+   "source": "kenney",
+   "seconds": 0.21,
+   "name": "Minimize 8"
+  },
+  "ke-minimize_009": {
+   "source": "kenney",
+   "seconds": 0.21,
+   "name": "Minimize 9"
+  },
+  "ke-pluck_001": {
+   "source": "kenney",
+   "seconds": 0.1,
+   "name": "Pluck 1"
+  },
+  "ke-question_001": {
+   "source": "kenney",
+   "seconds": 0.49,
+   "name": "Question 1"
+  },
+  "ke-question_002": {
+   "source": "kenney",
+   "seconds": 0.33,
+   "name": "Question 2"
+  },
+  "ke-question_003": {
+   "source": "kenney",
+   "seconds": 0.33,
+   "name": "Question 3"
+  },
+  "ke-question_004": {
+   "source": "kenney",
+   "seconds": 0.33,
+   "name": "Question 4"
+  },
+  "ke-select_001": {
+   "source": "kenney",
+   "seconds": 0.04,
+   "name": "Select 1"
+  },
+  "ke-select_002": {
+   "source": "kenney",
+   "seconds": 0.04,
+   "name": "Select 2"
+  },
+  "ke-select_003": {
+   "source": "kenney",
+   "seconds": 0.27,
+   "name": "Select 3"
+  },
+  "ke-switch_002": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "Switch 2"
+  },
+  "ke-switch_003": {
+   "source": "kenney",
+   "seconds": 0.26,
+   "name": "Switch 3"
+  },
+  "ke-switch_004": {
+   "source": "kenney",
+   "seconds": 0.2,
+   "name": "Switch 4"
+  },
+  "ke-switch_005": {
+   "source": "kenney",
+   "seconds": 0.2,
+   "name": "Switch 5"
+  },
+  "ke-switch_006": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "Switch 6"
+  },
+  "ke-switch_007": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "Switch 7"
+  },
+  "ke-tick_002": {
+   "source": "kenney",
+   "seconds": 0.02,
+   "name": "Tick 2"
+  },
+  "ke-tick_004": {
+   "source": "kenney",
+   "seconds": 0.05,
+   "name": "Tick 4"
+  },
+  "ke-toggle_001": {
+   "source": "kenney",
+   "seconds": 0.14,
+   "name": "Toggle 1"
+  },
+  "ke-toggle_002": {
+   "source": "kenney",
+   "seconds": 0.14,
+   "name": "Toggle 2"
+  },
+  "ke-toggle_003": {
+   "source": "kenney",
+   "seconds": 0.14,
+   "name": "Toggle 3"
+  },
+  "ke-toggle_004": {
+   "source": "kenney",
+   "seconds": 0.07,
+   "name": "Toggle 4"
+  },
+  "ku-click3": {
+   "source": "kenney",
+   "seconds": 0.09,
+   "name": "UI click 3"
+  },
+  "ku-mouserelease1": {
+   "source": "kenney",
+   "seconds": 0.07,
+   "name": "UI mouserelease 1"
+  },
+  "ku-switch6": {
+   "source": "kenney",
+   "seconds": 0.3,
+   "name": "UI switch 6"
+  },
+  "ku-switch7": {
+   "source": "kenney",
+   "seconds": 0.19,
+   "name": "UI switch 7"
+  },
+  "ku-switch8": {
+   "source": "kenney",
+   "seconds": 0.17,
+   "name": "UI switch 8"
+  },
+  "ku-switch9": {
+   "source": "kenney",
+   "seconds": 0.17,
+   "name": "UI switch 9"
+  },
+  "oc-audio-volume-change": {
+   "source": "ocean",
+   "seconds": 0.27,
+   "name": "Audio volume change"
+  },
+  "oc-bell-window-system": {
+   "source": "ocean",
+   "seconds": 0.6,
+   "name": "Bell window system"
+  },
+  "oc-button-pressed": {
+   "source": "ocean",
+   "seconds": 0.07,
+   "name": "Button pressed"
+  },
+  "oc-button-pressed-modifier": {
+   "source": "ocean",
+   "seconds": 0.07,
+   "name": "Button pressed modifier"
+  },
+  "oc-completion-fail": {
+   "source": "ocean",
+   "seconds": 0.37,
+   "name": "Completion fail"
+  },
+  "oc-completion-partial": {
+   "source": "ocean",
+   "seconds": 0.39,
+   "name": "Completion partial"
+  },
+  "oc-completion-rotation": {
+   "source": "ocean",
+   "seconds": 0.38,
+   "name": "Completion rotation"
+  },
+  "oc-completion-success": {
+   "source": "ocean",
+   "seconds": 0.3,
+   "name": "Completion success"
+  },
+  "oc-desktop-logout": {
+   "source": "ocean",
+   "seconds": 1.55,
+   "name": "Desktop logout"
+  },
+  "oc-device-added": {
+   "source": "ocean",
+   "seconds": 0.9,
+   "name": "Device added"
+  },
+  "oc-device-removed": {
+   "source": "ocean",
+   "seconds": 0.88,
+   "name": "Device removed"
+  },
+  "oc-dialog-information": {
+   "source": "ocean",
+   "seconds": 0.73,
+   "name": "Dialog information"
+  },
+  "oc-dialog-question": {
+   "source": "ocean",
+   "seconds": 1.01,
+   "name": "Dialog question"
+  },
+  "oc-dialog-warning": {
+   "source": "ocean",
+   "seconds": 0.97,
+   "name": "Dialog warning"
+  },
+  "oc-dialog-warning-auth": {
+   "source": "ocean",
+   "seconds": 0.71,
+   "name": "Dialog warning auth"
+  },
+  "oc-message-new-email": {
+   "source": "ocean",
+   "seconds": 0.31,
+   "name": "Message new email"
+  },
+  "oc-message-new-instant": {
+   "source": "ocean",
+   "seconds": 1.04,
+   "name": "Message new instant"
+  },
+  "oc-outcome-failure": {
+   "source": "ocean",
+   "seconds": 0.88,
+   "name": "Outcome failure"
+  },
+  "oc-outcome-success": {
+   "source": "ocean",
+   "seconds": 0.86,
+   "name": "Outcome success"
+  },
+  "oc-phone-incoming-call": {
+   "source": "ocean",
+   "seconds": 2.4,
+   "name": "Phone incoming call"
+  },
+  "oc-power-plug": {
+   "source": "ocean",
+   "seconds": 0.89,
+   "name": "Power plug"
+  },
+  "oc-power-unplug": {
+   "source": "ocean",
+   "seconds": 0.85,
+   "name": "Power unplug"
+  },
+  "oc-service-login": {
+   "source": "ocean",
+   "seconds": 0.94,
+   "name": "Service login"
+  },
+  "oc-service-logout": {
+   "source": "ocean",
+   "seconds": 0.77,
+   "name": "Service logout"
+  },
+  "syn-calling": {
+   "source": "dissonance",
+   "seconds": 0.87
+  },
+  "syn-deafen": {
+   "source": "dissonance",
+   "seconds": 0.29
+  },
+  "syn-message": {
+   "source": "dissonance",
+   "seconds": 0.25
+  },
+  "syn-mute": {
+   "source": "dissonance",
+   "seconds": 0.17
+  },
+  "syn-nudge": {
+   "source": "dissonance",
+   "seconds": 0.71
+  },
+  "syn-ring": {
+   "source": "dissonance",
+   "seconds": 0.93
+  },
+  "syn-undeafen": {
+   "source": "dissonance",
+   "seconds": 0.29
+  },
+  "syn-unmute": {
+   "source": "dissonance",
+   "seconds": 0.17
+  },
+  "syn-unwatch": {
+   "source": "dissonance",
+   "seconds": 0.33
+  },
+  "syn-watch": {
+   "source": "dissonance",
+   "seconds": 0.31
+  }
+ },
+ "packs": {
+  "dissonance": {
+   "callEnded": [
+    "ke-minimize_006",
+    0
+   ],
+   "calling": [
+    "syn-calling",
+    -4
+   ],
+   "cameraOff": [
+    "ke-switch_002",
+    -2
+   ],
+   "cameraOn": [
+    "an-videorecord",
+    -2
+   ],
+   "deafen": [
+    "syn-deafen",
+    -3
+   ],
+   "disconnected": [
+    "oc-outcome-failure",
+    0
+   ],
+   "dm": [
+    "oc-message-new-instant",
+    0
+   ],
+   "friendOnline": [
+    "ke-glass_001",
+    -3
+   ],
+   "liveStart": [
+    "an-wirelesschargingstarted",
+    0
+   ],
+   "liveStop": [
+    "oc-power-unplug",
+    0
+   ],
+   "mention": [
+    "an-titan",
+    1
+   ],
+   "message": [
+    "syn-message",
+    0
+   ],
+   "moved": [
+    "ke-maximize_009",
+    0
+   ],
+   "mute": [
+    "syn-mute",
+    -3
+   ],
+   "nudge": [
+    "ak-doorbell",
+    2
+   ],
+   "personJoin": [
+    "an-ceres",
+    0
+   ],
+   "personLeave": [
+    "oc-device-removed",
+    2.5
+   ],
+   "pttOff": [
+    "an-trusted",
+    -6
+   ],
+   "pttOn": [
+    "an-effect_tick",
+    -6
+   ],
+   "reconnected": [
+    "oc-device-added",
+    0
+   ],
+   "reply": [
+    "oc-dialog-information",
+    0
+   ],
+   "ring": [
+    "an-atria",
+    0
+   ],
+   "sent": [
+    "oc-button-pressed",
+    -8
+   ],
+   "undeafen": [
+    "syn-undeafen",
+    -3
+   ],
+   "unmute": [
+    "syn-unmute",
+    -3
+   ],
+   "voiceJoin": [
+    "oc-completion-success",
+    2.5
+   ],
+   "voiceLeave": [
+    "oc-completion-fail",
+    2.5
+   ],
+   "watchStart": [
+    "syn-watch",
+    -4
+   ],
+   "watchStop": [
+    "syn-unwatch",
+    -4
+   ]
+  },
+  "ocean": {
+   "callEnded": [
+    "oc-desktop-logout",
+    0
+   ],
+   "calling": [
+    "oc-dialog-question",
+    -4
+   ],
+   "cameraOff": [
+    "oc-button-pressed",
+    -2
+   ],
+   "cameraOn": [
+    "oc-button-pressed-modifier",
+    -2
+   ],
+   "deafen": [
+    "oc-device-removed",
+    -6
+   ],
+   "disconnected": [
+    "oc-outcome-failure",
+    0
+   ],
+   "dm": [
+    "oc-message-new-instant",
+    0
+   ],
+   "friendOnline": [
+    "oc-completion-success",
+    -3
+   ],
+   "liveStart": [
+    "oc-power-plug",
+    0
+   ],
+   "liveStop": [
+    "oc-power-unplug",
+    0
+   ],
+   "mention": [
+    "oc-completion-partial",
+    1
+   ],
+   "message": [
+    "oc-message-new-email",
+    0
+   ],
+   "moved": [
+    "oc-completion-rotation",
+    0
+   ],
+   "mute": [
+    "oc-button-pressed",
+    -3
+   ],
+   "nudge": [
+    "oc-dialog-warning-auth",
+    2
+   ],
+   "personJoin": [
+    "oc-completion-success",
+    0
+   ],
+   "personLeave": [
+    "oc-completion-fail",
+    0
+   ],
+   "pttOff": [
+    "oc-button-pressed",
+    -8
+   ],
+   "pttOn": [
+    "oc-button-pressed-modifier",
+    -8
+   ],
+   "reconnected": [
+    "oc-device-added",
+    0
+   ],
+   "reply": [
+    "oc-dialog-information",
+    0
+   ],
+   "ring": [
+    "oc-phone-incoming-call",
+    0
+   ],
+   "sent": [
+    "oc-button-pressed",
+    -8
+   ],
+   "undeafen": [
+    "oc-device-added",
+    -6
+   ],
+   "unmute": [
+    "oc-button-pressed-modifier",
+    -3
+   ],
+   "voiceJoin": [
+    "oc-service-login",
+    2
+   ],
+   "voiceLeave": [
+    "oc-service-logout",
+    2
+   ],
+   "watchStart": [
+    "oc-audio-volume-change",
+    -4
+   ],
+   "watchStop": [
+    "oc-button-pressed",
+    -6
+   ]
+  },
+  "material": {
+   "callEnded": [
+    "an-lowbattery",
+    0
+   ],
+   "calling": [
+    "an-incallnotification",
+    -4
+   ],
+   "cameraOff": [
+    "an-videostop",
+    -2
+   ],
+   "cameraOn": [
+    "an-videorecord",
+    -2
+   ],
+   "deafen": [
+    "an-lock",
+    -1
+   ],
+   "disconnected": [
+    "an-nfcfailure",
+    0
+   ],
+   "dm": [
+    "an-io",
+    0
+   ],
+   "friendOnline": [
+    "an-carme",
+    -3
+   ],
+   "liveStart": [
+    "an-wirelesschargingstarted",
+    0
+   ],
+   "liveStop": [
+    "an-chargingstarted",
+    0
+   ],
+   "mention": [
+    "an-titan",
+    1
+   ],
+   "message": [
+    "an-tethys",
+    0
+   ],
+   "moved": [
+    "an-dock",
+    0
+   ],
+   "mute": [
+    "an-lock",
+    -3
+   ],
+   "nudge": [
+    "an-nfcinitiated",
+    2
+   ],
+   "personJoin": [
+    "an-ceres",
+    0
+   ],
+   "personLeave": [
+    "an-europa",
+    0
+   ],
+   "pttOff": [
+    "an-trusted",
+    -6
+   ],
+   "pttOn": [
+    "an-effect_tick",
+    -6
+   ],
+   "reconnected": [
+    "an-nfcsuccess",
+    0
+   ],
+   "reply": [
+    "an-iapetus",
+    0
+   ],
+   "ring": [
+    "an-luna",
+    0
+   ],
+   "sent": [
+    "an-keypressstandard",
+    -8
+   ],
+   "undeafen": [
+    "an-unlock",
+    -1
+   ],
+   "unmute": [
+    "an-unlock",
+    -3
+   ],
+   "voiceJoin": [
+    "an-nfctransferinitiated",
+    0
+   ],
+   "voiceLeave": [
+    "an-undock",
+    0
+   ],
+   "watchStart": [
+    "an-trusted",
+    -4
+   ],
+   "watchStop": [
+    "an-effect_tick",
+    -4
+   ]
+  },
+  "minimal": {
+   "callEnded": [
+    "ke-close_002",
+    0
+   ],
+   "calling": [
+    "ke-drop_004",
+    -4
+   ],
+   "cameraOff": [
+    "ke-toggle_001",
+    -2
+   ],
+   "cameraOn": [
+    "ke-toggle_002",
+    -2
+   ],
+   "deafen": [
+    "ke-minimize_007",
+    -3
+   ],
+   "disconnected": [
+    "ke-question_004",
+    0
+   ],
+   "dm": [
+    "ke-confirmation_004",
+    0
+   ],
+   "friendOnline": [
+    "ke-glass_001",
+    -3
+   ],
+   "liveStart": [
+    "ke-maximize_004",
+    0
+   ],
+   "liveStop": [
+    "ke-minimize_004",
+    0
+   ],
+   "mention": [
+    "ke-question_001",
+    1
+   ],
+   "message": [
+    "ke-drop_002",
+    0
+   ],
+   "moved": [
+    "ke-maximize_009",
+    0
+   ],
+   "mute": [
+    "ke-toggle_004",
+    -3
+   ],
+   "nudge": [
+    "ke-question_002",
+    2
+   ],
+   "personJoin": [
+    "ke-maximize_008",
+    0
+   ],
+   "personLeave": [
+    "ke-minimize_008",
+    0
+   ],
+   "pttOff": [
+    "ke-tick_002",
+    -6
+   ],
+   "pttOn": [
+    "ke-tick_004",
+    -6
+   ],
+   "reconnected": [
+    "ke-confirmation_001",
+    0
+   ],
+   "reply": [
+    "ke-confirmation_003",
+    0
+   ],
+   "ring": [
+    "ke-confirmation_002",
+    0
+   ],
+   "sent": [
+    "ke-drop_001",
+    -8
+   ],
+   "undeafen": [
+    "ke-maximize_007",
+    -3
+   ],
+   "unmute": [
+    "ke-toggle_003",
+    -3
+   ],
+   "voiceJoin": [
+    "ke-maximize_006",
+    0
+   ],
+   "voiceLeave": [
+    "ke-minimize_006",
+    0
+   ],
+   "watchStart": [
+    "ke-glass_002",
+    -4
+   ],
+   "watchStop": [
+    "ke-glass_005",
+    -4
+   ]
+  },
+  "classic": {
+   "callEnded": [
+    "ak-chord2_rev",
+    0
+   ],
+   "calling": [
+    "syn-calling",
+    -4
+   ],
+   "cameraOff": [
+    "cel-video_desliga",
+    -3.5
+   ],
+   "cameraOn": [
+    "cel-video_liga",
+    -3.5
+   ],
+   "deafen": [
+    "syn-deafen",
+    -3
+   ],
+   "disconnected": [
+    "ak-ponderous",
+    0
+   ],
+   "dm": [
+    "ak-polite",
+    0
+   ],
+   "friendOnline": [
+    "ak-newsflash_bright",
+    -3
+   ],
+   "liveStart": [
+    "cel-live_inicio",
+    -1.6
+   ],
+   "liveStop": [
+    "cel-live_fim",
+    -1.6
+   ],
+   "mention": [
+    "ak-information_block",
+    1
+   ],
+   "message": [
+    "syn-message",
+    0
+   ],
+   "moved": [
+    "ak-taptap",
+    0
+   ],
+   "mute": [
+    "syn-mute",
+    -3
+   ],
+   "nudge": [
+    "syn-nudge",
+    2
+   ],
+   "personJoin": [
+    "cel-entrada",
+    0
+   ],
+   "personLeave": [
+    "cel-saida",
+    0
+   ],
+   "pttOff": [
+    "ke-tick_002",
+    -6
+   ],
+   "pttOn": [
+    "ke-tick_004",
+    -6
+   ],
+   "reconnected": [
+    "ak-cloud",
+    0
+   ],
+   "reply": [
+    "ak-chord",
+    0
+   ],
+   "ring": [
+    "syn-ring",
+    0
+   ],
+   "sent": [
+    "ak-taptap",
+    -8
+   ],
+   "undeafen": [
+    "syn-undeafen",
+    -3
+   ],
+   "unmute": [
+    "syn-unmute",
+    -3
+   ],
+   "voiceJoin": [
+    "cel-entrada",
+    -3.5
+   ],
+   "voiceLeave": [
+    "cel-saida",
+    -3.5
+   ],
+   "watchStart": [
+    "syn-watch",
+    -4
+   ],
+   "watchStop": [
+    "syn-unwatch",
+    -4
+   ]
+  }
+ }
+}

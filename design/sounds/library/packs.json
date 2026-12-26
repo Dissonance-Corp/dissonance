@@ -1,0 +1,749 @@
+{
+ "packs": {
+  "dissonance": {
+   "voiceJoin": [
+    "oc:completion-success",
+    2.5
+   ],
+   "voiceLeave": [
+    "oc:completion-fail",
+    2.5
+   ],
+   "personJoin": [
+    "an:Ceres",
+    0
+   ],
+   "personLeave": [
+    "oc:device-removed",
+    2.5
+   ],
+   "moved": [
+    "ke:maximize_009",
+    0
+   ],
+   "disconnected": [
+    "oc:outcome-failure",
+    0
+   ],
+   "reconnected": [
+    "oc:device-added",
+    0
+   ],
+   "callEnded": [
+    "ke:minimize_006",
+    0
+   ],
+   "liveStart": [
+    "an:WirelessChargingStarted",
+    0
+   ],
+   "liveStop": [
+    "oc:power-unplug",
+    0
+   ],
+   "watchStart": [
+    "syn:watch",
+    -4
+   ],
+   "watchStop": [
+    "syn:unwatch",
+    -4
+   ],
+   "cameraOn": [
+    "an:VideoRecord",
+    -2
+   ],
+   "cameraOff": [
+    "ke:switch_002",
+    -2
+   ],
+   "mute": [
+    "syn:mute",
+    -3
+   ],
+   "unmute": [
+    "syn:unmute",
+    -3
+   ],
+   "deafen": [
+    "syn:deafen",
+    -3
+   ],
+   "undeafen": [
+    "syn:undeafen",
+    -3
+   ],
+   "pttOn": [
+    "an:Effect_Tick",
+    -6
+   ],
+   "pttOff": [
+    "an:Trusted",
+    -6
+   ],
+   "message": [
+    "syn:message",
+    0
+   ],
+   "dm": [
+    "oc:message-new-instant",
+    0
+   ],
+   "mention": [
+    "an:Titan",
+    1
+   ],
+   "reply": [
+    "oc:dialog-information",
+    0
+   ],
+   "sent": [
+    "oc:button-pressed",
+    -8
+   ],
+   "friendOnline": [
+    "ke:glass_001",
+    -3
+   ],
+   "nudge": [
+    "ak:Doorbell",
+    2
+   ],
+   "ring": [
+    "an:Atria",
+    0
+   ],
+   "calling": [
+    "syn:calling",
+    -4
+   ]
+  },
+  "ocean": {
+   "voiceJoin": [
+    "oc:service-login",
+    2
+   ],
+   "voiceLeave": [
+    "oc:service-logout",
+    2
+   ],
+   "personJoin": [
+    "oc:completion-success",
+    0
+   ],
+   "personLeave": [
+    "oc:completion-fail",
+    0
+   ],
+   "moved": [
+    "oc:completion-rotation",
+    0
+   ],
+   "disconnected": [
+    "oc:outcome-failure",
+    0
+   ],
+   "reconnected": [
+    "oc:device-added",
+    0
+   ],
+   "callEnded": [
+    "oc:desktop-logout",
+    0
+   ],
+   "liveStart": [
+    "oc:power-plug",
+    0
+   ],
+   "liveStop": [
+    "oc:power-unplug",
+    0
+   ],
+   "watchStart": [
+    "oc:audio-volume-change",
+    -4
+   ],
+   "watchStop": [
+    "oc:button-pressed",
+    -6
+   ],
+   "cameraOn": [
+    "oc:button-pressed-modifier",
+    -2
+   ],
+   "cameraOff": [
+    "oc:button-pressed",
+    -2
+   ],
+   "mute": [
+    "oc:button-pressed",
+    -3
+   ],
+   "unmute": [
+    "oc:button-pressed-modifier",
+    -3
+   ],
+   "deafen": [
+    "oc:device-removed",
+    -6
+   ],
+   "undeafen": [
+    "oc:device-added",
+    -6
+   ],
+   "pttOn": [
+    "oc:button-pressed-modifier",
+    -8
+   ],
+   "pttOff": [
+    "oc:button-pressed",
+    -8
+   ],
+   "message": [
+    "oc:message-new-email",
+    0
+   ],
+   "dm": [
+    "oc:message-new-instant",
+    0
+   ],
+   "mention": [
+    "oc:completion-partial",
+    1
+   ],
+   "reply": [
+    "oc:dialog-information",
+    0
+   ],
+   "sent": [
+    "oc:button-pressed",
+    -8
+   ],
+   "friendOnline": [
+    "oc:completion-success",
+    -3
+   ],
+   "nudge": [
+    "oc:dialog-warning-auth",
+    2
+   ],
+   "ring": [
+    "oc:phone-incoming-call",
+    0
+   ],
+   "calling": [
+    "oc:dialog-question",
+    -4
+   ]
+  },
+  "material": {
+   "voiceJoin": [
+    "an:NFCTransferInitiated",
+    0
+   ],
+   "voiceLeave": [
+    "an:Undock",
+    0
+   ],
+   "personJoin": [
+    "an:Ceres",
+    0
+   ],
+   "personLeave": [
+    "an:Europa",
+    0
+   ],
+   "moved": [
+    "an:Dock",
+    0
+   ],
+   "disconnected": [
+    "an:NFCFailure",
+    0
+   ],
+   "reconnected": [
+    "an:NFCSuccess",
+    0
+   ],
+   "callEnded": [
+    "an:LowBattery",
+    0
+   ],
+   "liveStart": [
+    "an:WirelessChargingStarted",
+    0
+   ],
+   "liveStop": [
+    "an:ChargingStarted",
+    0
+   ],
+   "watchStart": [
+    "an:Trusted",
+    -4
+   ],
+   "watchStop": [
+    "an:Effect_Tick",
+    -4
+   ],
+   "cameraOn": [
+    "an:VideoRecord",
+    -2
+   ],
+   "cameraOff": [
+    "an:VideoStop",
+    -2
+   ],
+   "mute": [
+    "an:Lock",
+    -3
+   ],
+   "unmute": [
+    "an:Unlock",
+    -3
+   ],
+   "deafen": [
+    "an:Lock",
+    -1
+   ],
+   "undeafen": [
+    "an:Unlock",
+    -1
+   ],
+   "pttOn": [
+    "an:Effect_Tick",
+    -6
+   ],
+   "pttOff": [
+    "an:Trusted",
+    -6
+   ],
+   "message": [
+    "an:Tethys",
+    0
+   ],
+   "dm": [
+    "an:Io",
+    0
+   ],
+   "mention": [
+    "an:Titan",
+    1
+   ],
+   "reply": [
+    "an:Iapetus",
+    0
+   ],
+   "sent": [
+    "an:KeypressStandard",
+    -8
+   ],
+   "friendOnline": [
+    "an:Carme",
+    -3
+   ],
+   "nudge": [
+    "an:NFCInitiated",
+    2
+   ],
+   "ring": [
+    "an:Luna",
+    0
+   ],
+   "calling": [
+    "an:InCallNotification",
+    -4
+   ]
+  },
+  "minimal": {
+   "voiceJoin": [
+    "ke:maximize_006",
+    0
+   ],
+   "voiceLeave": [
+    "ke:minimize_006",
+    0
+   ],
+   "personJoin": [
+    "ke:maximize_008",
+    0
+   ],
+   "personLeave": [
+    "ke:minimize_008",
+    0
+   ],
+   "moved": [
+    "ke:maximize_009",
+    0
+   ],
+   "disconnected": [
+    "ke:question_004",
+    0
+   ],
+   "reconnected": [
+    "ke:confirmation_001",
+    0
+   ],
+   "callEnded": [
+    "ke:close_002",
+    0
+   ],
+   "liveStart": [
+    "ke:maximize_004",
+    0
+   ],
+   "liveStop": [
+    "ke:minimize_004",
+    0
+   ],
+   "watchStart": [
+    "ke:glass_002",
+    -4
+   ],
+   "watchStop": [
+    "ke:glass_005",
+    -4
+   ],
+   "cameraOn": [
+    "ke:toggle_002",
+    -2
+   ],
+   "cameraOff": [
+    "ke:toggle_001",
+    -2
+   ],
+   "mute": [
+    "ke:toggle_004",
+    -3
+   ],
+   "unmute": [
+    "ke:toggle_003",
+    -3
+   ],
+   "deafen": [
+    "ke:minimize_007",
+    -3
+   ],
+   "undeafen": [
+    "ke:maximize_007",
+    -3
+   ],
+   "pttOn": [
+    "ke:tick_004",
+    -6
+   ],
+   "pttOff": [
+    "ke:tick_002",
+    -6
+   ],
+   "message": [
+    "ke:drop_002",
+    0
+   ],
+   "dm": [
+    "ke:confirmation_004",
+    0
+   ],
+   "mention": [
+    "ke:question_001",
+    1
+   ],
+   "reply": [
+    "ke:confirmation_003",
+    0
+   ],
+   "sent": [
+    "ke:drop_001",
+    -8
+   ],
+   "friendOnline": [
+    "ke:glass_001",
+    -3
+   ],
+   "nudge": [
+    "ke:question_002",
+    2
+   ],
+   "ring": [
+    "ke:confirmation_002",
+    0
+   ],
+   "calling": [
+    "ke:drop_004",
+    -4
+   ]
+  },
+  "classic": {
+   "voiceJoin": [
+    "cel:entrada",
+    -3.5
+   ],
+   "voiceLeave": [
+    "cel:saida",
+    -3.5
+   ],
+   "personJoin": [
+    "cel:entrada",
+    0
+   ],
+   "personLeave": [
+    "cel:saida",
+    0
+   ],
+   "moved": [
+    "ak:Taptap",
+    0
+   ],
+   "disconnected": [
+    "ak:Ponderous",
+    0
+   ],
+   "reconnected": [
+    "ak:Cloud",
+    0
+   ],
+   "callEnded": [
+    "ak:Chord2_Rev",
+    0
+   ],
+   "liveStart": [
+    "cel:live_inicio",
+    -1.6
+   ],
+   "liveStop": [
+    "cel:live_fim",
+    -1.6
+   ],
+   "watchStart": [
+    "syn:watch",
+    -4
+   ],
+   "watchStop": [
+    "syn:unwatch",
+    -4
+   ],
+   "cameraOn": [
+    "cel:video_liga",
+    -3.5
+   ],
+   "cameraOff": [
+    "cel:video_desliga",
+    -3.5
+   ],
+   "mute": [
+    "syn:mute",
+    -3
+   ],
+   "unmute": [
+    "syn:unmute",
+    -3
+   ],
+   "deafen": [
+    "syn:deafen",
+    -3
+   ],
+   "undeafen": [
+    "syn:undeafen",
+    -3
+   ],
+   "pttOn": [
+    "ke:tick_004",
+    -6
+   ],
+   "pttOff": [
+    "ke:tick_002",
+    -6
+   ],
+   "message": [
+    "syn:message",
+    0
+   ],
+   "dm": [
+    "ak:Polite",
+    0
+   ],
+   "mention": [
+    "ak:Information_Block",
+    1
+   ],
+   "reply": [
+    "ak:Chord",
+    0
+   ],
+   "sent": [
+    "ak:Taptap",
+    -8
+   ],
+   "friendOnline": [
+    "ak:Newsflash_Bright",
+    -3
+   ],
+   "nudge": [
+    "syn:nudge",
+    2
+   ],
+   "ring": [
+    "syn:ring",
+    0
+   ],
+   "calling": [
+    "syn:calling",
+    -4
+   ]
+  }
+ },
+ "library": [
+  "ak:Alarmed",
+  "ak:Calm",
+  "ak:Chord",
+  "ak:Chord2_Rev",
+  "ak:Cloud",
+  "ak:Doorbell",
+  "ak:Enharpment",
+  "ak:Glass",
+  "ak:Information_Block",
+  "ak:Newsflash",
+  "ak:Newsflash_Bright",
+  "ak:Polite",
+  "ak:Ponderous",
+  "ak:Sharp",
+  "ak:Sonar",
+  "ak:Taptap",
+  "ak:Tech",
+  "ak:Unphased",
+  "ak:Unstrung",
+  "ak:WahsUp",
+  "ak:Whistleronic-Down",
+  "an:Ariel",
+  "an:Atria",
+  "an:Carme",
+  "an:Ceres",
+  "an:ChargingStarted",
+  "an:Dock",
+  "an:Effect_Tick",
+  "an:Elara",
+  "an:Europa",
+  "an:Iapetus",
+  "an:InCallNotification",
+  "an:Io",
+  "an:KeypressStandard",
+  "an:Lock",
+  "an:LowBattery",
+  "an:Luna",
+  "an:NFCFailure",
+  "an:NFCInitiated",
+  "an:NFCSuccess",
+  "an:NFCTransferComplete",
+  "an:NFCTransferInitiated",
+  "an:Rhea",
+  "an:Salacia",
+  "an:Sedna",
+  "an:Tethys",
+  "an:Titan",
+  "an:Trusted",
+  "an:Undock",
+  "an:Unlock",
+  "an:VideoRecord",
+  "an:VideoStop",
+  "an:WirelessChargingStarted",
+  "cel:entrada",
+  "cel:live_fim",
+  "cel:live_inicio",
+  "cel:saida",
+  "cel:video_desliga",
+  "cel:video_liga",
+  "el:audio-volume-change",
+  "el:bell",
+  "ke:bong_001",
+  "ke:click_002",
+  "ke:click_003",
+  "ke:click_005",
+  "ke:close_002",
+  "ke:confirmation_001",
+  "ke:confirmation_002",
+  "ke:confirmation_003",
+  "ke:confirmation_004",
+  "ke:drop_001",
+  "ke:drop_002",
+  "ke:drop_004",
+  "ke:glass_001",
+  "ke:glass_002",
+  "ke:glass_003",
+  "ke:glass_005",
+  "ke:glass_006",
+  "ke:maximize_004",
+  "ke:maximize_005",
+  "ke:maximize_006",
+  "ke:maximize_007",
+  "ke:maximize_008",
+  "ke:maximize_009",
+  "ke:minimize_004",
+  "ke:minimize_005",
+  "ke:minimize_006",
+  "ke:minimize_007",
+  "ke:minimize_008",
+  "ke:minimize_009",
+  "ke:pluck_001",
+  "ke:question_001",
+  "ke:question_002",
+  "ke:question_003",
+  "ke:question_004",
+  "ke:select_001",
+  "ke:select_002",
+  "ke:select_003",
+  "ke:switch_002",
+  "ke:switch_003",
+  "ke:switch_004",
+  "ke:switch_005",
+  "ke:switch_006",
+  "ke:switch_007",
+  "ke:tick_002",
+  "ke:tick_004",
+  "ke:toggle_001",
+  "ke:toggle_002",
+  "ke:toggle_003",
+  "ke:toggle_004",
+  "ku:click3",
+  "ku:mouserelease1",
+  "ku:switch6",
+  "ku:switch7",
+  "ku:switch8",
+  "ku:switch9",
+  "oc:audio-volume-change",
+  "oc:bell-window-system",
+  "oc:button-pressed",
+  "oc:button-pressed-modifier",
+  "oc:completion-fail",
+  "oc:completion-partial",
+  "oc:completion-rotation",
+  "oc:completion-success",
+  "oc:desktop-logout",
+  "oc:device-added",
+  "oc:device-removed",
+  "oc:dialog-information",
+  "oc:dialog-question",
+  "oc:dialog-warning",
+  "oc:dialog-warning-auth",
+  "oc:message-contact-in",
+  "oc:message-contact-out",
+  "oc:message-highlight",
+  "oc:message-new-email",
+  "oc:message-new-instant",
+  "oc:outcome-failure",
+  "oc:outcome-success",
+  "oc:phone-incoming-call",
+  "oc:power-plug",
+  "oc:power-unplug",
+  "oc:service-login",
+  "oc:service-logout",
+  "syn:calling",
+  "syn:deafen",
+  "syn:message",
+  "syn:mute",
+  "syn:nudge",
+  "syn:ring",
+  "syn:undeafen",
+  "syn:unmute",
+  "syn:unwatch",
+  "syn:watch"
+ ]
+}

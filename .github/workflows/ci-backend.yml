@@ -1,0 +1,99 @@
+# Backend tests (ExUnit, against a Postgres service) on pull requests that
+# touch the backend. On main only when `mix.lock` changes, to save the
+# dependency cache the pull requests restore. Web tests are in
+# ci-web.yml; the native desktop client builds in desktop-release.yml.
+#
+# In the backend's own Elixir image, on GitHub's machines in a public repository and on
+# the self-hosted Linux runners in a private one (docs/self-hosted-runner.md).
+name: CI (backend)
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      # The federation protocol's cases, which the backend checks itself against.
+      - "design/federation/**"
+      - ".github/workflows/ci-backend.yml"
+  # Only to fill the dependency cache: a pull request can restore what main saved,
+  # never what another pull request saved, so without this every PR compiled every
+  # dependency (and downloaded `vix` from GitHub, which failed with 504s). Runs
+  # only when the dependencies change, which is rare.
+  push:
+    branches: [main]
+    paths:
+      - "backend/mix.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests
+    # A pull request from a fork never runs on the self-hosted runners
+    # (docs/self-hosted-runner.md, "Pull requests from forks").
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    # The Elixir and Erlang of backend/Dockerfile, on Debian (glibc), not Alpine (musl):
+    # Erlang up to 27.3.4.19 sized its alternate signal stack with SIGSTKSZ, a fixed constant on musl,
+    # and on GitHub's newer CPUs (larger register state) the kernel refuses it, so the
+    # VM aborted before running anything ("Failed to set alternate signal stack").
+    # glibc sizes it for the CPU it runs on. Erlang does too from 27.3.4.20 on, so the
+    # Alpine images now start there as well; this job stays on Debian.
+    container: hexpm/elixir:1.18.6-erlang-27.3.4.21-debian-bookworm-20261218
+    services:
+      # Reached by name from the job's container.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: dissonance
+          POSTGRES_PASSWORD: dissonance
+        options: >-
+          --health-cmd "pg_isready -U dissonance"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      # Per-user limits keep their counters here (Dissonance.RateLimit.Storage).
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      MIX_ENV: test
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379
+    steps:
+      - name: Tools
+        working-directory: .
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git build-essential ca-certificates
+      - uses: actions/checkout@v4
+      - run: mix local.hex --force && mix local.rebar --force
+      - uses: actions/cache@v6
+        with:
+          path: |
+            backend/deps
+            backend/_build
+          # Built against Debian's glibc: not the Alpine (musl) caches.
+          key: mix-debian-${{ hashFiles('backend/mix.lock') }}
+          restore-keys: mix-debian-
+      - run: mix deps.get
+      - run: mix compile --warnings-as-errors
+      # With POSTGRES_HOST set, the script just runs `mix test` against it.
+      - run: scripts/test.sh
+
+      # The container runs as root: hand the runner's folder back to its user,
+      # or the next job that checks out on the host (E2E) can't write to it.
+      - name: Give the runner folder back to its user
+        if: always() && runner.environment == 'self-hosted'
+        working-directory: .
+        run: chown -R "$(stat -c %u:%g "$RUNNER_WORKSPACE")" "$RUNNER_WORKSPACE"

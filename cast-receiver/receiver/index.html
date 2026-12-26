@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dissonance</title>
+    <link rel="icon" href="logo.png" />
+    <link rel="stylesheet" href="receiver.css" />
+    <!-- SDK oficial do Web Receiver (CAF). Não é hospedado por nós. -->
+    <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+    <!-- livekit-client (Apache-2.0), na versão vendorizada em vendor/. O Receiver não tem build.
+         Os polyfills vêm antes: o Chromium de algumas TVs é antigo. -->
+    <script src="vendor/polyfills.js"></script>
+    <script src="vendor/livekit-client.umd.js"></script>
+  </head>
+  <body>
+    <video id="screen" autoplay playsinline muted></video>
+
+    <div id="overlay" data-mode="waiting">
+      <img class="logo" src="logo.png" alt="" />
+      <div class="brand">Dissonance</div>
+      <div id="title" class="title"></div>
+      <div id="spinner" class="spinner" hidden></div>
+      <div id="message" class="message"></div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

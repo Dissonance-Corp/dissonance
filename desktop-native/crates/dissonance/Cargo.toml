@@ -1,0 +1,118 @@
+[package]
+name = "dissonance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Dissonance — fully native desktop client (egui): servers, chat, DMs, game activity"
+
+[[bin]]
+name = "dissonance"
+path = "src/main.rs"
+
+[dependencies]
+dissonance-core = { path = "../dissonance-core" }
+eframe = { version = "0.31", default-features = false, features = [
+    "glow",
+    "default_fonts",
+    "wayland",
+    "x11",
+    # Window size/position remembered between runs.
+    "persistence",
+] }
+raw-window-handle = "0.6"
+egui = "0.31"
+# Which combining marks the fonts can draw (already egui's font parser).
+ab_glyph = "0.2"
+# Reads a link's host as the picture loader (ureq) does (`markdown::gif_host`).
+url = "2"
+# Fetches pictures (avatars, server icons, attachments) over HTTP. They are
+# decoded by our own loader, off the UI thread (`image_loader.rs`): egui_extras'
+# own decoders run inside the frame and froze the window.
+egui_extras = { version = "0.31", default-features = false, features = ["http"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "unstable-locales"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+# Pasting images and copied files into the composer (egui only pastes text).
+# Already built for egui-winit's clipboard, with the same features.
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
+rfd = "0.15"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+webbrowser = "1"
+auto-launch = "0.6"
+sys-locale = "0.3.2"
+
+# Desktop notifications: D-Bus (native) on Linux/Unix.
+[target.'cfg(unix)'.dependencies]
+notify-rust = "4"
+
+# Tray (and its menu): Windows and macOS. Linux would need GTK/appindicator
+# dev libraries on every builder, so it stays without a tray for now.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+tray-icon = "0.26"
+muda = "0.21"
+
+# macOS: the pointer of whoever controls this computer (overlay_mac.rs) and the windows of
+# the overlay over games (game_overlay/sys_mac.rs).
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+dispatch2 = "0.3"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "bitflags", "block2", "libc", "NSApplication", "NSBitmapImageRep", "NSColor", "NSControl", "NSEvent", "NSFont", "NSGraphics", "NSImage", "NSImageRep", "NSImageView", "NSOpenGL", "NSPanel", "NSResponder", "NSRunningApplication", "NSScreen", "NSText", "NSTextField", "NSView", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
+objc2-foundation = "0.3"
+
+# The overlay over games under X11 (`game_overlay/sys_x11.rs`): its windows are placed,
+# shown and asked for frames through the X server. Already in the tree (the window
+# library, the call's keys); `glx` is only its list of OpenGL configurations.
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["glx", "randr", "res", "resource_manager", "shape", "xinput"] }
+
+# Windows: toasts (WinRT), the app's AppUserModelID (taskbar identity and
+# the toast's name/icon), its registry entry.
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_HiDpi", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# Taskbar badge (badge.rs).
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+tauri-winrt-notification = "0.8"
+winreg = "0.56"
+
+[target.'cfg(target_os = "windows")'.build-dependencies]
+# Exe icon and version info (build.rs).
+winresource = "0.1"
+
+# `cargo deb -p dissonance` (see packaging/package.sh)
+[package.metadata.deb]
+name = "dissonance"
+maintainer = "Dissonance maintainers"
+copyright = "Dissonance contributors"
+extended-description = "Native desktop client for Dissonance: servers, chat, DMs, voice, video, screen sharing, optional end-to-end encryption."
+section = "net"
+priority = "optional"
+depends = "libc6 (>= 2.35), libglib2.0-0 | libglib2.0-0t64, libdbus-1-3, libasound2 | libasound2t64, libxkbcommon0"
+recommends = "pipewire-pulse | pulseaudio, xdg-desktop-portal, gnome-keyring | kwalletmanager"
+assets = [
+    ["target/release/dissonance", "usr/bin/", "755"],
+    # The video helper (packaging/ffmpeg/fetch.sh puts it next to the binary),
+    # where the app looks for it, with its licenses.
+    ["target/release/dissonance-ffmpeg", "usr/lib/dissonance/", "755"],
+    ["target/release/dissonance-ffmpeg.txt", "usr/share/doc/dissonance/", "644"],
+    ["../../packaging/ffmpeg/licenses/*.txt", "usr/share/doc/dissonance/", "644"],
+    ["../../packaging/linux/dissonance.desktop", "usr/share/applications/", "644"],
+    ["../../assets/icon-16.png", "usr/share/icons/hicolor/16x16/apps/dissonance.png", "644"],
+    ["../../assets/icon-32.png", "usr/share/icons/hicolor/32x32/apps/dissonance.png", "644"],
+    ["../../assets/icon-48.png", "usr/share/icons/hicolor/48x48/apps/dissonance.png", "644"],
+    ["../../assets/icon-64.png", "usr/share/icons/hicolor/64x64/apps/dissonance.png", "644"],
+    ["../../assets/icon-128.png", "usr/share/icons/hicolor/128x128/apps/dissonance.png", "644"],
+    ["../../assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/dissonance.png", "644"],
+    ["../../assets/icon-512.png", "usr/share/icons/hicolor/512x512/apps/dissonance.png", "644"],
+]

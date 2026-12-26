@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<pre id="out">running…</pre>
+<script type="module">
+  // The page only starts the worker and shows what it answers; run.mjs reads it.
+  const phase = new URLSearchParams(location.search).get('phase') ?? 'first'
+  const worker = new Worker('./worker.js', { type: 'module' })
+  const done = async (result) => {
+    // Asking the browser not to evict the storage is only possible from the page.
+    result.persistGranted = navigator.storage?.persist ? await navigator.storage.persist() : null
+    window.__result = result
+    document.getElementById('out').textContent = JSON.stringify(result, null, 2)
+    document.title = 'done'
+  }
+  worker.onmessage = (e) => done(e.data)
+  worker.onerror = (e) => done({ phase, error: e.message || 'the worker failed to start' })
+  worker.postMessage(phase)
+</script>

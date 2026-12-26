@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Dissonance</title>
+    <!-- The startup update window (main.js). Same look as the native app's (startup_update.rs).
+         The main process fills it by calling setState(); this page has no bridge of its own. -->
+    <style>
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      body {
+        background: #17171d;
+        color: #e6e5f0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-app-region: drag; /* frameless: drag it by anywhere */
+        cursor: default;
+      }
+      .logo { width: 112px; height: 112px; margin-top: 64px; animation: breath 2.86s ease-in-out infinite; }
+      .glitch { animation: glitch 1.5s steps(1, end) infinite; transform: translateX(7px); }
+      #status { margin-top: 54px; font-size: 14px; min-height: 18px; text-align: center; padding: 0 16px; }
+      .bar { position: relative; width: 184px; height: 6px; margin-top: 14px; border-radius: 3px; background: #2a2935; overflow: hidden; }
+      .fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 3px; background: #7667f5; }
+      .bar.busy .fill { width: 56px; animation: sweep 1.96s ease-in-out infinite alternate; }
+      .bar:not(.busy) .fill { transition: width 0.25s ease-out; min-width: 6px; }
+      #version { margin-top: auto; margin-bottom: 15px; font-size: 11px; color: #8c8aa0; }
+
+      @keyframes breath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+      /* Three quick jumps of the middle slice, then rest: the same as the native app. */
+      @keyframes glitch {
+        0% { transform: translateX(13px); }
+        5.33% { transform: translateX(1px); }
+        10.67% { transform: translateX(10px); }
+        16% { transform: translateX(7px); }
+      }
+      @keyframes sweep { from { left: 0; } to { left: 128px; } }
+      @media (prefers-reduced-motion: reduce) {
+        .logo, .glitch, .bar.busy .fill { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9184FF" /><stop offset="1" stop-color="#5B4BE3" />
+        </linearGradient>
+        <clipPath id="top"><rect width="100" height="43" /></clipPath>
+        <clipPath id="mid"><rect y="43" width="100" height="14" /></clipPath>
+        <clipPath id="bot"><rect y="57" width="100" height="43" /></clipPath>
+        <path id="d" fill-rule="evenodd" d="M27 24 H49 A26 26 0 0 1 49 76 H27 Z M38 35 H49 A15 15 0 0 1 49 65 H38 Z" />
+      </defs>
+      <rect width="100" height="100" rx="22" fill="url(#brand)" />
+      <g transform="translate(-8.86 -4) scale(1.08)">
+        <g clip-path="url(#top)"><use href="#d" fill="#FFFFFF" /></g>
+        <g clip-path="url(#mid)"><g class="glitch"><use href="#d" fill="#C9C1FF" /></g></g>
+        <g clip-path="url(#bot)"><use href="#d" fill="#FFFFFF" /></g>
+      </g>
+    </svg>
+    <div id="status" role="status"></div>
+    <div class="bar busy" id="bar"><div class="fill" id="fill"></div></div>
+    <div id="version"></div>
+    <script>
+      /** { text, percent: number | null (null: not measurable), version } */
+      function setState(state) {
+        document.getElementById('status').textContent = state.text || ''
+        const bar = document.getElementById('bar')
+        const measurable = typeof state.percent === 'number'
+        bar.classList.toggle('busy', !measurable)
+        document.getElementById('fill').style.width = measurable ? `${state.percent}%` : ''
+        if (state.version) document.getElementById('version').textContent = `v${state.version}`
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+# =============================================================================
+# Dissonance — Frontend Dockerfile (PRODUCTION)
+#
+# Stage 1 builds the static site with Vite (Node 22, same major as .tool-versions).
+# Stage 2 serves it with nginx as a non-root user on port 8080.
+#
+# This is separate from ./Dockerfile, which is the dev image used by compose.yaml.
+#
+# UBI_REGISTRY: registry.access.redhat.com serves the same public UBI images as
+# registry.redhat.io without requiring a Red Hat login. Override with
+# --build-arg UBI_REGISTRY=registry.redhat.io if you can authenticate.
+#
+# Build:  podman build -f Dockerfile.prod -t dissonance-frontend .
+# Run:    podman run -p 127.0.0.1:8080:8080 -e BACKEND_URL=http://backend:4000 dissonance-frontend
+# =============================================================================
+ARG UBI_REGISTRY=registry.access.redhat.com
+
+# ---------------------------------------------------------------------------
+# Stage 1: build
+# ---------------------------------------------------------------------------
+FROM ${UBI_REGISTRY}/ubi9/nodejs-22-minimal:latest AS build
+
+WORKDIR /opt/app-root/src
+
+COPY --chown=1001:0 package.json package-lock.json ./
+RUN npm ci
+
+# --chown: the build runs as uid 1001 and writes tsconfig.tsbuildinfo and dist/.
+COPY --chown=1001:0 . .
+RUN npm run build
+
+# ---------------------------------------------------------------------------
+# Stage 2: serve
+# ---------------------------------------------------------------------------
+FROM ${UBI_REGISTRY}/ubi9/nginx-126:latest AS runtime
+
+# Runs as the image's default non-root user (uid 1001).
+# The site is built with base /app/ (vite.config.ts), so it is served from that folder.
+COPY --from=build --chown=1001:0 /opt/app-root/src/dist /opt/app-root/src/app
+COPY --chown=1001:0 nginx.conf.template /opt/app-root/etc/nginx.conf.template
+COPY --chown=1001:0 --chmod=755 docker-entrypoint.sh /opt/app-root/etc/docker-entrypoint.sh
+
+# Where the backend (Phoenix) is reachable from this container. Override at run time.
+ENV BACKEND_URL=http://backend:4000
+
+EXPOSE 8080
+
+ENTRYPOINT ["/opt/app-root/etc/docker-entrypoint.sh"]

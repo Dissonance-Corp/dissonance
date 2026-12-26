@@ -1,0 +1,53 @@
+{
+  "now": 1795000010,
+  "header": {
+    "alg": "EdDSA",
+    "kid": "AioocwqaLYeo",
+    "typ": "JWT"
+  },
+  "description": "An identity token (docs/federation-protocol.md section 6): a JWT signed with EdDSA by the person's home (a.example) for the instance they go to (b.example). b.example accepts it at `now` once; the refused ones are the same claims with one change, and must be refused for that reason.",
+  "key": "a",
+  "token": "eyJhbGciOiJFZERTQSIsImtpZCI6IkFpb29jd3FhTFllbyIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJiLmV4YW1wbGUiLCJhdmF0YXIiOm51bGwsImRpc3BsYXlOYW1lIjoiQW5hIiwiZXhwIjoxNzk1MDAwMTIwLCJpYXQiOjE3OTUwMDAwMDAsImlzcyI6ImEuZXhhbXBsZSIsImp0aSI6IkxwMG9LaTlqVWg4eUd0N2ZSZDZlU3ciLCJzdWIiOiIzYjlmMGMyZC02ZTdhLTRmODEtOWIyYy01ZDRlM2YyYTFiMGMiLCJ1c2UiOiJndWVzdCIsInVzZXJuYW1lIjoiYW5hIn0.z5BVRudI9GuUVeCY25EuNCM3meuQu7my9wqViN76-Qe_V2opaYBMm8Vb8iLz1fOSltaNWaF7fVhUM0R-dENgCQ",
+  "claims": {
+    "aud": "b.example",
+    "avatar": null,
+    "displayName": "Ana",
+    "exp": 1795000120,
+    "iat": 1795000000,
+    "iss": "a.example",
+    "jti": "Lp0oKi9jUh8yGt7fRd6eSw",
+    "sub": "3b9f0c2d-6e7a-4f81-9b2c-5d4e3f2a1b0c",
+    "use": "guest",
+    "username": "ana"
+  },
+  "refused": [
+    {
+      "name": "for another instance",
+      "reason": "wrong_audience",
+      "changes": {
+        "aud": "c.example"
+      }
+    },
+    {
+      "name": "expired",
+      "reason": "expired",
+      "changes": {
+        "exp": 1795000005
+      }
+    },
+    {
+      "name": "not for a guest session",
+      "reason": "invalid",
+      "changes": {
+        "use": "login"
+      }
+    },
+    {
+      "name": "valid for more than five minutes",
+      "reason": "invalid",
+      "changes": {
+        "exp": 1795000301
+      }
+    }
+  ]
+}

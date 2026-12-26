@@ -1,0 +1,32 @@
+# Serve só o Receiver. O HTTPS é do proxy da frente (o mesmo esquema do frontend: o Caddy da VPS
+# termina o TLS e aponta para esta porta).
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		# Ninguém embute o Receiver em outro site. Sem CSP de scripts/mídia de propósito: o CAF carrega
+		# peças próprias e uma política estrita não foi testada num Chromecast; só entra depois de testada.
+		Content-Security-Policy "frame-ancestors 'none'"
+	}
+
+	redir /receiver /receiver/ 301
+
+	handle /receiver/* {
+		# Sem cache longo: uma correção do Receiver tem que chegar à TV na próxima abertura.
+		header Cache-Control "no-cache"
+		root * /srv
+		file_server
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}

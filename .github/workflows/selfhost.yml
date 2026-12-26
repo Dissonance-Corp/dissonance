@@ -1,0 +1,71 @@
+# The setup wizard (`./dissonance`, docs/setup-wizard.md): ShellCheck, then the end-to-end
+# test (infra/selfhost-test/run.sh), which builds a whole instance inside a Docker-in-Docker
+# container and signs in to it. Only when the wizard or what it builds changes; on GitHub's
+# machines in a public repository, on the self-hosted Linux runners in a private one
+# (docs/self-hosted-runner.md). By hand: Actions → "Self-hosted setup" → Run workflow,
+# where `platform: linux/arm64` runs the same test as arm64 (a Raspberry Pi's) under QEMU:
+# about half an hour.
+name: Self-hosted setup
+
+on:
+  pull_request:
+    paths:
+      - "dissonance"
+      - "compose.yaml"
+      - "compose.prod.yaml"
+      - "compose.selfhost.yaml"
+      - "infra/**"
+      - "backend/Dockerfile"
+      - "backend/rel/**"
+      - "frontend/Dockerfile"
+      - "frontend/Caddyfile"
+      - ".github/workflows/selfhost.yml"
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: What everything inside is built and run as
+        type: choice
+        options: [native, linux/arm64]
+        default: native
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selfhost-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  setup:
+    name: Wizard, end to end
+    # A pull request from a fork never runs on the self-hosted runners
+    # (docs/self-hosted-runner.md, "Pull requests from forks").
+    runs-on: ${{ (vars.HOSTED_CI == 'true' || !github.event.repository.private || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
+    timeout-minutes: ${{ inputs.platform == 'linux/arm64' && 90 || 40 }}
+    env:
+      SELFHOST_TEST_PLATFORM: ${{ inputs.platform == 'linux/arm64' && 'linux/arm64' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The runner's folder is shared with desktop-release.yml, which keeps
+          # desktop-native/target there between runs.
+          clean: false
+
+      - name: ShellCheck
+        run: docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.10.0 -s sh /mnt/dissonance /mnt/infra/selfhost-test/run.sh /mnt/infra/selfhost-test/use.sh /mnt/infra/selfhost-test/unit.sh /mnt/infra/backup/backup.sh /mnt/infra/deploy/follow-main.sh /mnt/infra/deploy/test.sh
+
+      # The wizard's own functions against answers written to do harm (a second or two).
+      - name: The wizard's functions
+        run: sh infra/selfhost-test/unit.sh
+
+      # The other way to update: a server that follows main (a few seconds, no Docker).
+      - name: A server that follows main
+        run: sh infra/deploy/test.sh
+
+      # arm64 binaries run through QEMU, registered in the kernel until the next reboot.
+      - name: Register arm64 emulation
+        if: env.SELFHOST_TEST_PLATFORM == 'linux/arm64'
+        run: docker run --privileged --rm tonistiigi/binfmt --install arm64
+
+      - name: Set up an instance with the wizard, and sign in
+        run: infra/selfhost-test/run.sh

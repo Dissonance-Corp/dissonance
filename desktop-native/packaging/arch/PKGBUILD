@@ -1,0 +1,30 @@
+# Arch Linux package from a Dissonance release tarball.
+#   makepkg -si            (downloads the release named in pkgver)
+# or, for a locally built tarball:
+#   cp ../../dist/dissonance-*-linux-x86_64.tar.gz . && makepkg -si
+pkgname=dissonance-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Dissonance — native desktop client (voice, video, screen share, chat)"
+arch=('x86_64')
+url="https://github.com/Dissonance-Corp/dissonance"
+license=('AGPL-3.0-or-later')
+depends=('glib2' 'dbus' 'alsa-lib' 'libxkbcommon' 'hicolor-icon-theme')
+optdepends=('pipewire-pulse: audio + screen sharing on Wayland'
+            'xdg-desktop-portal: screen sharing on Wayland'
+            'ffmpeg: play video attachments inside the app'
+            'gnome-keyring: or any Secret Service provider, to remember your session')
+provides=('dissonance')
+conflicts=('dissonance')
+options=('!debug' '!strip')  # release binary is already stripped
+source=("dissonance-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/native-v${pkgver}/dissonance-${pkgver}-linux-x86_64.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "dissonance-${pkgver}-linux-x86_64"
+  install -Dm755 dissonance "${pkgdir}/usr/bin/dissonance"
+  install -Dm644 dissonance.desktop "${pkgdir}/usr/share/applications/dissonance.desktop"
+  for sz in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "icons/icon-${sz}.png" "${pkgdir}/usr/share/icons/hicolor/${sz}x${sz}/apps/dissonance.png"
+  done
+}
