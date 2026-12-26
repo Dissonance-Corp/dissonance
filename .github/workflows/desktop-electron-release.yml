@@ -284,8 +284,9 @@ jobs:
     steps:
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
-          # A regular (non-pre) release: electron-updater only follows "latest".
-          # The Rust client's releases (native-v*) are pre-releases, so they never count.
+          # A regular (non-pre) release, like the Rust client's stable ones (native-v*).
+          # Installed apps update from the server; only builds up to 0.2.8 read GitHub's
+          # "latest", which may be a native release: they need a newer build by hand.
           prerelease: false
           name: Dissonance Desktop ${{ github.ref_name }}
           generate_release_notes: true
