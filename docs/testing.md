@@ -264,10 +264,9 @@ to 4) replaces it.
   update", when the app quits (the installer's `/S /NORUN`: the app stays
   closed) or at the next start).
   A tag with a suffix (`native-vX.Y.Z-beta.1`) is a *testing* build: only
-  testing builds of the app are offered it. Every native release stays
-  flagged "pre-release" on GitHub, on purpose: the Electron app's updater
-  follows GitHub's "latest" (see the workflow header). "Run workflow"
-  builds without publishing (artifacts only).
+  testing builds of the app are offered it, and its release is flagged
+  "pre-release" on GitHub. A stable tag is a regular release (GitHub's
+  "latest"). "Run workflow" builds without publishing (artifacts only).
 - Windows signing: the Azure Trusted Signing secrets
   (docs/desktop-code-signing.md) sign the native exe and installer when
   set; without them SmartScreen warns on first run.

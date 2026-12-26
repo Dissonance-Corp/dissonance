@@ -24,9 +24,8 @@
 # job also uploads its files to the Dissonance server (secrets
 # DESKTOP_RELEASE_URL + DESKTOP_RELEASE_TOKEN, see docs/deployment.md), and
 # the apps ask the server they use for the latest version. The GitHub
-# release is for people. It stays flagged "pre-release" on purpose: the
-# Electron app's updater follows GitHub's "latest" release and would
-# otherwise try to read its `latest.yml` from a native release.
+# release is for people: a stable tag is a regular release (GitHub's
+# "latest"), a testing tag is flagged "pre-release".
 #
 # An installed app takes a newer version only when this job signed it: the
 # server just keeps the files, and can be any instance. The key is the secret
@@ -380,12 +379,12 @@ jobs:
           done
 
       # The page itself is created by the release-page job, before the builds
-      # (two builds creating it at once could make two releases).
+      # (two builds creating it at once could make two releases). No
+      # `prerelease` here: the action then keeps what the page has.
       - name: Add the files to the GitHub release
         if: startsWith(github.ref, 'refs/tags/native-v')
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
-          prerelease: true
           fail_on_unmatched_files: true
           files: desktop-native/dist/*
 
@@ -414,11 +413,25 @@ jobs:
     # On the same machine as the Linux build.
     runs-on: ${{ (vars.HOSTED_LINUX == 'true' || !github.event.repository.private) && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64"]') }}
     steps:
+      # The same test as "Release channel" above. Not `contains(ref_name, '-')`:
+      # every tag has the hyphen of `native-`.
+      - name: Release title and kind
+        id: title
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^native-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "name=Dissonance $GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=Dissonance native $GITHUB_REF_NAME (testing)" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
-          # Always flagged pre-release: see the note at the top of this file.
-          prerelease: true
-          name: ${{ contains(github.ref_name, '-') && format('Dissonance native {0} (testing)', github.ref_name) || format('Dissonance {0}', github.ref_name) }}
+          # Only a testing build is a pre-release.
+          prerelease: ${{ steps.title.outputs.prerelease }}
+          name: ${{ steps.title.outputs.name }}
           generate_release_notes: true
           body: |
             **Windows:** run `dissonance-*-windows-x86_64-setup.exe` (per-user install, no admin; the app updates itself from here on).

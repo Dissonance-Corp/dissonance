@@ -280,10 +280,9 @@ atualizações. O app nativo (seções 1 a 4) o substitui.
   atualizar", ao sair do app (o `/S /NORUN` do instalador: o app continua
   fechado) ou na próxima abertura).
   Uma tag com sufixo (`native-vX.Y.Z-beta.1`) é um build *testing*: ele só é
-  oferecido a builds testing do app. Todo release nativo continua marcado
-  como "pre-release" no GitHub, de propósito: o atualizador do app Electron
-  segue o "latest" do GitHub (veja o cabeçalho do workflow). "Run workflow"
-  gera o build sem publicar (só artifacts).
+  oferecido a builds testing do app, e o release dele fica marcado como
+  "pre-release" no GitHub. Uma tag estável é um release normal (o "latest"
+  do GitHub). "Run workflow" gera o build sem publicar (só artifacts).
 - Assinatura no Windows: os secrets do Azure Trusted Signing
   (docs/desktop-code-signing.md) assinam o exe e o instalador nativos
   quando definidos; sem eles o SmartScreen avisa na primeira execução.
