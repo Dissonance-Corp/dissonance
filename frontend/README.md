@@ -82,6 +82,7 @@ CI (`ci-web.yml`) runs on pull requests that touch `frontend/` or `design/`.
 The production image (`Dockerfile`, target `prod`) is a static build served
 by Caddy (`Caddyfile`), which also proxies `/api`, `/auth`, `/socket`,
 `/uploads` and `/rtc`: see [`../docs/deployment.md`](../docs/deployment.md).
-A push to `main` that touches the frontend deploys it. (`DEPLOY.md`,
+The production server takes each merge to `main` by itself (section 7
+there); no workflow deploys it. (`DEPLOY.md`,
 `Dockerfile.prod` and `nginx.conf.template` describe the earlier nginx
 image.)

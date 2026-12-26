@@ -155,7 +155,7 @@ apps. Anyone can run their own instance with one command
 | Client | Folder | Notes |
 |---|---|---|
 | Web | [`frontend/`](frontend/README.md) | React app served at `/app`. The reference design for the other clients. |
-| Native desktop | [`desktop-native/`](desktop-native/README.md) | Rust + egui, no webview. Windows installer, Linux `.deb`/`.tar.gz`, macOS on request. Updates from the Dissonance server. Current focus. |
+| Native desktop | [`desktop-native/`](desktop-native/README.md) | Rust + egui, no webview. Windows installer, Linux `.deb`/`.tar.gz`, macOS `.dmg` (not notarized). Updates from the Dissonance server. Current focus. |
 | Electron desktop | [`desktop/`](desktop/README.md) | The older desktop app: a hardened shell around the hosted web app, so it gets web changes with each deploy. Last released as `desktop-v0.4.2` (30 November 2026). |
 | Android / iPhone | [`mobile/`](mobile/README.md) | Capacitor WebView around the hosted web app; push notifications (FCM) on Android. |
 | Chromecast receiver | [`cast-receiver/`](cast-receiver/README.md) | Static page the TV loads to play a call's shared screen. |
@@ -197,7 +197,7 @@ stable.
 │                        #   command, E2EE and federation cases
 ├── infra/               # LiveKit, Caddy edge, backups, LocalStack, self-hosting tests
 ├── docs/                # Deployment, testing, voice, security, E2EE, federation, plans…
-├── .github/workflows/   # CI, deploy, desktop releases, self-hosting test
+├── .github/workflows/   # CI, desktop releases, self-hosting test
 ├── dissonance           # The self-hosting tool: setup, status, update, logs, backup, restore
 ├── compose.yaml         # Development stack (Podman Compose)
 ├── compose.e2e.yaml     # Overrides on top of compose.yaml for the end-to-end tests
@@ -239,7 +239,7 @@ this section sets up a development environment.
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url> dissonance
+   git clone https://github.com/Dissonance-Corp/dissonance.git
    cd dissonance
    ```
 
@@ -433,7 +433,8 @@ manual checklist in [`docs/testing.md`](docs/testing.md).
   it merges, the tag goes on `main`.
 - **Native desktop:** a PR bumps `version` in `desktop-native/Cargo.toml`;
   after it merges, the tag `native-vX.Y.Z` on `main` runs
-  `desktop-release.yml`, which builds Windows and Linux, signs each file
+  `desktop-release.yml`, which builds Windows and Linux (and macOS, on
+  every tag of a public repository), signs each file
   with the project's update key and publishes them to the Dissonance
   server. Installed apps update from there, and install only a build with
   that signature
