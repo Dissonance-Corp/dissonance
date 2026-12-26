@@ -17,6 +17,40 @@ lista abaixo, aqui e na página em inglês. Depois do merge, crie a tag
 Cada seção diz primeiro o que quem opera precisa fazer (ou "Nada a fazer"),
 depois o que mudou.
 
+## 0.9.0
+
+Nada a fazer. Atualize logo: a versão corrige problemas de segurança
+conhecidos nas bibliotecas do servidor. O banco recebe uma mudança pequena ao
+subir (o update roda as migrações sozinho). Duas coisas para saber:
+
+- **Cópia dos envios para o S3:** ela nunca funcionou, e agora funciona. Se o
+  seu `.env` tem `S3_ACCESS_KEY` e `S3_SECRET_KEY`, os envios novos passam a
+  ir para o seu bucket. Os de antes não são enviados.
+- **Planos pagos (`BILLING`):** o plano grátis agora aceita 10 membros, e não
+  20. Um servidor grátis que tem mais fica com todos, mas não aceita ninguém
+  novo. Se você definiu um número seu, ele fica.
+
+O que mudou:
+
+- Dez bibliotecas do servidor com vulnerabilidades conhecidas foram
+  atualizadas. As mais sérias deixavam qualquer pessoa esgotar a memória do
+  servidor sem entrar na conta.
+- O servidor inicia em processadores Intel mais novos, onde podia parar com
+  `Failed to set alternate signal stack`.
+- O link de convite volta a perguntar antes de entrar para quem já está na
+  conta: ele ficava parado em "Carregando…". Quem está fora da conta segue
+  para o convite depois de entrar, e convidar um amigo envia o link a ele.
+- Um convite de uso único deixa entrar exatamente uma pessoa, mesmo quando
+  várias o abrem no mesmo instante.
+- Configuração nova, desligada por padrão: com `SERVER_INVITE_SIGNUP=on`, o
+  link de convite de um servidor de chat também deixa quem não tem conta criar
+  uma. Leia [security.md](security.md) antes de ligar.
+- O tema Warcraft se chama Fortaleza, e as imagens do World of Warcraft e as
+  árvores de talentos saíram. A aba de talentos lista os talentos de cada
+  personagem.
+- A página inicial tem os downloads do app para macOS, assim que uma versão
+  para ele for publicada.
+
 ## 0.8.0
 
 Nada a fazer.
